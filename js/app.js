@@ -103,7 +103,7 @@
     var exams = C.Exams.list(), hist = loadHistory();
     var theory = C.Exams.sections().filter(function (s) { return s.theory; });
     var h = '<header class="topbar"><div class="wrap topbar-in">' + logo('Ôn thi THPT') + '<div class="tb-right">' + (theory.length ? '<a class="link" href="#theory" style="color:#fff">Lý thuyết</a>' : '') + '<a class="link" href="#modes" style="color:#fff">Bộ đề</a><a class="link" href="#scoring" style="color:#fff">Điểm</a>' + (B.enabled ? '<a class="link" href="#ranking" style="color:#fff">Xếp hạng</a>' : '') + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
-    h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">Phần 1 · Ester – Lipid · Phần 2 · Carbohydrate</span>' +
+    h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">Phần 1 · Ester – Lipid · Phần 2 · Carbohydrate · Phần 3 · Ôn tập giữa kì</span>' +
       '<h1>Ôn thi<br>Hóa học 12</h1>' +
       '<p class="lead">Lý thuyết đầy đủ từng chương kèm mô phỏng tương tác, cùng các đề thi thử theo cấu trúc THPT. Câu tính toán tự thay số mỗi lần làm, có lời giải chi tiết ngay sau khi nộp bài.</p>' +
       '<div class="hero-cta">' + (theory.length ? '<a class="btn" href="#theory">Học lý thuyết</a><a class="btn ghost" href="#modes">Chọn đề</a>' : '<a class="btn" href="#modes">Chọn đề</a><a class="btn ghost" href="#scoring">Cách tính điểm</a>') + '</div></div>' +
@@ -157,7 +157,7 @@
       });
       h += '</tbody></table></div>';
     }
-    h += '</div></div></section><footer class="foot"><div class="wrap"><span><b>Hóa 12</b> · Ester – Lipid · Carbohydrate</span><span>Đáp án và lời giải do hệ thống tự tính, hãy đối chiếu với giáo viên khi cần.</span></div></footer>';
+    h += '</div></div></section><footer class="foot"><div class="wrap"><span><b>Hóa 12</b> · Ester – Lipid · Carbohydrate · Ôn tập giữa kì</span><span>Đáp án và lời giải do hệ thống tự tính, hãy đối chiếu với giáo viên khi cần.</span></div></footer>';
     app.innerHTML = h;
     if (B.enabled) renderRanking();
   }

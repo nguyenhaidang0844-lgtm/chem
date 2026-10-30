@@ -1,7 +1,7 @@
 # Ôn tập THPT · Hóa & Sinh 12
 
 Website ôn tập gồm hai môn:
-- **Hóa học 12** (`hoa.html`) — đề thi thử theo cấu trúc đề THPT (18 trắc nghiệm · 4 đúng/sai · 6 trả lời ngắn = 28 câu, 10 điểm, 40 phút), câu tính toán tự **đổi số** mỗi lần làm. Chia theo phần, mỗi đợt thêm đề là một phần mới: Phần 1 · Ester – Lipid (Đề 1 – 7), Phần 2 · Carbohydrate (Đề 8 – 13).
+- **Hóa học 12** (`hoa.html`) — đề thi thử theo cấu trúc đề THPT (18 trắc nghiệm · 4 đúng/sai · 6 trả lời ngắn = 28 câu, 10 điểm, 40 phút), câu tính toán tự **đổi số** mỗi lần làm. Chia theo phần, mỗi đợt thêm đề là một phần mới: Phần 1 · Ester – Lipid (Đề 1 – 7), Phần 2 · Carbohydrate (Đề 8 – 13), Phần 3 · Ôn tập giữa kì I (Đề 14 – 20: 6 đề giữa kì của các trường, có hướng dẫn giải chi tiết từng câu, kèm 1 đề trộn).
   Mỗi phần có trang **lý thuyết** riêng: `ester-lipid.html` (Chương 1, Bài 1 – 3) và `carbohydrate.html` (Chương 2, Bài 4 – 7), gồm ghi nhớ, bẫy hay gặp, bài tập có đáp án ẩn (bấm để xem), câu hỏi tự kiểm tra chấm ngay, công thức bỏ túi, các dạng bài có lời giải và 7 mô phỏng tương tác.
 - **Sinh học 12** (`sinh.html` → `di-truyen-phan-tu.html`) — lý thuyết kèm mô phỏng tương tác (xưởng lắp DNA, chạc sao chép, bán bảo toàn, cắt nối exon, bảng mã di truyền, dịch mã từng bước) và 3 đề luyện (28 câu, 50 phút). Chương 1: Di truyền phân tử.
 
@@ -11,7 +11,8 @@ Website ôn tập gồm hai môn:
 
 ## Môn Hóa học 12
 - **Lý thuyết:** trang chủ môn Hóa có mục "Lý thuyết" (lấy từ khai báo `theory` trong `E.section` ở `js/exams/meta.js`), mỗi phần đề có link "Ôn lý thuyết". Mô phỏng chương 1: đếm đồng phân, máy ghép ester, lắp chất béo, xà phòng làm sạch vết dầu (kèm nước cứng). Mô phỏng chương 2: mạch hở ⇄ mạch vòng, bàn thí nghiệm nhận biết, máy tính bài toán (tinh bột → ethanol, lên men, tráng bạc, cellulose trinitrate).
-- **Đề 7 / Đề 13 (trộn):** mỗi mã đề bốc ngẫu nhiên 18 + 4 + 6 câu từ kho câu của Đề 1 – 6 (chương 1) / Đề 8 – 12 (chương 2), không trùng dạng câu. Thêm đề mới vào kho bằng cách khai báo thêm id trong `blend` ở `js/exams/meta.js`.
+- **Phần 3 · Ôn tập giữa kì I:** đề lấy từ đề giữa kì thật (Ester – Lipid, Carbohydrate, Amine – Amino acid – Peptide), giữ nguyên số liệu của đề gốc (không đổi số). Hình/công thức dạng ảnh nằm ở `img/gk1/`.
+- **Đề 7 / Đề 13 / Đề 20 (trộn):** mỗi mã đề bốc ngẫu nhiên 18 + 4 + 6 câu từ kho câu của Đề 1 – 6 (chương 1) / Đề 8 – 12 (chương 2) / Đề 14 – 19 (giữa kì), không trùng dạng câu. Thêm đề mới vào kho bằng cách khai báo thêm id trong `blend` ở `js/exams/meta.js`.
 - **Đăng nhập Google và bảng xếp hạng** (theo từng đề và tab Tổng): cần bật Firebase một lần, xem [SETUP.md](SETUP.md). Chưa bật thì web tự ẩn phần này.
 - 2 chế độ: **Thi thử** (đồng hồ 40 phút, chấm khi nộp) và **Luyện tập** (xem đáp án ngay).
 - Lời giải chi tiết sau khi nộp bài; lịch sử điểm lưu trong trình duyệt (localStorage).
