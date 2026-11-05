@@ -28,7 +28,9 @@
   // Đề trộn chương 2: mỗi mã đề bốc ngẫu nhiên 28 câu từ kho câu của Đề 8–12
   E.define({ id: 'de13', chapter: 'Tổng hợp · Đề 8 – 12', title: 'Đề 13 · Trộn chương 2', desc: 'Mỗi mã đề là một đề khác: 28 câu bốc ngẫu nhiên từ Đề 8 – 12 (glucose, fructose, saccharose, maltose, tinh bột, cellulose).', blend: ['de8', 'de9', 'de10', 'de11', 'de12'], mix: true });
   var chap3 = 'Ôn tập giữa kì I';
-  E.section({ id: 3, title: 'Phần 3 · Ôn tập giữa kì I', desc: 'Đề giữa học kì I của nhiều trường: Ester – Lipid, Carbohydrate, Amine – Amino acid – Peptide · Đề 14 – 20, có hướng dẫn giải chi tiết từng câu.' });
+  E.section({ id: 3, title: 'Phần 3 · Ôn tập giữa kì I', desc: 'Đề giữa học kì I của nhiều trường: Ester – Lipid, Carbohydrate, Amine – Amino acid – Peptide · Đề 14 – 20, có hướng dẫn giải chi tiết từng câu.',
+    theory: { href: 'amine.html', chap: 'Chương 3', name: 'Amine', meta: '1 bài · 4 mô phỏng · 29 câu hỏi',
+      desc: 'Bậc amine, đồng phân, danh pháp, tính base và so sánh lực base, phản ứng với nitrous acid, aniline với nước bromine, bảng nhận biết, công thức tính nhanh, bài tập kèm lời giải.' } });
   E.define({ id: 'de14', chapter: chap3, title: 'Đề 14 · Đề số 52', desc: 'Chỉ gồm Ester – Lipid và Carbohydrate: nhận biết, đếm phát biểu, thí nghiệm thủy phân ethyl acetate và Cu(OH)2 với saccharose.' });
   E.define({ id: 'de15', chapter: chap3, title: 'Đề 15 · Phú Yên', desc: 'Công thức mạch vòng α-glucose, đồ thị ester hóa, thí nghiệm xà phòng hóa và tráng bạc, cellulose nitrate, EPA/DHA, quang hợp.' });
   E.define({ id: 'de16', chapter: chap3, title: 'Đề 16 · Bắc Giang', desc: 'Có thêm amine, amino acid, peptide: điện di, pI, xác định peptide, chất giặt rửa tổng hợp, rỉ đường lên men.' });
