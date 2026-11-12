@@ -3,6 +3,9 @@
    Chạy: node tools/test-cn.js   -> phải in OK ở dòng cuối, mã thoát 0. */
 var assert = require('assert');
 var path = require('path');
+var fs = require('fs');
+var os = require('os');
+var vm = require('vm');
 
 var tests = [];
 function test(name, fn) { tests.push([name, fn]); }
@@ -198,6 +201,120 @@ test('buildExam: đề định hướng chia 8/8/8 trắc nghiệm và 1/1/2 đ�
   ex.forEach(function (q) { cnt[q.type][src[q.id].grade]++; });
   assert.deepStrictEqual(cnt.mcq, { 10: 8, 11: 8, 12: 8 });
   assert.deepStrictEqual(cnt.tf, { 10: 1, 11: 1, 12: 2 });
+});
+
+// ---------- bộ kiểm tra dữ liệu (tools/check-cn.js) ----------
+function chk() { return require(path.join(__dirname, 'check-cn.js')); }
+var BOOK = {
+  id: 'cn10-tk', track: 'ind', grade: 10, short: 'T', title: 'Công nghệ 10 · T', desc: 'd', toc: 'verified',
+  chapters: [
+    { ch: 1, title: 'Chương một', lessons: [[1, 'Bài một'], [2, 'Bài hai']] },
+    { ch: 2, title: 'Chương hai', lessons: [[3, 'Bài ba'], [0, 'Tổng ôn T']] }
+  ]
+};
+function goodLesson(no, title, nmc) {
+  var qs = [], i;
+  for (i = 0; i < (nmc || 5); i++) qs.push({ t: 'mc', q: 'Câu ' + i, o: ['a', 'b', 'c', 'd'], a: i % 4, why: 'g', lv: 1 });
+  qs.push({ t: 'tf', q: 'Dẫn', it: [['1', 1, 'g'], ['2', 0, 'g'], ['3', 1, 'g'], ['4', 0, 'g']], lv: 2 });
+  return { no: no, title: title, aim: 'Học xong bài này em cần…', html: '<h3>I</h3><p>x</p>', qs: qs };
+}
+function goodChap() { return { book: 'cn10-tk', ch: 1, title: 'Chương một', lead: 'Tóm tắt', lessons: [goodLesson(1, 'Bài một'), goodLesson(2, 'Bài hai')] }; }
+function has(errs, re) { return errs.some(function (e) { return re.test(e); }); }
+
+test('validateChapter: chương tốt không có lỗi', function () {
+  assert.deepStrictEqual(chk().validateChapter(goodChap(), BOOK), []);
+});
+test('validateChapter: trắc nghiệm không đủ 4 đáp án, đáp án trùng, chỉ số a sai', function () {
+  var c = goodChap(); c.lessons[0].qs[0].o.pop();
+  assert.ok(has(chk().validateChapter(c, BOOK), /đúng 4 đáp án/));
+  c = goodChap(); c.lessons[0].qs[0].o = ['a', 'a', 'c', 'd'];
+  assert.ok(has(chk().validateChapter(c, BOOK), /trùng/));
+  c = goodChap(); c.lessons[0].qs[0].a = 4;
+  assert.ok(has(chk().validateChapter(c, BOOK), /số nguyên từ 0 đến 3/));
+});
+test('validateChapter: đúng/sai phải đúng 4 ý, mỗi ý có đáp án 0/1 và giải thích', function () {
+  var c = goodChap(); c.lessons[0].qs[5].it.pop();
+  assert.ok(has(chk().validateChapter(c, BOOK), /đúng 4 ý/));
+  c = goodChap(); c.lessons[0].qs[5].it[1][1] = 'x';
+  assert.ok(has(chk().validateChapter(c, BOOK), /0 hoặc 1/));
+});
+test('validateChapter: html lệch thẻ, có dấu huyền hoặc ${', function () {
+  var c = goodChap(); c.lessons[0].html = '<div><p>x</p>';
+  assert.ok(has(chk().validateChapter(c, BOOK), /thẻ <div> không đóng/));
+  c = goodChap(); c.lessons[0].html = '<p>x</p></div>';
+  assert.ok(has(chk().validateChapter(c, BOOK), /thẻ đóng <\/div> thừa/));
+  c = goodChap(); c.lessons[0].html = '<p>a ${b}</p>';
+  assert.ok(has(chk().validateChapter(c, BOOK), /\$\{/));
+  c = goodChap(); c.lessons[0].html = '<p>a ` b</p>';
+  assert.ok(has(chk().validateChapter(c, BOOK), /dấu huyền/));
+  c = goodChap(); c.lessons[0].html = '<p>ok<br><!-- <div> --><svg viewBox="0 0 1 1"><path d="M0 0 L1 1"/></svg> <img src="a.png"></p>';
+  assert.deepStrictEqual(chk().validateChapter(c, BOOK), []);
+});
+test('validateChapter: bài thiếu câu hỏi, sai tiêu đề, sai thứ tự', function () {
+  var c = goodChap(); c.lessons[0] = goodLesson(1, 'Bài một', 3);
+  assert.ok(has(chk().validateChapter(c, BOOK), /tối thiểu 4 trắc nghiệm/));
+  c = goodChap(); c.lessons[0] = goodLesson(1, 'Bài một', 4);
+  var w = [];
+  assert.deepStrictEqual(chk().validateChapter(c, BOOK, { warnings: w }), []);
+  assert.ok(w.length >= 1, '4 trắc nghiệm phải có cảnh báo');
+  c = goodChap(); c.lessons[0].title = 'Tên khác';
+  assert.ok(has(chk().validateChapter(c, BOOK), /tiêu đề/));
+  c = goodChap(); c.lessons.reverse();
+  assert.ok(has(chk().validateChapter(c, BOOK), /thứ tự/));
+});
+test('validateChapter: --strict bắt buộc đủ bài của chương', function () {
+  var c = goodChap(); c.lessons.pop();
+  assert.deepStrictEqual(chk().validateChapter(c, BOOK), []);
+  assert.ok(has(chk().validateChapter(c, BOOK, { strict: true }), /thiếu bài 2/));
+});
+test('validateBooks: bắt lỗi id, lớp, định hướng, số bài', function () {
+  var v = chk().validateBooks, clone = function () { return JSON.parse(JSON.stringify([BOOK])); };
+  assert.deepStrictEqual(v(clone()), []);
+  var b = clone(); b[0].grade = 11; assert.ok(has(v(b), /lớp/));
+  b = clone(); b[0].track = 'zzz'; assert.ok(has(v(b), /định hướng/));
+  b = clone(); b[0].chapters[1].lessons[0][0] = 2; assert.ok(has(v(b), /số bài/));
+  b = clone().concat(clone()); assert.ok(has(v(b), /trùng id/));
+  b = clone(); b[0].chapters[0].lessons.push([0, 'Tổng ôn sai chỗ']); assert.ok(has(v(b), /Tổng ôn/));
+});
+test('books.js thật: đủ 6 sách, 2 định hướng × lớp 10/11/12, hợp lệ', function () {
+  var books = require(path.join(__dirname, '..', 'js', 'cn', 'books.js'));
+  assert.deepStrictEqual(chk().validateBooks(books), []);
+  assert.deepStrictEqual(books.map(function (b) { return b.id; }).sort(), ['cn10-tk', 'cn10-tt', 'cn11-ck', 'cn11-cn', 'cn12-ddt', 'cn12-lts']);
+  ['ind', 'agr'].forEach(function (t) {
+    assert.deepStrictEqual(books.filter(function (b) { return b.track === t; }).map(function (b) { return b.grade; }).sort(), [10, 11, 12]);
+  });
+});
+function tmpSite(files) {
+  var root = fs.mkdtempSync(path.join(os.tmpdir(), 'cn-site-'));
+  Object.keys(files).forEach(function (rel) {
+    var f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, files[rel]);
+  });
+  return root;
+}
+var BOOKS_JS = '(function(g){ g.CN_BOOKS = ' + JSON.stringify([BOOK]) + '; })(typeof window !== "undefined" ? window : globalThis);';
+function chapJs(def) { return 'CN.chapter(' + JSON.stringify(def) + ');'; }
+test('checkAll: đọc thư mục dữ liệu, đếm bài/câu và sinh manifest', function () {
+  var root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/data/cn10-tk/c1.js': chapJs(goodChap()) });
+  var r = chk().checkAll(root, { strict: true });
+  assert.deepStrictEqual(r.errors, []);
+  assert.deepStrictEqual(r.manifest.chapters['cn10-tk:1'], { file: 'js/cn/data/cn10-tk/c1.js', lessons: 2, mc: 10, tf: 2 });
+  assert.deepStrictEqual(r.manifest.hsg, []);
+  assert.deepStrictEqual(chk().buildManifest(root), r.manifest);
+});
+test('checkAll: tên file/thư mục phải khớp book và ch trong nội dung', function () {
+  var root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/data/cn10-tk/c2.js': chapJs(goodChap()) });
+  assert.ok(has(chk().checkAll(root).errors, /không khớp tên file/));
+  root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/data/cn10-tk/c1.js': 'var x = 1;' });
+  assert.ok(has(chk().checkAll(root).errors, /đúng một lần CN\.chapter/));
+  root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/data/cn10-tk/c1.js': 'CN.chapter({ unterminated' });
+  assert.ok(has(chk().checkAll(root).errors, /không chạy được/));
+});
+test('manifestSource: chuỗi nạp lại cho đúng manifest ban đầu', function () {
+  var m = { chapters: { 'cn10-tk:1': { file: 'js/cn/data/cn10-tk/c1.js', lessons: 2, mc: 10, tf: 2 } }, hsg: [] };
+  var src = chk().manifestSource(m), ctx = { window: {} };
+  vm.createContext(ctx); vm.runInContext(src, ctx);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.window.CN_MANIFEST)), m);
+  assert.ok(/^\/\*/.test(src), 'có dòng chú thích sinh tự động');
 });
 
 // ---------- chạy ----------
