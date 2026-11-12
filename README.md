@@ -26,10 +26,12 @@ Website ôn tập gồm các môn:
 
 ## Môn Công nghệ 10–12
 - **Trang:** `cong-nghe.html` (chọn sách/chương) → `cn.html?b=<sách>&c=<chương>` (đọc lý thuyết một chương) · `cong-nghe-de.html` (đề trắc nghiệm kiểu THPT: 24 trắc nghiệm + 4 đúng/sai, 50 phút, thang 10; đề trộn theo sách/định hướng và đề cố định) · `cong-nghe-hsg.html` (đề tự luận kiểu HSG: 120 phút, thang 20, đáp án mẫu và biểu điểm tự chấm).
+- **Hiện có (đợt 1):** Công nghệ 10 · Thiết kế và Công nghệ đủ ba chương (21 bài và bài Tổng ôn), 3 đề trắc nghiệm có sẵn (1 đề trộn, 2 đề cố định) và 1 bộ đề tự luận HSG định hướng Công nghiệp. Các sách còn lại hiện "Sắp ra mắt". Nội dung bài soạn từ bản tóm tắt các trang giải bài (không có văn bản gốc của sách), nên số liệu quan trọng cần đối chiếu sách giáo khoa; chỗ các nguồn lệch nhau được ghi chú ngay trong bài.
 - **6 bộ sách** (bám khung bài sách Kết nối tri thức, CT GDPT 2018): Công nghiệp = `cn10-tk` Thiết kế và Công nghệ, `cn11-ck` Cơ khí, `cn12-ddt` Điện – điện tử; Nông nghiệp = `cn10-tt` Trồng trọt, `cn11-cn` Chăn nuôi, `cn12-lts` Lâm nghiệp – Thủy sản. Danh mục chương/bài ở `js/cn/books.js`; chương chưa viết hiện "Sắp ra mắt".
 - **Dữ liệu:** mỗi chương một file `js/cn/data/<sách>/cN.js` gọi `CN.chapter({...})` (ghi chú HTML từng bài + câu hỏi `mc` / `tf`); kho câu hỏi dùng chung cho câu tự kiểm tra trong bài và đề trộn. Sau khi sửa dữ liệu chạy `node tools/check-cn.js --strict --write` (kiểm tra và sinh lại `js/cn/manifest.js`, đừng sửa tay); `node tools/test-cn.js` kiểm thử phần logic. Tên chương/bài trong file dữ liệu phải trùng `js/cn/books.js`.
 - **Không có bảng xếp hạng** cho Công nghệ (không gọi Firestore nên không cần sửa `firestore.rules`); lịch sử làm bài lưu trong trình duyệt.
 - **Đề HSG** là đề luyện tự soạn, ghi rõ không phải đề chính thức. Công nghệ chỉ có trong kỳ HSG lớp 12 TP.HCM từ năm học 2025–2026 (tự luận, 120 phút) và chưa có đề gốc công khai.
+- **Thêm bộ đề HSG:** thêm file `js/cn/hsg/hsg-ind-N.js` (hoặc `hsg-agr-N.js` cho Nông nghiệp) gọi `CN.hsg({ id, track, title, scope, time, total, qs })`; `scope` (tùy chọn) là dòng "Phạm vi" trên thẻ bộ đề, bỏ trống thì nối từ `scope` từng câu; tổng điểm các mục biểu điểm `rub` phải bằng `total`. Rồi chạy lệnh kiểm tra ở trên để bộ đề vào manifest.
 - **Thêm chương mới:** thêm file `js/cn/data/<sách>/cN.js` (copy một chương có sẵn, giữ khung `html` với các khối `.key`, `.trap`, `.tip`, `.ext`, `.tbl`, `.fig`, `.mind`), rồi chạy lệnh kiểm tra ở trên. Chỉ số dưới/trên viết bằng thẻ `<sub>`/`<sup>` (trang Công nghệ không tự định dạng công thức hóa học).
 
 ## Từ vựng SAT
@@ -49,7 +51,7 @@ Chạy thử trên máy: mở `index.html` bằng trình duyệt (hoặc `npx se
 
 ## Cấu trúc
 ```
-index.html                trang chọn môn học (Hóa / Sinh)
+index.html                trang chọn môn học (Hóa / Sinh / Công nghệ / SAT)
 hoa.html                   trang chính môn Hóa học 12
 ester-lipid.html           Hóa 12 · lý thuyết Chương 1: Ester – Lipid, xà phòng và chất giặt rửa
 carbohydrate.html          Hóa 12 · lý thuyết Chương 2: Carbohydrate
