@@ -1,10 +1,11 @@
-# Ôn tập THPT · Hóa & Sinh 12
+# Ôn tập THPT · Hóa, Sinh 12, Công nghệ & SAT
 
-Website ôn tập gồm hai môn:
+Website ôn tập gồm các môn:
 - **Hóa học 12** (`hoa.html`) — đề thi thử theo cấu trúc đề THPT (18 trắc nghiệm · 4 đúng/sai · 6 trả lời ngắn = 28 câu, 10 điểm, 40 phút), câu tính toán tự **đổi số** mỗi lần làm. Chia theo phần, mỗi đợt thêm đề là một phần mới: Phần 1 · Ester – Lipid (Đề 1 – 7), Phần 2 · Carbohydrate (Đề 8 – 13), Phần 3 · Ôn tập giữa kì I (Đề 14 – 20: 6 đề giữa kì của các trường, có hướng dẫn giải chi tiết từng câu, kèm 1 đề trộn).
   Mỗi phần có trang **lý thuyết** riêng: `ester-lipid.html` (Chương 1, Bài 1 – 3) và `carbohydrate.html` (Chương 2, Bài 4 – 7), gồm ghi nhớ, bẫy hay gặp, bài tập có đáp án ẩn (bấm để xem), câu hỏi tự kiểm tra chấm ngay, công thức bỏ túi, các dạng bài có lời giải và 7 mô phỏng tương tác.
 - **Sinh học 12** (`sinh.html` → `di-truyen-phan-tu.html`) — lý thuyết kèm mô phỏng tương tác (xưởng lắp DNA, chạc sao chép, bán bảo toàn, cắt nối exon, bảng mã di truyền, dịch mã từng bước) và 3 đề luyện (28 câu, 50 phút). Chương 1: Di truyền phân tử.
 
+- **Công nghệ 10–12** (`cong-nghe.html`) — lý thuyết từng bài theo Chương trình GDPT 2018 (hai định hướng Công nghiệp và Nông nghiệp, 6 bộ sách bám khung Kết nối tri thức), câu tự kiểm tra trong bài, đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai, 50 phút) và đề tự luận kiểu HSG TP.HCM (tự soạn).
 - **Từ vựng SAT** (`sat.html`) — toàn bộ bảng SAT Vocabulary (Google Sheets), chia theo sheet và theo buổi, học kiểu Quizlet.
 
 `index.html` ở gốc là trang chọn môn học, dẫn vào từng môn ở trên.
@@ -22,6 +23,14 @@ Website ôn tập gồm hai môn:
 - Tab "Kiến thức + mô phỏng" và tab "Luyện đề" (3 đề, đổi thứ tự đáp án mỗi lần vào).
 - 2 chế độ như Hóa: **Thi thử** (đồng hồ 50 phút, chấm khi nộp) và **Luyện tập** (không giới hạn giờ; mỗi câu có nút "Kiểm tra đáp án" riêng, trắc nghiệm thì chấm ngay khi chọn).
 - Muốn thêm chương mới: tạo file HTML tương tự, thêm 1 thẻ `.card` trỏ tới file đó trong `sinh.html`.
+
+## Môn Công nghệ 10–12
+- **Trang:** `cong-nghe.html` (chọn sách/chương) → `cn.html?b=<sách>&c=<chương>` (đọc lý thuyết một chương) · `cong-nghe-de.html` (đề trắc nghiệm kiểu THPT: 24 trắc nghiệm + 4 đúng/sai, 50 phút, thang 10; đề trộn theo sách/định hướng và đề cố định) · `cong-nghe-hsg.html` (đề tự luận kiểu HSG: 120 phút, thang 20, đáp án mẫu và biểu điểm tự chấm).
+- **6 bộ sách** (bám khung bài sách Kết nối tri thức, CT GDPT 2018): Công nghiệp = `cn10-tk` Thiết kế và Công nghệ, `cn11-ck` Cơ khí, `cn12-ddt` Điện – điện tử; Nông nghiệp = `cn10-tt` Trồng trọt, `cn11-cn` Chăn nuôi, `cn12-lts` Lâm nghiệp – Thủy sản. Danh mục chương/bài ở `js/cn/books.js`; chương chưa viết hiện "Sắp ra mắt".
+- **Dữ liệu:** mỗi chương một file `js/cn/data/<sách>/cN.js` gọi `CN.chapter({...})` (ghi chú HTML từng bài + câu hỏi `mc` / `tf`); kho câu hỏi dùng chung cho câu tự kiểm tra trong bài và đề trộn. Sau khi sửa dữ liệu chạy `node tools/check-cn.js --strict --write` (kiểm tra và sinh lại `js/cn/manifest.js`, đừng sửa tay); `node tools/test-cn.js` kiểm thử phần logic. Tên chương/bài trong file dữ liệu phải trùng `js/cn/books.js`.
+- **Không có bảng xếp hạng** cho Công nghệ (không gọi Firestore nên không cần sửa `firestore.rules`); lịch sử làm bài lưu trong trình duyệt.
+- **Đề HSG** là đề luyện tự soạn, ghi rõ không phải đề chính thức. Công nghệ chỉ có trong kỳ HSG lớp 12 TP.HCM từ năm học 2025–2026 (tự luận, 120 phút) và chưa có đề gốc công khai.
+- **Thêm chương mới:** thêm file `js/cn/data/<sách>/cN.js` (copy một chương có sẵn, giữ khung `html` với các khối `.key`, `.trap`, `.tip`, `.ext`, `.tbl`, `.fig`, `.mind`), rồi chạy lệnh kiểm tra ở trên. Chỉ số dưới/trên viết bằng thẻ `<sub>`/`<sup>` (trang Công nghệ không tự định dạng công thức hóa học).
 
 ## Từ vựng SAT
 - 8 bộ thẻ theo đúng các sheet: SAT Vocab v3.0 (794 thẻ, 40 buổi), SAT Vocab v2.1 (723, 36 buổi), Prefixes/Suffixes/Roots (33), Archaic words (53), SAT Math Vocab (140, theo chủ đề); và "Kho mở rộng" từ các sheet ẩn: SAT Vocab (Cũ) (757), SAT Vocab-old (721), Merge (2090, theo mức ưu tiên). Tổng 5.311 thẻ, 2.846 từ khác nhau. Sheet `Diff` không đưa vào vì trùng đúng danh sách từ của `Merge`.
@@ -51,6 +60,19 @@ js/vocab-app.js            điều khiển trang Từ vựng SAT (tiến độ, 
 js/vocab/index.js, *.js    dữ liệu từ vựng (tạo tự động, đừng sửa tay)
 tools/build-vocab.js       tạo js/vocab/*.js từ file .xlsx của Google Sheets
 di-truyen-phan-tu.html     Sinh 12 · Chương 1: Di truyền phân tử (lý thuyết + mô phỏng + đề)
+cong-nghe.html             Công nghệ · trang chủ môn (chọn sách/chương, lối vào luyện đề)
+cn.html                    Công nghệ · trang đọc một chương (?b=<sách>&c=<chương>)
+cong-nghe-de.html          Công nghệ · luyện đề trắc nghiệm kiểu THPT
+cong-nghe-hsg.html         Công nghệ · luyện đề tự luận kiểu HSG
+css/cong-nghe.css          giao diện bổ sung cho mục Công nghệ
+js/cn/books.js             danh mục 6 sách, chương, bài
+js/cn/manifest.js          chương/bộ đề đã viết + số câu (SINH TỰ ĐỘNG)
+js/cn/cn-core.js           lõi: dựng đề, chấm điểm, định dạng chữ (chạy cả trong Node)
+js/cn/cn-ui.js, cn-hub.js, cn-reader.js, cn-exam.js, cn-hsg.js, cn-index.js   giao diện các trang Công nghệ
+js/cn/data/<sách>/cN.js    nội dung từng chương
+js/cn/hsg/<id>.js          từng bộ đề tự luận
+tools/check-cn.js          kiểm tra dữ liệu Công nghệ, sinh manifest
+tools/test-cn.js           kiểm thử logic Công nghệ (node tools/test-cn.js)
 css/style.css              giao diện dùng chung
 css/ly-thuyet.css          giao diện trang lý thuyết Hóa (mục lục, khung ghi nhớ, mô phỏng, câu hỏi)
 js/ly-thuyet.js            trang lý thuyết: tự viết chỉ số công thức, mục lục, ô đáp án ẩn, câu tự kiểm tra

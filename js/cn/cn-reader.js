@@ -3,12 +3,11 @@
    (ly-thuyet.js dựng mục lục và cơ chế chấm câu hỏi từ DOM nên phải nạp SAU khi dựng xong). */
 (function (g) {
   'use strict';
-  var doc = g.document, CN = g.CN, BOOKS = g.CN_BOOKS || [], MAN = g.CN_MANIFEST || { chapters: {}, hsg: [] };
+  var doc = g.document, CN = g.CN, UI = g.CNUI, BOOKS = g.CN_BOOKS || [], MAN = g.CN_MANIFEST || { chapters: {}, hsg: [] };
   var app = doc.getElementById('app'), LET = 'ABCD';
 
   function $(s) { return doc.querySelector(s); }
   function esc(s) { return CN.esc(s); }
-  function two(n) { return (n < 10 ? '0' : '') + n; }
   function param(k) {
     var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(g.location.search);
     try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; }
@@ -21,32 +20,8 @@
   function bookOf(id) { return BOOKS.filter(function (b) { return b.id === id; })[0]; }
   function chapterMeta(book, ch) { return book.chapters.filter(function (c) { return c.ch === ch; })[0]; }
 
-  // Hình pixel bánh răng 15×15 (cùng bảng màu hoa anh đào của site), sinh bằng mã
-  function gearSvg() {
-    var C = 7, r = '', x, y;
-    function body(px, py) {
-      var dx = px - C, dy = py - C, d = Math.sqrt(dx * dx + dy * dy);
-      if (d <= 5.2) return true;
-      if (d <= 7.4) { var m = ((Math.atan2(dy, dx) * 180 / Math.PI) + 360) % 45; return m < 11.5 || m > 33.5; }
-      return false;
-    }
-    for (y = 0; y < 15; y++) {
-      for (x = 0; x < 15; x++) {
-        if (!body(x, y)) continue;
-        var d = Math.sqrt((x - C) * (x - C) + (y - C) * (y - C)), fill;
-        if (d <= 1.6) fill = '#9b1c40';
-        else if (d <= 2.7) fill = '#ffd166';
-        else if (!body(x - 1, y) || !body(x + 1, y) || !body(x, y - 1) || !body(x, y + 1)) fill = '#ff8fb3';
-        else fill = '#ffd3e2';
-        r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + fill + '"/>';
-      }
-    }
-    return '<svg viewBox="0 0 15 15" aria-hidden="true" shape-rendering="crispEdges">' + r + '</svg>';
-  }
-
   function footer(book, meta) {
-    var who = book ? '<b>' + esc(book.title.split(' · ')[0]) + '</b> · ' + esc(book.short) + (meta ? ' · Chương ' + meta.ch : '') : '<b>Công nghệ</b>';
-    return '<footer class="foot"><div class="wrap"><span>' + who + '</span><span>Nội dung soạn theo Chương trình GDPT 2018 (bám sách Kết nối tri thức), hãy đối chiếu SGK và giáo viên khi cần.</span></div></footer>';
+    return UI.footer(book ? '<b>' + esc(book.title.split(' · ')[0]) + '</b> · ' + esc(book.short) + (meta ? ' · Chương ' + meta.ch : '') : '<b>Công nghệ</b>');
   }
   function jumpToHash() {
     var id = g.location.hash.slice(1), el = id && doc.getElementById(decodeURIComponent(id));
@@ -106,8 +81,8 @@
       '<span class="chip">' + esc(book.title) + ' · Chương ' + meta.ch + '</span>' +
       '<h1' + (def.title.length > 22 ? ' class="cn-long"' : '') + '>' + esc(def.title) + '</h1><p class="lead">' + CN.text(def.lead) + '</p>' +
       '<div class="hero-cta"><a class="btn" href="#' + first + '">Bắt đầu học</a><a class="btn ghost" href="cong-nghe-de.html?b=' + book.id + '">Làm đề sách này</a></div></div>' +
-      '<div class="pixcard"><div class="pixpanel">' + gearSvg() + '</div><div class="pixcap">Chương ' + meta.ch + ' · ' + esc(book.short) + '</div>' +
-      '<div class="stats"><div class="stat"><b>' + two(def.lessons.length) + '</b><span>Bài học</span></div><div class="stat"><b>' + two(q) + '</b><span>Câu hỏi</span></div><div class="stat"><b>' + two(keys) + '</b><span>Ghi nhớ</span></div></div></div></div></section>';
+      '<div class="pixcard"><div class="pixpanel">' + UI.gear() + '</div><div class="pixcap">Chương ' + meta.ch + ' · ' + esc(book.short) + '</div>' +
+      '<div class="stats"><div class="stat"><b>' + UI.two(def.lessons.length) + '</b><span>Bài học</span></div><div class="stat"><b>' + UI.two(q) + '</b><span>Câu hỏi</span></div><div class="stat"><b>' + UI.two(keys) + '</b><span>Ghi nhớ</span></div></div></div></div></section>';
   }
 
   function render(book, meta, def) {
