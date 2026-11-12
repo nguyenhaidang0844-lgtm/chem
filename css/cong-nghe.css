@@ -1,0 +1,13 @@
+/* Mục Công nghệ · phần bổ sung cho style.css và ly-thuyet.css (cùng bảng màu bordeaux + hoa anh đào).
+   Chỉ khai báo thứ hai file kia chưa có. */
+
+/* Chương chưa viết / tham số sai */
+.cn-missing { max-width: 640px; margin: 56px auto; background: var(--card); border: 3px solid var(--burg-900); box-shadow: 8px 8px 0 var(--pink-500); padding: 26px; }
+.cn-missing h2 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; color: var(--burg-700); margin-bottom: 8px; }
+.cn-missing p { color: var(--muted); margin: 0 0 18px; }
+
+/* Tên chương dài: thu nhỏ chữ tiêu đề hero cho khỏi tràn nhiều dòng */
+.hero h1.cn-long { font-size: clamp(1.9rem, 4.6vw, 3.1rem); }
+
+/* Bài thực hành, dự án: nhãn nhỏ cạnh tiêu đề bài */
+.lesson-head .tagx { font: 800 .62rem/1 var(--font); letter-spacing: .1em; text-transform: uppercase; background: var(--pink-100); color: var(--burg-700); border: 2px solid var(--burg-700); padding: 5px 8px; }
