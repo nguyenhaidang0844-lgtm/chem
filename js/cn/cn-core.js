@@ -10,7 +10,7 @@
   var GRADE_TF = { 10: 1, 11: 1, 12: 2 };     // đề định hướng: số bộ đúng/sai mỗi lớp
   var LESSON_CAP = 2;                         // tối đa số câu cùng loại của một bài trong một đề
 
-  var CN = { chapters: {}, QUOTA: QUOTA, TF_SCORE: TF_SCORE, TRACKS: TRACKS };
+  var CN = { chapters: {}, hsgSets: {}, QUOTA: QUOTA, TF_SCORE: TF_SCORE, TRACKS: TRACKS };
 
   // ---------- RNG theo seed (mulberry32) ----------
   function rng(seed) {
@@ -174,6 +174,29 @@
     return { parts: { mcq: round2(mcq), tf: round2(tf) }, total: round2(mcq + tf) };
   }
 
+  // ---------- Đề tự luận HSG: đăng ký bộ đề, tính điểm tự chấm ----------
+  function hsg(set) { CN.hsgSets[set.id] = set; }
+  // ticks: { 'câu.phần.mục': true } (chỉ số từ 0); khóa lạ hoặc giá trị khác true bị bỏ qua
+  function hsgScore(set, ticks) {
+    var perQ = set.qs.map(function (q, qi) {
+      var s = 0;
+      q.parts.forEach(function (p, pi) {
+        p.rub.forEach(function (r, ri) { if (ticks && ticks[qi + '.' + pi + '.' + ri] === true) s += r[1]; });
+      });
+      return round2(s);
+    });
+    return { perQ: perQ, total: round2(perQ.reduce(function (a, b) { return a + b; }, 0)) };
+  }
+
+  // Chuỗi JSON trong localStorage -> bản đồ { khóa: giá trị }, chỉ giữ giá trị qua được valueOk; hỏng thì {}
+  function parseMap(raw, valueOk) {
+    var v, out = {};
+    try { v = JSON.parse(raw); } catch (e) { return out; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    Object.keys(v).forEach(function (k) { if (valueOk(v[k])) out[k] = v[k]; });
+    return out;
+  }
+
   // ---------- Lịch sử làm bài (lưu trong trình duyệt), đồng hồ ----------
   var HISTORY_MAX = 200;
   function validHistoryItem(h) {
@@ -233,6 +256,7 @@
 
   CN.rng = rng; CN.hashSeed = hashSeed; CN.esc = esc; CN.text = text; CN.fmt = fmt;
   CN.chapter = chapter; CN.questions = questions; CN.examCatalog = examCatalog; CN.buildExam = buildExam; CN.scoreExam = scoreExam;
+  CN.hsg = hsg; CN.hsgScore = hsgScore; CN.parseMap = parseMap;
   CN.scoreQuestion = scoreQuestion; CN.parseHistory = parseHistory; CN.addHistory = addHistory; CN.mmss = mmss; CN.durationFrom = durationFrom;
 
   g.CN = CN;

@@ -144,6 +144,45 @@ function validateBooks(books) {
   return errs;
 }
 
+// Bộ đề tự luận HSG: tổng điểm các mục biểu điểm phải bằng total
+function validateHsg(set) {
+  var errs = [];
+  if (!set || typeof set !== 'object') return ['bộ đề không hợp lệ'];
+  var w = 'bộ ' + set.id, sum = 0;
+  if (!/^hsg-(ind|agr)-\d+$/.test(set.id || '')) errs.push(w + ': id phải có dạng hsg-ind-N hoặc hsg-agr-N');
+  if (set.track !== 'ind' && set.track !== 'agr') errs.push(w + ': định hướng phải là ind hoặc agr');
+  if (!isStr(set.title)) errs.push(w + ': thiếu title');
+  if (!(typeof set.time === 'number' && set.time > 0)) errs.push(w + ': time phải là số dương (phút)');
+  if (!(typeof set.total === 'number' && set.total > 0)) errs.push(w + ': total phải là số dương');
+  if (!Array.isArray(set.qs) || !set.qs.length) return errs.concat(w + ': thiếu qs');
+  function html(s, where, label) {
+    if (!isStr(s)) { errs.push(where + ': thiếu ' + label); return; }
+    var be = balanceError(s); if (be) errs.push(where + ': ' + label + ': ' + be);
+    badChars(s, where, errs, label);
+  }
+  set.qs.forEach(function (q, qi) {
+    var wq = w + ' câu ' + (qi + 1);
+    if (q.no !== qi + 1) errs.push(wq + ': số câu phải là ' + (qi + 1) + ' (no = ' + q.no + ')');
+    if (!isStr(q.scope)) errs.push(wq + ': thiếu scope');
+    html(q.text, wq, 'text');
+    if (!Array.isArray(q.parts) || !q.parts.length) { errs.push(wq + ': thiếu parts'); return; }
+    q.parts.forEach(function (p, pi) {
+      var wp = wq + ' ý ' + (pi + 1);
+      if (!isStr(p.k)) errs.push(wp + ': thiếu k');
+      html(p.text, wp, 'text'); html(p.ans, wp, 'ans');
+      if (!Array.isArray(p.rub) || !p.rub.length) { errs.push(wp + ': thiếu rub (biểu điểm)'); return; }
+      p.rub.forEach(function (r, ri) {
+        if (!Array.isArray(r) || !isStr(r[0])) errs.push(wp + ' rub[' + ri + ']: cần [mô tả, điểm]');
+        else if (!(typeof r[1] === 'number' && r[1] > 0)) errs.push(wp + ' rub[' + ri + ']: điểm phải là số dương');
+        else sum += r[1];
+      });
+    });
+  });
+  sum = Math.round(sum * 100) / 100;
+  if (typeof set.total === 'number' && Math.abs(sum - set.total) > 1e-9) errs.push(w + ': tổng điểm biểu điểm (' + sum + ') khác total (' + set.total + ')');
+  return errs;
+}
+
 function readVm(file, ctx) {
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file, timeout: 3000 });
@@ -189,7 +228,11 @@ function checkAll(root, opts) {
       var file = path.join(hsgDir, name), where = rel(root, file), sets = [];
       try { readVm(file, { CN: { hsg: function (s) { sets.push(s); } } }); } catch (e) { errors.push(where + ': không chạy được: ' + e.message); return; }
       if (sets.length !== 1) { errors.push(where + ': file phải gọi đúng một lần CN.hsg(...)'); return; }
-      manifest.hsg.push({ id: sets[0].id, file: where, track: sets[0].track, title: sets[0].title });
+      if (sets[0].id + '.js' !== name) { errors.push(where + ': id "' + sets[0].id + '" không khớp tên file'); return; }
+      validateHsg(sets[0]).forEach(function (e) { errors.push(where + ' → ' + e); });
+      var scopes = [];
+      (sets[0].qs || []).forEach(function (q) { if (q && isStr(q.scope) && scopes.indexOf(q.scope) < 0) scopes.push(q.scope); });
+      manifest.hsg.push({ id: sets[0].id, file: where, track: sets[0].track, title: sets[0].title, time: sets[0].time, total: sets[0].total, qs: (sets[0].qs || []).length, scope: scopes.join('; ') });
     });
   }
   return { errors: errors, warnings: warnings, manifest: manifest, stats: stats };
@@ -205,7 +248,7 @@ function manifestSource(m) {
   return '/* SINH TỰ ĐỘNG bởi tools/check-cn.js, đừng sửa tay. */\nwindow.CN_MANIFEST = {\n  "chapters": {' + (body ? '\n' + body + '\n  ' : '') + '},\n  "hsg": ' + JSON.stringify(m.hsg) + '\n};\n';
 }
 
-module.exports = { validateChapter: validateChapter, validateBooks: validateBooks, checkAll: checkAll, buildManifest: buildManifest, manifestSource: manifestSource, balanceError: balanceError };
+module.exports = { validateChapter: validateChapter, validateBooks: validateBooks, validateHsg: validateHsg, checkAll: checkAll, buildManifest: buildManifest, manifestSource: manifestSource, balanceError: balanceError };
 
 if (require.main === module) {
   var args = process.argv.slice(2), root = path.join(__dirname, '..');

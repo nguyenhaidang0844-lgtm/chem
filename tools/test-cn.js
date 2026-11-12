@@ -248,6 +248,71 @@ test('scoreQuestion: trắc nghiệm 0,25 ; đúng/sai theo số ý đúng ; b�
   assert.strictEqual(CN.scoreQuestion(tf, undefined), 0);
 });
 
+// ---------- đề tự luận HSG ----------
+function goodHsg() {
+  return { id: 'hsg-ind-1', track: 'ind', title: 'Đề luyện số 1', time: 120, total: 4, qs: [
+    { no: 1, scope: 'Công nghệ 10 · Chương 1', text: '<p>Câu 1?</p>', parts: [
+      { k: 'a', text: 'Ý a', ans: '<p>Đáp án a</p>', rub: [['Nêu đúng X', 0.5], ['Nêu đúng Y', 0.5]] },
+      { k: 'b', text: 'Ý b', ans: '<p>Đáp án b</p>', rub: [['Giải đúng', 1]] }] },
+    { no: 2, scope: 'Công nghệ 10 · Chương 2', text: '<p>Câu 2?</p>', parts: [
+      { k: 'a', text: 'Ý a', ans: '<p>Đáp án</p>', rub: [['Bước 1', 1.5], ['Bước 2', 0.5]] }] }] };
+}
+test('hsgScore: tích hết = total, không tích = 0, tích một phần cộng đúng, khóa lạ bị bỏ qua', function () {
+  var CN = fresh(), set = goodHsg(), all = {};
+  set.qs.forEach(function (q, qi) { q.parts.forEach(function (p, pi) { p.rub.forEach(function (r, ri) { all[qi + '.' + pi + '.' + ri] = true; }); }); });
+  assert.strictEqual(CN.hsgScore(set, all).total, 4);
+  assert.deepStrictEqual(CN.hsgScore(set, all).perQ, [2, 2]);
+  assert.strictEqual(CN.hsgScore(set, {}).total, 0);
+  assert.strictEqual(CN.hsgScore(set, null).total, 0);
+  var some = CN.hsgScore(set, { '0.0.0': true, '1.0.1': true });
+  assert.deepStrictEqual(some.perQ, [0.5, 0.5]);
+  assert.strictEqual(some.total, 1);
+  assert.strictEqual(CN.hsgScore(set, { '9.9.9': true, '0.0.0': 'yes', '0.0.1': false }).total, 0);
+});
+test('parseMap: đọc bản nháp/ô tích từ localStorage, hỏng thì trả {} và lọc giá trị sai kiểu', function () {
+  var CN = fresh(), isStr = function (v) { return typeof v === 'string'; }, isTrue = function (v) { return v === true; };
+  assert.deepStrictEqual(CN.parseMap(null, isStr), {});
+  assert.deepStrictEqual(CN.parseMap('{bad', isStr), {});
+  assert.deepStrictEqual(CN.parseMap('[1,2]', isStr), {});
+  assert.deepStrictEqual(CN.parseMap('"x"', isStr), {});
+  assert.deepStrictEqual(CN.parseMap('{"0.0":"nháp","0.1":5,"0.2":null}', isStr), { '0.0': 'nháp' });
+  assert.deepStrictEqual(CN.parseMap('{"0.0.0":true,"0.0.1":false,"0.0.2":"yes"}', isTrue), { '0.0.0': true });
+});
+test('CN.hsg: đăng ký bộ đề theo id', function () {
+  var CN = fresh(); CN.hsgSets = {};
+  var set = goodHsg(); CN.hsg(set);
+  assert.strictEqual(CN.hsgSets['hsg-ind-1'], set);
+});
+test('validateHsg: bộ đề tốt không lỗi; tổng điểm lệch, thiếu đáp án, id sai, thứ tự câu sai đều bị bắt', function () {
+  var v = chk().validateHsg;
+  assert.deepStrictEqual(v(goodHsg()), []);
+  var s = goodHsg(); s.total = 20;
+  assert.ok(has(v(s), /tổng điểm biểu điểm \(4\) khác total \(20\)/));
+  s = goodHsg(); s.qs[0].parts[0].ans = '';
+  assert.ok(has(v(s), /thiếu ans/));
+  s = goodHsg(); s.id = 'de-hsg';
+  assert.ok(has(v(s), /id phải có dạng/));
+  s = goodHsg(); s.track = 'zzz';
+  assert.ok(has(v(s), /định hướng/));
+  s = goodHsg(); s.qs[1].no = 5;
+  assert.ok(has(v(s), /số câu/));
+  s = goodHsg(); s.qs[0].parts[1].rub = [['Sai điểm', 0]];
+  assert.ok(has(v(s), /điểm phải là số dương/));
+  s = goodHsg(); s.qs[0].text = '<div>không đóng';
+  assert.ok(has(v(s), /không đóng/));
+});
+test('checkAll: quét js/cn/hsg, ghi manifest, id phải trùng tên file', function () {
+  var root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/hsg/hsg-ind-1.js': 'CN.hsg(' + JSON.stringify(goodHsg()) + ');' });
+  var r = chk().checkAll(root);
+  assert.deepStrictEqual(r.errors, []);
+  assert.deepStrictEqual(r.manifest.hsg, [{ id: 'hsg-ind-1', file: 'js/cn/hsg/hsg-ind-1.js', track: 'ind', title: 'Đề luyện số 1', time: 120, total: 4, qs: 2, scope: 'Công nghệ 10 · Chương 1; Công nghệ 10 · Chương 2' }]);
+  root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/hsg/hsg-ind-9.js': 'CN.hsg(' + JSON.stringify(goodHsg()) + ');' });
+  assert.ok(has(chk().checkAll(root).errors, /không khớp tên file/));
+  var bad = goodHsg(); bad.total = 7;
+  root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/hsg/hsg-ind-1.js': 'CN.hsg(' + JSON.stringify(bad) + ');' });
+  assert.ok(has(chk().checkAll(root).errors, /khác total/));
+});
+
 // ---------- bộ kiểm tra dữ liệu (tools/check-cn.js) ----------
 function chk() { return require(path.join(__dirname, 'check-cn.js')); }
 var BOOK = {
