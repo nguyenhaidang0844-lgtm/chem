@@ -5,5 +5,5 @@ window.CN_MANIFEST = {
     "cn10-tk:2": {"file":"js/cn/data/cn10-tk/c2.js","lessons":9,"mc":55,"tf":9},
     "cn10-tk:3": {"file":"js/cn/data/cn10-tk/c3.js","lessons":6,"mc":37,"tf":6}
   },
-  "hsg": []
+  "hsg": [{"id":"hsg-ind-1","file":"js/cn/hsg/hsg-ind-1.js","track":"ind","title":"Đề luyện thử số 1 · Công nghệ 10","time":120,"total":20,"qs":6,"scope":"Công nghệ 10 · Thiết kế và Công nghệ (Chương 1–3)"}]
 };

@@ -152,6 +152,7 @@ function validateHsg(set) {
   if (!/^hsg-(ind|agr)-\d+$/.test(set.id || '')) errs.push(w + ': id phải có dạng hsg-ind-N hoặc hsg-agr-N');
   if (set.track !== 'ind' && set.track !== 'agr') errs.push(w + ': định hướng phải là ind hoặc agr');
   if (!isStr(set.title)) errs.push(w + ': thiếu title');
+  if (set.scope !== undefined && !isStr(set.scope)) errs.push(w + ': scope phải là chuỗi không rỗng');
   if (!(typeof set.time === 'number' && set.time > 0)) errs.push(w + ': time phải là số dương (phút)');
   if (!(typeof set.total === 'number' && set.total > 0)) errs.push(w + ': total phải là số dương');
   if (!Array.isArray(set.qs) || !set.qs.length) return errs.concat(w + ': thiếu qs');
@@ -232,7 +233,7 @@ function checkAll(root, opts) {
       validateHsg(sets[0]).forEach(function (e) { errors.push(where + ' → ' + e); });
       var scopes = [];
       (sets[0].qs || []).forEach(function (q) { if (q && isStr(q.scope) && scopes.indexOf(q.scope) < 0) scopes.push(q.scope); });
-      manifest.hsg.push({ id: sets[0].id, file: where, track: sets[0].track, title: sets[0].title, time: sets[0].time, total: sets[0].total, qs: (sets[0].qs || []).length, scope: scopes.join('; ') });
+      manifest.hsg.push({ id: sets[0].id, file: where, track: sets[0].track, title: sets[0].title, time: sets[0].time, total: sets[0].total, qs: (sets[0].qs || []).length, scope: isStr(sets[0].scope) ? sets[0].scope.trim() : scopes.join('; ') });
     });
   }
   return { errors: errors, warnings: warnings, manifest: manifest, stats: stats };

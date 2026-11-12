@@ -312,6 +312,15 @@ test('checkAll: quét js/cn/hsg, ghi manifest, id phải trùng tên file', func
   root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/hsg/hsg-ind-1.js': 'CN.hsg(' + JSON.stringify(bad) + ');' });
   assert.ok(has(chk().checkAll(root).errors, /khác total/));
 });
+test('checkAll: bộ đề có scope riêng thì manifest dùng đúng chuỗi đó; scope không phải chuỗi là lỗi', function () {
+  var s = goodHsg(); s.scope = 'Công nghệ 10 (Chương 1–2)';
+  var root = tmpSite({ 'js/cn/books.js': BOOKS_JS, 'js/cn/hsg/hsg-ind-1.js': 'CN.hsg(' + JSON.stringify(s) + ');' });
+  var r = chk().checkAll(root);
+  assert.deepStrictEqual(r.errors, []);
+  assert.strictEqual(r.manifest.hsg[0].scope, 'Công nghệ 10 (Chương 1–2)');
+  var bad = goodHsg(); bad.scope = 5;
+  assert.ok(has(chk().validateHsg(bad), /scope/));
+});
 
 // ---------- bộ kiểm tra dữ liệu (tools/check-cn.js) ----------
 function chk() { return require(path.join(__dirname, 'check-cn.js')); }
