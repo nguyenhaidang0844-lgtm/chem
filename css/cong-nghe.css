@@ -27,5 +27,12 @@
 .cn-facts li { margin: .5em 0; }
 .cn-facts li::marker { color: var(--burg-600); }
 
+/* ---- Trang luyện đề ---- */
+.cn-sub { margin: 26px 0 6px; font-size: .95rem; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; color: var(--burg-700); }
+.cn-empty { margin: 6px 0 4px; padding: 12px 14px; background: var(--pink-50); border: 2px dashed var(--burg-600); font-size: .9rem; color: var(--muted); }
+.cn-reason { color: var(--muted); font-size: .8rem; }
+.cn-loading { padding: 56px 0; font-weight: 700; color: var(--burg-700); }
+.cn-missing .btn { margin-top: 2px; }
+
 /* Bài thực hành, dự án: nhãn nhỏ cạnh tiêu đề bài */
 .lesson-head .tagx { font: 800 .62rem/1 var(--font); letter-spacing: .1em; text-transform: uppercase; background: var(--pink-100); color: var(--burg-700); border: 2px solid var(--burg-700); padding: 5px 8px; }

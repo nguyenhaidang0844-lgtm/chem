@@ -156,18 +156,42 @@
 
   // ---------- Chấm điểm: trắc nghiệm 0,25 ; đúng/sai theo TF_SCORE ----------
   function round2(x) { return Math.round(x * 100) / 100; }
+  function scoreQuestion(q, a) {   // điểm một câu; a là chỉ số đáp án (mcq) hoặc mảng 4 true/false/undefined (tf)
+    if (q.type === 'mcq') return a === q.correct ? 0.25 : 0;
+    if (q.type === 'tf' && a) {
+      var ok = 0;
+      q.items.forEach(function (it, k) { if (a[k] === it.a) ok++; });
+      return TF_SCORE[ok];
+    }
+    return 0;
+  }
   function scoreExam(qs, answers) {
     var mcq = 0, tf = 0;
     qs.forEach(function (q, i) {
-      var a = answers ? answers[i] : undefined;
-      if (q.type === 'mcq') { if (a === q.correct) mcq += 0.25; }
-      else if (q.type === 'tf' && a) {
-        var ok = 0;
-        q.items.forEach(function (it, k) { if (a[k] === it.a) ok++; });
-        tf += TF_SCORE[ok];
-      }
+      var s = scoreQuestion(q, answers ? answers[i] : undefined);
+      if (q.type === 'mcq') mcq += s; else tf += s;
     });
     return { parts: { mcq: round2(mcq), tf: round2(tf) }, total: round2(mcq + tf) };
+  }
+
+  // ---------- Lịch sử làm bài (lưu trong trình duyệt), đồng hồ ----------
+  var HISTORY_MAX = 200;
+  function validHistoryItem(h) {
+    return !!h && typeof h === 'object' && typeof h.id === 'string' && typeof h.title === 'string' && typeof h.date === 'string' &&
+      (h.mode === 'thi' || h.mode === 'luyen') && typeof h.total === 'number' && isFinite(h.total) && h.total >= 0 && h.total <= 10;
+  }
+  // Chuỗi lưu trong localStorage -> mảng hợp lệ; hỏng thì trả [] (không ném lỗi)
+  function parseHistory(raw) {
+    var v;
+    try { v = JSON.parse(raw); } catch (e) { return []; }
+    return Array.isArray(v) ? v.filter(validHistoryItem).slice(0, HISTORY_MAX) : [];
+  }
+  function addHistory(list, item) { return [item].concat(list).slice(0, HISTORY_MAX); }
+  function mmss(s) { s = Math.max(0, Math.floor(s)); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  // ?dur=<giây> rút ngắn đồng hồ để kiểm thử; không hợp lệ (ngoài 1–7200) thì dùng mặc định
+  function durationFrom(search, def) {
+    var m = /[?&]dur=(\d+)(?:&|$)/.exec(String(search || '')), n = m ? parseInt(m[1], 10) : 0;
+    return n >= 1 && n <= 7200 ? n : def;
   }
 
   // ---------- Danh mục đề ----------
@@ -209,6 +233,7 @@
 
   CN.rng = rng; CN.hashSeed = hashSeed; CN.esc = esc; CN.text = text; CN.fmt = fmt;
   CN.chapter = chapter; CN.questions = questions; CN.examCatalog = examCatalog; CN.buildExam = buildExam; CN.scoreExam = scoreExam;
+  CN.scoreQuestion = scoreQuestion; CN.parseHistory = parseHistory; CN.addHistory = addHistory; CN.mmss = mmss; CN.durationFrom = durationFrom;
 
   g.CN = CN;
   if (typeof module !== 'undefined' && module.exports) module.exports = CN;

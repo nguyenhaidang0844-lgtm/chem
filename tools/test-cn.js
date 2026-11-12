@@ -203,6 +203,51 @@ test('buildExam: đề định hướng chia 8/8/8 trắc nghiệm và 1/1/2 đ�
   assert.deepStrictEqual(cnt.tf, { 10: 1, 11: 1, 12: 2 });
 });
 
+// ---------- lịch sử làm bài, đồng hồ, chấm từng câu ----------
+test('parseHistory: null, JSON hỏng, không phải mảng, phần tử rác đều không ném lỗi', function () {
+  var CN = fresh(), good = { id: 'b:cn10-tk:r', title: 'Đề trộn', mode: 'thi', total: 7.5, used: 1200, date: '12/11/2026 10:00', seed: 5 };
+  assert.deepStrictEqual(CN.parseHistory(null), []);
+  assert.deepStrictEqual(CN.parseHistory(undefined), []);
+  assert.deepStrictEqual(CN.parseHistory('{bad'), []);
+  assert.deepStrictEqual(CN.parseHistory('{"a":1}'), []);
+  var junk = [good, null, 5, 'x', { id: 1 }, { id: 'a', title: 't', mode: 'thi', total: 'zz', date: 'd' }, { id: 'a', title: 't', mode: 'thi', total: 11, date: 'd' }, { id: 'a', title: 't', mode: 'lạ', total: 1, date: 'd' }, good];
+  assert.deepStrictEqual(CN.parseHistory(JSON.stringify(junk)), [good, good]);
+});
+test('addHistory: bài mới lên đầu, giữ tối đa 200 dòng, không sửa mảng cũ', function () {
+  var CN = fresh(), list = [], i;
+  for (i = 0; i < 205; i++) list = CN.addHistory(list, { id: 'x', title: 't', mode: 'thi', total: 1, date: 'd' + i });
+  assert.strictEqual(list.length, 200);
+  assert.strictEqual(list[0].date, 'd204');
+  var before = list.slice(); CN.addHistory(list, { id: 'y', title: 't', mode: 'thi', total: 1, date: 'z' });
+  assert.deepStrictEqual(list, before);
+});
+test('mmss: dạng mm:ss, số âm thành 00:00', function () {
+  var CN = fresh();
+  assert.strictEqual(CN.mmss(0), '00:00');
+  assert.strictEqual(CN.mmss(75), '01:15');
+  assert.strictEqual(CN.mmss(3000), '50:00');
+  assert.strictEqual(CN.mmss(-5), '00:00');
+});
+test('durationFrom: lấy ?dur= (giây) nếu hợp lệ, còn lại dùng mặc định', function () {
+  var CN = fresh();
+  assert.strictEqual(CN.durationFrom('?dur=10', 3000), 10);
+  assert.strictEqual(CN.durationFrom('?b=cn10-tk&dur=45&mock=1', 3000), 45);
+  assert.strictEqual(CN.durationFrom('?dur=abc', 3000), 3000);
+  assert.strictEqual(CN.durationFrom('?dur=0', 3000), 3000);
+  assert.strictEqual(CN.durationFrom('?dur=99999', 3000), 3000);
+  assert.strictEqual(CN.durationFrom('', 3000), 3000);
+});
+test('scoreQuestion: trắc nghiệm 0,25 ; đúng/sai theo số ý đúng ; bỏ trống 0', function () {
+  var CN = fresh(); synthBook(CN, 'cn10-tk', 3, 8);
+  var ex = CN.buildExam(bookEntry('cn10-tk'), 7), mc = ex[0], tf = ex[24];
+  assert.strictEqual(CN.scoreQuestion(mc, mc.correct), 0.25);
+  assert.strictEqual(CN.scoreQuestion(mc, (mc.correct + 1) % 4), 0);
+  assert.strictEqual(CN.scoreQuestion(mc, undefined), 0);
+  assert.strictEqual(CN.scoreQuestion(tf, tf.items.map(function (it) { return it.a; })), 1);
+  assert.strictEqual(CN.scoreQuestion(tf, tf.items.map(function (it, k) { return k < 2 ? it.a : !it.a; })), 0.25);
+  assert.strictEqual(CN.scoreQuestion(tf, undefined), 0);
+});
+
 // ---------- bộ kiểm tra dữ liệu (tools/check-cn.js) ----------
 function chk() { return require(path.join(__dirname, 'check-cn.js')); }
 var BOOK = {

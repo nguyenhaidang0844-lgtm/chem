@@ -49,10 +49,10 @@
   function acct() {
     return g.Backend && g.Backend.enabled ? '<button class="link" type="button" data-g="acct" style="color:#fff;background:none;border:0;cursor:pointer;font:inherit">Tài khoản</button>' : '';
   }
-  // sub: chữ nhỏ cạnh tên; right: HTML các liên kết/nút bên phải
-  function topbar(sub, right) {
+  // sub: chữ nhỏ cạnh tên; right: HTML các liên kết/nút bên phải; noAcct: bỏ nút Tài khoản (màn làm bài cần chỗ cho đồng hồ và nút nộp)
+  function topbar(sub, right, noAcct) {
     return '<header class="topbar"><div class="wrap topbar-in"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">' + sakura() + '<span>Công nghệ' +
-      (sub ? '<small>' + g.CN.esc(sub) + '</small>' : '') + '</span></a><div class="tb-right">' + acct() + (right || '') + '</div></div></header>';
+      (sub ? '<small>' + g.CN.esc(sub) + '</small>' : '') + '</span></a><div class="tb-right">' + (noAcct ? '' : acct()) + (right || '') + '</div></div></header>';
   }
   function footer(left, right) {
     return '<footer class="foot"><div class="wrap"><span>' + left + '</span><span>' + (right || 'Nội dung soạn theo Chương trình GDPT 2018 (bám sách Kết nối tri thức), hãy đối chiếu SGK và giáo viên khi cần.') + '</span></div></footer>';
