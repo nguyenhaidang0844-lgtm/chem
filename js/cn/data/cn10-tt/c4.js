@@ -116,7 +116,7 @@ CN.chapter({
 <h3>I. Các cấp giống</h3>
 <figure class="fig"><svg viewBox="0 0 360 100" role="img" aria-label="Chuỗi cấp giống: giống tác giả nhân thành siêu nguyên chủng, rồi nguyên chủng, rồi giống xác nhận dùng cho sản xuất đại trà">
 <g fill="#ffe6ee" stroke="#2a0a14" stroke-width="2"><rect x="2" y="16" width="74" height="52"/><rect x="96" y="16" width="74" height="52"/><rect x="190" y="16" width="74" height="52"/><rect x="284" y="16" width="74" height="52" fill="#ffd166"/></g>
-<g font-size="11" font-weight="800" fill="#2a0a14" text-anchor="middle"><text x="39" y="38">Giống</text><text x="39" y="54">tác giả</text><text x="133" y="38">Siêu</text><text x="133" y="54">nguyên chủng</text><text x="227" y="38">Nguyên</text><text x="227" y="54">chủng</text><text x="321" y="38">Giống</text><text x="321" y="54">xác nhận</text></g>
+<g font-size="11" font-weight="800" fill="#2a0a14" text-anchor="middle"><text x="39" y="38">Giống</text><text x="39" y="54">tác giả</text><text x="133" y="38">Siêu nguyên</text><text x="133" y="54">chủng</text><text x="227" y="38">Nguyên</text><text x="227" y="54">chủng</text><text x="321" y="38">Giống</text><text x="321" y="54">xác nhận</text></g>
 <g stroke="#9b1c40" stroke-width="2.5" fill="none"><path d="M76 42 H89"/><path d="M170 42 H183"/><path d="M264 42 H277"/></g>
 <g fill="#9b1c40"><path d="M96 42 l-8 -5 v10 z"/><path d="M190 42 l-8 -5 v10 z"/><path d="M284 42 l-8 -5 v10 z"/></g>
 <text x="321" y="88" font-size="11" font-weight="700" fill="#9b1c40" text-anchor="middle">↓ đại trà</text>
