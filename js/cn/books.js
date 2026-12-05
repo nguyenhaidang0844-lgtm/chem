@@ -29,18 +29,23 @@
       ]
     },
     {
-      id: 'cn12-ddt', track: 'ind', grade: 12, short: 'Điện – điện tử', title: 'Công nghệ 12 · Công nghệ Điện – điện tử', toc: 'partial',
-      note: 'Mới có phần Kĩ thuật điện (Bài 1–12, đọc nguyên văn). Phần Điện tử (từ Bài 13, có Khuếch đại thuật toán, Tín hiệu số và cổng logic, Mạch xử lí tín hiệu điện tử số, Khái quát về vi điều khiển, Bo mạch lập trình vi điều khiển) chưa xác nhận tên chương/bài; bài Tổng ôn thêm khi đủ.',
-      desc: 'Kĩ thuật điện: mạch điện xoay chiều ba pha, hệ thống điện quốc gia, hệ thống điện trong gia đình, an toàn và tiết kiệm điện năng. Phần điện tử sẽ được bổ sung.',
+      id: 'cn12-ddt', track: 'ind', grade: 12, short: 'Điện – điện tử', title: 'Công nghệ 12 · Công nghệ Điện – điện tử', toc: 'verified',
+      note: 'Mục lục khớp ở loigiaihay, giáo án VietJack và vietjack.me; Bài 7 loigiaihay ghi "Mạch điện", hai nguồn kia ghi "Mạng điện".',
+      desc: 'Kĩ thuật điện (mạch ba pha, hệ thống điện quốc gia, điện trong gia đình, an toàn, tiết kiệm điện) và kĩ thuật điện tử (linh kiện, khuếch đại thuật toán, điện tử số, vi điều khiển).',
       chapters: [
         { ch: 1, title: 'Giới thiệu chung về kĩ thuật điện', lessons: [[1, 'Giới thiệu tổng quan về kĩ thuật điện'], [2, 'Ngành nghề trong lĩnh vực kĩ thuật điện']] },
-        { ch: 2, title: 'Hệ thống điện quốc gia', lessons: [[3, 'Mạch điện xoay chiều ba pha'], [4, 'Hệ thống điện quốc gia'], [5, 'Sản xuất điện năng'], [6, 'Mạng điện sản xuất quy mô nhỏ'], [7, 'Mạch điện hạ áp dùng trong sinh hoạt']] },
+        { ch: 2, title: 'Hệ thống điện quốc gia', lessons: [[3, 'Mạch điện xoay chiều ba pha'], [4, 'Hệ thống điện quốc gia'], [5, 'Sản xuất điện năng'], [6, 'Mạng điện sản xuất quy mô nhỏ'], [7, 'Mạng điện hạ áp dùng trong sinh hoạt']] },
         { ch: 3, title: 'Hệ thống điện trong gia đình', lessons: [[8, 'Hệ thống điện trong gia đình'], [9, 'Thiết bị điện trong hệ thống điện gia đình'], [10, 'Thiết kế và lắp đặt mạch điện điều khiển trong gia đình']] },
-        { ch: 4, title: 'An toàn và tiết kiệm điện năng', lessons: [[11, 'An toàn điện'], [12, 'Tiết kiệm điện năng']] }
+        { ch: 4, title: 'An toàn và tiết kiệm điện năng', lessons: [[11, 'An toàn điện'], [12, 'Tiết kiệm điện năng']] },
+        { ch: 5, title: 'Giới thiệu chung về kĩ thuật điện tử', lessons: [[13, 'Khái quát về kĩ thuật điện tử'], [14, 'Ngành nghề và dịch vụ trong lĩnh vực kĩ thuật điện tử']] },
+        { ch: 6, title: 'Linh kiện điện tử', lessons: [[15, 'Điện trở, tụ điện và cuộn cảm'], [16, 'Diode, transistor và mạch tích hợp IC'], [17, 'Thực hành: Mạch phát hiện dòng điện xoay chiều trong dây dẫn']] },
+        { ch: 7, title: 'Điện tử tương tự', lessons: [[18, 'Giới thiệu về điện tử tương tự'], [19, 'Khuếch đại thuật toán'], [20, 'Thực hành: Mạch khuếch đại đảo']] },
+        { ch: 8, title: 'Điện tử số', lessons: [[21, 'Tín hiệu số và các cổng logic cơ bản'], [22, 'Một số mạch xử lí tín hiệu trong điện tử số'], [23, 'Thực hành: Lắp ráp, kiểm tra mạch báo cháy sử dụng các cổng logic cơ bản']] },
+        { ch: 9, title: 'Vi điều khiển', lessons: [[24, 'Khái quát về vi điều khiển'], [25, 'Bo mạch lập trình vi điều khiển'], [26, 'Thực hành: Thiết kế, lắp ráp, kiểm tra mạch tự động điều chỉnh cường độ sáng của LED theo môi trường xung quanh'], [0, 'Tổng ôn Công nghệ 12 · Điện – điện tử']] }
       ]
     },
     {
-      id: 'cn10-tt', track: 'agr', grade: 10, short: 'Trồng trọt', title: 'Công nghệ 10 · Công nghệ trồng trọt', toc: 'summary',
+      id: 'cn10-tt', track: 'agr', grade: 10, short: 'Trồng trọt', title: 'Công nghệ 10 · Công nghệ trồng trọt', toc: 'verified',
       desc: 'Đất trồng, phân bón, giống cây trồng, phòng trừ sâu bệnh, kĩ thuật trồng trọt, trồng trọt công nghệ cao và bảo vệ môi trường.',
       chapters: [
         { ch: 1, title: 'Giới thiệu chung về trồng trọt', lessons: [[1, 'Giới thiệu về trồng trọt'], [2, 'Cây trồng và các yếu tố chính trong trồng trọt']] },
@@ -54,27 +59,32 @@
       ]
     },
     {
-      id: 'cn11-cn', track: 'agr', grade: 11, short: 'Chăn nuôi', title: 'Công nghệ 11 · Công nghệ chăn nuôi', toc: 'summary',
+      id: 'cn11-cn', track: 'agr', grade: 11, short: 'Chăn nuôi', title: 'Công nghệ 11 · Công nghệ chăn nuôi', toc: 'verified',
       desc: 'Giống vật nuôi, thức ăn chăn nuôi, phòng và trị bệnh, chuồng nuôi và chăm sóc, chăn nuôi công nghệ cao, bảo vệ môi trường.',
       chapters: [
         { ch: 1, title: 'Giới thiệu chung về chăn nuôi', lessons: [[1, 'Vai trò và triển vọng của chăn nuôi'], [2, 'Vật nuôi và phương thức chăn nuôi']] },
         { ch: 2, title: 'Công nghệ giống vật nuôi', lessons: [[3, 'Khái niệm, vai trò của giống trong chăn nuôi'], [4, 'Chọn giống vật nuôi'], [5, 'Nhân giống vật nuôi'], [6, 'Ứng dụng công nghệ sinh học trong chọn và nhân giống vật nuôi']] },
-        { ch: 3, title: 'Công nghệ thức ăn chăn nuôi', lessons: [[7, 'Thức ăn và nhu cầu dinh dưỡng của vật nuôi'], [8, 'Sản xuất và chế biến thức ăn chăn nuôi'], [9, 'Bảo quản thức ăn chăn nuôi'], [10, 'Thực hành chế biến, bảo quản thức ăn cho vật nuôi']] },
+        { ch: 3, title: 'Công nghệ thức ăn chăn nuôi', lessons: [[7, 'Thức ăn và nhu cầu dinh dưỡng của vật nuôi'], [8, 'Sản xuất và chế biến thức ăn chăn nuôi'], [9, 'Bảo quản thức ăn chăn nuôi'], [10, 'Thực hành: Chế biến, bảo quản thức ăn cho vật nuôi']] },
         { ch: 4, title: 'Phòng, trị bệnh cho vật nuôi', lessons: [[11, 'Vai trò của phòng, trị bệnh trong chăn nuôi'], [12, 'Một số bệnh phổ biến ở lợn và biện pháp phòng, trị'], [13, 'Một số bệnh phổ biến ở gia cầm và biện pháp phòng, trị'], [14, 'Một số bệnh phổ biến ở trâu, bò và biện pháp phòng, trị'], [15, 'Ứng dụng công nghệ sinh học trong phòng, trị bệnh vật nuôi']] },
         { ch: 5, title: 'Công nghệ chăn nuôi', lessons: [[16, 'Chuồng nuôi và biện pháp vệ sinh trong chăn nuôi'], [17, 'Nuôi dưỡng và chăm sóc vật nuôi'], [18, 'Chăn nuôi theo tiêu chuẩn VietGAP'], [19, 'Chăn nuôi công nghệ cao'], [20, 'Bảo quản và chế biến sản phẩm chăn nuôi']] },
-        { ch: 6, title: 'Bảo vệ môi trường', lessons: [[21, 'Sự cần thiết phải bảo vệ môi trường trong chăn nuôi'], [22, 'Xử lí chất thải chăn nuôi'], [0, 'Tổng ôn Công nghệ 11 · Chăn nuôi']] }
+        { ch: 6, title: 'Bảo vệ môi trường trong chăn nuôi', lessons: [[21, 'Sự cần thiết phải bảo vệ môi trường trong chăn nuôi'], [22, 'Xử lí chất thải chăn nuôi'], [0, 'Tổng ôn Công nghệ 11 · Chăn nuôi']] }
       ]
     },
     {
-      id: 'cn12-lts', track: 'agr', grade: 12, short: 'Lâm nghiệp – Thủy sản', title: 'Công nghệ 12 · Công nghệ Lâm nghiệp – Thủy sản', toc: 'partial',
-      note: 'Nguồn tóm tắt liệt kê 5 chương, 12 bài; sách có thể còn các chương nuôi thủy sản ở cuối, chưa xác nhận. Bài Tổng ôn thêm khi đủ.',
-      desc: 'Lâm nghiệp: vai trò, trồng và chăm sóc, bảo vệ và khai thác rừng bền vững. Thủy sản: vai trò, các nhóm thủy sản và môi trường nuôi.',
+      id: 'cn12-lts', track: 'agr', grade: 12, short: 'Lâm nghiệp – Thủy sản', title: 'Công nghệ 12 · Công nghệ Lâm nghiệp – Thủy sản', toc: 'verified',
+      note: 'Mục lục 10 chương, 27 bài theo giáo án VietJack và vietjack.me.',
+      desc: 'Lâm nghiệp (vai trò, trồng, chăm sóc, bảo vệ, khai thác rừng) và thủy sản (môi trường, giống, thức ăn, nuôi, bảo quản, phòng trị bệnh, bảo vệ nguồn lợi).',
       chapters: [
         { ch: 1, title: 'Giới thiệu chung về lâm nghiệp', lessons: [[1, 'Vai trò và triển vọng của lâm nghiệp'], [2, 'Các hoạt động lâm nghiệp cơ bản và nguyên nhân chủ yếu làm suy thoái tài nguyên rừng']] },
         { ch: 2, title: 'Trồng và chăm sóc rừng', lessons: [[3, 'Vai trò, nhiệm vụ của trồng và chăm sóc rừng'], [4, 'Quy luật sinh trưởng và phát triển của cây rừng'], [5, 'Kĩ thuật trồng và chăm sóc rừng']] },
         { ch: 3, title: 'Bảo vệ và khai thác tài nguyên rừng bền vững', lessons: [[6, 'Ý nghĩa, nhiệm vụ, thực trạng của việc bảo vệ và khai thác rừng'], [7, 'Biện pháp bảo vệ và khai thác tài nguyên rừng']] },
         { ch: 4, title: 'Giới thiệu chung về thủy sản', lessons: [[8, 'Vai trò và triển vọng của thủy sản'], [9, 'Các nhóm thủy sản và một số phương thức nuôi phổ biến']] },
-        { ch: 5, title: 'Môi trường nuôi thủy sản', lessons: [[10, 'Giới thiệu về môi trường nuôi thủy sản'], [11, 'Quản lí môi trường nuôi thủy sản'], [12, 'Biện pháp xử lí môi trường nuôi thủy sản']] }
+        { ch: 5, title: 'Môi trường nuôi thủy sản', lessons: [[10, 'Giới thiệu về môi trường nuôi thủy sản'], [11, 'Quản lí môi trường nuôi thủy sản'], [12, 'Biện pháp xử lí môi trường nuôi thủy sản']] },
+        { ch: 6, title: 'Công nghệ giống thủy sản', lessons: [[13, 'Vai trò của giống thủy sản'], [14, 'Sinh sản của cá và tôm'], [15, 'Ứng dụng công nghệ sinh học trong chọn và nhân giống thủy sản']] },
+        { ch: 7, title: 'Công nghệ thức ăn thủy sản', lessons: [[16, 'Thức ăn thủy sản'], [17, 'Phương pháp bảo quản và chế biến thức ăn thủy sản'], [18, 'Ứng dụng công nghệ sinh học trong bảo quản, chế biến thức ăn thủy sản']] },
+        { ch: 8, title: 'Công nghệ nuôi thủy sản', lessons: [[19, 'Công nghệ nuôi một số loài thủy sản phổ biến ở Việt Nam'], [20, 'Nuôi thủy sản theo tiêu chuẩn VietGAP'], [21, 'Một số ứng dụng công nghệ cao trong nuôi thủy sản'], [22, 'Bảo quản và chế biến sản phẩm thủy sản']] },
+        { ch: 9, title: 'Phòng, trị bệnh thủy sản', lessons: [[23, 'Vai trò của phòng, trị bệnh thủy sản'], [24, 'Một số bệnh thủy sản phổ biến và biện pháp phòng, trị'], [25, 'Ứng dụng công nghệ sinh học trong phòng, trị bệnh thủy sản']] },
+        { ch: 10, title: 'Bảo vệ và khai thác nguồn lợi thủy sản', lessons: [[26, 'Bảo vệ nguồn lợi thủy sản'], [27, 'Khai thác nguồn lợi thủy sản'], [0, 'Tổng ôn Công nghệ 12 · Lâm nghiệp – Thủy sản']] }
       ]
     }
   ];
