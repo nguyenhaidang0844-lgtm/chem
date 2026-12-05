@@ -17,7 +17,9 @@ window.CN_MANIFEST = {
     "cn12-ddt:4": {"file":"js/cn/data/cn12-ddt/c4.js","lessons":2,"mc":10,"tf":2},
     "cn12-ddt:5": {"file":"js/cn/data/cn12-ddt/c5.js","lessons":2,"mc":10,"tf":2},
     "cn12-ddt:6": {"file":"js/cn/data/cn12-ddt/c6.js","lessons":3,"mc":16,"tf":3},
-    "cn12-ddt:7": {"file":"js/cn/data/cn12-ddt/c7.js","lessons":3,"mc":16,"tf":3}
+    "cn12-ddt:7": {"file":"js/cn/data/cn12-ddt/c7.js","lessons":3,"mc":16,"tf":3},
+    "cn12-ddt:8": {"file":"js/cn/data/cn12-ddt/c8.js","lessons":3,"mc":16,"tf":3},
+    "cn12-ddt:9": {"file":"js/cn/data/cn12-ddt/c9.js","lessons":4,"mc":21,"tf":4}
   },
   "hsg": [{"id":"hsg-ind-1","file":"js/cn/hsg/hsg-ind-1.js","track":"ind","title":"Đề luyện thử số 1 · Công nghệ 10","time":120,"total":20,"qs":6,"scope":"Công nghệ 10 · Thiết kế và Công nghệ (Chương 1–3)"}]
 };

@@ -77,7 +77,7 @@ CN.chapter({
 
 <h3>II. Các mạch cơ bản</h3>
 <h4>1. Khuếch đại đảo (tín hiệu ra ngược pha)</h4>
-<figure class="fig"><svg viewBox="0 0 360 190" width="360" role="img" aria-label="Mạch khuếch đại đảo dùng khuếch đại thuật toán">
+<figure class="fig"><svg viewBox="0 -6 360 196" width="360" role="img" aria-label="Mạch khuếch đại đảo dùng khuếch đại thuật toán">
 <path d="M170 50 V150 L262 100 Z" fill="#ffe6ee" stroke="#2a0a14" stroke-width="2.5"/>
 <path d="M20 75 H60 M110 75 H170 M140 75 V25 H180 M230 25 H294 V100 M262 100 H335 M170 125 H140 V162" stroke="#2a0a14" stroke-width="2.5" fill="none"/>
 <g fill="#ffd166" stroke="#2a0a14" stroke-width="2"><rect x="60" y="67" width="50" height="16"/><rect x="180" y="17" width="50" height="16"/></g>
