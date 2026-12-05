@@ -7,6 +7,8 @@ window.CN_MANIFEST = {
     "cn10-tt:1": {"file":"js/cn/data/cn10-tt/c1.js","lessons":2,"mc":11,"tf":2},
     "cn10-tt:2": {"file":"js/cn/data/cn10-tt/c2.js","lessons":4,"mc":22,"tf":4},
     "cn10-tt:3": {"file":"js/cn/data/cn10-tt/c3.js","lessons":4,"mc":20,"tf":4},
+    "cn10-tt:4": {"file":"js/cn/data/cn10-tt/c4.js","lessons":4,"mc":21,"tf":4},
+    "cn10-tt:5": {"file":"js/cn/data/cn10-tt/c5.js","lessons":4,"mc":20,"tf":4},
     "cn11-ck:1": {"file":"js/cn/data/cn11-ck/c1.js","lessons":2,"mc":10,"tf":2},
     "cn11-ck:2": {"file":"js/cn/data/cn11-ck/c2.js","lessons":4,"mc":21,"tf":4},
     "cn11-ck:3": {"file":"js/cn/data/cn11-ck/c3.js","lessons":4,"mc":21,"tf":4},
