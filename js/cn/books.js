@@ -15,13 +15,13 @@
       ]
     },
     {
-      id: 'cn11-ck', track: 'ind', grade: 11, short: 'Cơ khí', title: 'Công nghệ 11 · Công nghệ cơ khí', toc: 'summary',
-      note: 'Nguồn mục lục không có Bài 10 (chương III kết thúc ở Bài 9, chương IV bắt đầu ở Bài 11): đối chiếu lại khi viết.',
+      id: 'cn11-ck', track: 'ind', grade: 11, short: 'Cơ khí', title: 'Công nghệ 11 · Công nghệ cơ khí', toc: 'verified',
+      note: 'Mục lục khớp ở loigiaihay và vietjack; Bài 10 là bài dự án (chỉ thấy tên ở nguồn giáo án).',
       desc: 'Cơ khí chế tạo (vật liệu, các phương pháp gia công, sản xuất và tự động hóa) và cơ khí động lực (động cơ đốt trong, ô tô).',
       chapters: [
         { ch: 1, title: 'Giới thiệu chung về cơ khí chế tạo', lessons: [[1, 'Khái quát về cơ khí chế tạo'], [2, 'Ngành nghề trong lĩnh vực cơ khí chế tạo']] },
         { ch: 2, title: 'Vật liệu cơ khí', lessons: [[3, 'Tổng quan về vật liệu cơ khí'], [4, 'Vật liệu kim loại và hợp kim'], [5, 'Vật liệu phi kim loại'], [6, 'Vật liệu mới']] },
-        { ch: 3, title: 'Các phương pháp gia công cơ khí', lessons: [[7, 'Khái quát về gia công cơ khí'], [8, 'Một số phương pháp gia công cơ khí'], [9, 'Quy trình công nghệ gia công']] },
+        { ch: 3, title: 'Các phương pháp gia công cơ khí', lessons: [[7, 'Khái quát về gia công cơ khí'], [8, 'Một số phương pháp gia công cơ khí'], [9, 'Quy trình công nghệ gia công chi tiết'], [10, 'Dự án: Chế tạo sản phẩm bằng phương pháp gia công cắt gọt']] },
         { ch: 4, title: 'Sản xuất cơ khí', lessons: [[11, 'Quá trình sản xuất cơ khí'], [12, 'Dây chuyền sản xuất tự động với sự tham gia của robot'], [13, 'Tự động hóa quá trình sản xuất dưới tác động của cách mạng công nghiệp lần thứ 4'], [14, 'An toàn lao động và bảo vệ môi trường trong sản xuất cơ khí']] },
         { ch: 5, title: 'Giới thiệu chung về cơ khí động lực', lessons: [[15, 'Khái quát về cơ khí động lực'], [16, 'Ngành nghề trong lĩnh vực cơ khí động lực']] },
         { ch: 6, title: 'Động cơ đốt trong', lessons: [[17, 'Đại cương về động cơ đốt trong'], [18, 'Nguyên lí làm việc của động cơ đốt trong'], [19, 'Các cơ cấu trong động cơ đốt trong'], [20, 'Các hệ thống trong động cơ đốt trong']] },

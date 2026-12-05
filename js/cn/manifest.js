@@ -3,7 +3,9 @@ window.CN_MANIFEST = {
   "chapters": {
     "cn10-tk:1": {"file":"js/cn/data/cn10-tk/c1.js","lessons":7,"mc":42,"tf":7},
     "cn10-tk:2": {"file":"js/cn/data/cn10-tk/c2.js","lessons":9,"mc":55,"tf":9},
-    "cn10-tk:3": {"file":"js/cn/data/cn10-tk/c3.js","lessons":6,"mc":37,"tf":6}
+    "cn10-tk:3": {"file":"js/cn/data/cn10-tk/c3.js","lessons":6,"mc":37,"tf":6},
+    "cn11-ck:1": {"file":"js/cn/data/cn11-ck/c1.js","lessons":2,"mc":10,"tf":2},
+    "cn11-ck:2": {"file":"js/cn/data/cn11-ck/c2.js","lessons":4,"mc":21,"tf":4}
   },
   "hsg": [{"id":"hsg-ind-1","file":"js/cn/hsg/hsg-ind-1.js","track":"ind","title":"Đề luyện thử số 1 · Công nghệ 10","time":120,"total":20,"qs":6,"scope":"Công nghệ 10 · Thiết kế và Công nghệ (Chương 1–3)"}]
 };
