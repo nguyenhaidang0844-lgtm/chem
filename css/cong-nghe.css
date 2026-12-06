@@ -49,6 +49,8 @@
 .es-pt { margin-bottom: 8px; }
 .es-draft { display: block; width: 100%; min-height: 4.6em; padding: 10px 12px; border: 2px solid var(--burg-900); background: #fff; color: var(--ink); font: inherit; resize: vertical; }
 .es-draft:focus-visible { outline: 3px solid var(--pink-500); outline-offset: 1px; }
+/* style.css biến mọi <b> trong .explain thành nhãn khối; chỉ nhãn đầu giữ kiểu đó, còn <b> trong phần nội dung in đậm tại chỗ */
+.explain > div b { display: inline; margin: 0; font-size: inherit; text-transform: none; letter-spacing: 0; color: inherit; }
 .es-key { display: none; }
 .es-root.rv .es-key { display: block; }
 .es-key .explain { margin-top: 12px; }
