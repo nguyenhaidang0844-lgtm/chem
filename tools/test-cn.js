@@ -203,6 +203,93 @@ test('buildExam: đề định hướng chia 8/8/8 trắc nghiệm và 1/1/2 đ�
   assert.deepStrictEqual(cnt.tf, { 10: 1, 11: 1, 12: 2 });
 });
 
+// ---------- kiểm tra nhanh theo chương ----------
+test('buildExam: đề cố định cũ giữ nguyên từng câu (mốc trước khi thêm kiểm tra nhanh)', function () {
+  var CN = fresh(); synthBook(CN, 'cn10-tk', 3, 6);
+  var ex = CN.buildExam({ id: 'b:cn10-tk:1', kind: 'book', books: ['cn10-tk'], mode: 'fixed', seed: CN.hashSeed('b:cn10-tk:1') }, 0);
+  assert.deepStrictEqual(ex.map(function (q) { return q.type === 'mcq' ? q.id + '=' + q.correct : q.id; }), ['cn10-tk:1:1:1=2', 'cn10-tk:1:1:2=1', 'cn10-tk:1:2:4=3', 'cn10-tk:1:3:4=3', 'cn10-tk:1:3:5=2', 'cn10-tk:1:5:0=3', 'cn10-tk:1:5:3=3', 'cn10-tk:1:6:5=2', 'cn10-tk:2:7:1=3', 'cn10-tk:2:7:4=2', 'cn10-tk:2:8:1=1', 'cn10-tk:2:10:1=1', 'cn10-tk:2:10:2=3', 'cn10-tk:2:11:0=2', 'cn10-tk:2:12:3=0', 'cn10-tk:2:12:5=0', 'cn10-tk:3:13:2=2', 'cn10-tk:3:14:2=3', 'cn10-tk:3:14:3=1', 'cn10-tk:3:15:2=2', 'cn10-tk:3:15:4=1', 'cn10-tk:3:17:2=3', 'cn10-tk:3:18:0=1', 'cn10-tk:3:18:2=1', 'cn10-tk:1:3:6', 'cn10-tk:1:4:6', 'cn10-tk:2:9:6', 'cn10-tk:3:18:6']);
+});
+var QBOOK = { id: 'cn10-tk', track: 'ind', grade: 10, short: 'Thiết kế và Công nghệ', chapters: [{ ch: 1, title: 'Đại cương về công nghệ', lessons: [] }, { ch: 2, title: 'Vẽ kĩ thuật', lessons: [] }] };
+function qman(mc, tf) { return { chapters: { 'cn10-tk:2': { file: 'x', lessons: 4, mc: mc, tf: tf } } }; }
+test('quickEntry: chương đủ câu thì mở (10 trắc nghiệm + 2 đúng/sai, 15 phút), thiếu thì khóa kèm lý do', function () {
+  var CN = fresh(), e = CN.quickEntry(QBOOK, 2, qman(10, 2));
+  assert.strictEqual(e.id, 'q:cn10-tk:2');
+  assert.strictEqual(e.kind, 'quick');
+  assert.strictEqual(e.available, true);
+  assert.strictEqual(e.mode, 'random');
+  assert.strictEqual(e.minutes, 15);
+  assert.deepStrictEqual(e.quota, { mcq: 10, tf: 2 });
+  assert.ok(e.title.indexOf('Vẽ kĩ thuật') >= 0);
+  var thin = CN.quickEntry(QBOOK, 2, qman(9, 2));
+  assert.strictEqual(thin.available, false);
+  assert.ok(/9/.test(thin.reason));
+  assert.strictEqual(CN.quickEntry(QBOOK, 1, qman(10, 2)).available, false);
+  assert.strictEqual(CN.quickEntry(QBOOK, 7, qman(10, 2)), null);
+});
+test('quickRef: đọc "sách:chương" hợp lệ, sai dạng hoặc không tồn tại trả null', function () {
+  var CN = fresh();
+  assert.deepStrictEqual(CN.quickRef('cn10-tk:2', [QBOOK]), { book: QBOOK, ch: 2 });
+  assert.strictEqual(CN.quickRef('cn10-tk:9', [QBOOK]), null);
+  assert.strictEqual(CN.quickRef('cn99:1', [QBOOK]), null);
+  assert.strictEqual(CN.quickRef('cn10-tk:2x', [QBOOK]), null);
+  assert.strictEqual(CN.quickRef('', [QBOOK]), null);
+  assert.strictEqual(CN.quickRef(null, [QBOOK]), null);
+});
+test('buildExam: kiểm tra nhanh chỉ lấy câu của chương đó, chia đều theo bài, 10 trắc nghiệm rồi 2 đúng/sai', function () {
+  var CN = fresh(); synthBook(CN, 'cn10-tk', 3, 4);
+  var e = CN.quickEntry({ id: 'cn10-tk', track: 'ind', grade: 10, short: 'x', chapters: [{ ch: 2, title: 'C2' }] }, 2, qman(24, 4));
+  [1, 2, 3, 99, 12345].forEach(function (seed) {
+    var ex = CN.buildExam(e, seed), per = {};
+    assert.deepStrictEqual(ex.map(function (q) { return q.type; }).join(','), 'mcq,mcq,mcq,mcq,mcq,mcq,mcq,mcq,mcq,mcq,tf,tf');
+    ex.forEach(function (q) { assert.ok(q.id.indexOf('cn10-tk:2:') === 0, q.id); });
+    assert.strictEqual(new Set(ex.map(function (q) { return q.id; })).size, 12);
+    ofType(ex, 'mcq').forEach(function (q) { var l = q.id.split(':')[2]; per[l] = (per[l] || 0) + 1; });
+    assert.deepStrictEqual(Object.keys(per).map(function (k) { return per[k]; }).sort(), [2, 2, 3, 3]);
+    assert.notStrictEqual(ofType(ex, 'tf')[0].id.split(':')[2], ofType(ex, 'tf')[1].id.split(':')[2]);
+  });
+});
+test('buildExam: kiểm tra nhanh không phải lúc nào cũng lấy đúng/sai ở hai bài đầu', function () {
+  var CN = fresh(); synthBook(CN, 'cn10-tk', 1, 4);
+  var e = CN.quickEntry({ id: 'cn10-tk', track: 'ind', grade: 10, short: 'x', chapters: [{ ch: 1, title: 'C1' }] }, 1, { chapters: { 'cn10-tk:1': { mc: 24, tf: 4 } } });
+  var seen = {};
+  for (var s = 1; s <= 40; s++) ofType(CN.buildExam(e, s), 'tf').forEach(function (q) { seen[q.id] = 1; });
+  assert.strictEqual(Object.keys(seen).length, 4);
+});
+test('buildExam: chương chỉ 2 bài vẫn đủ 10 trắc nghiệm, chia 5/5', function () {
+  var CN = fresh(); synthBook(CN, 'cn10-tk', 1, 2);
+  var e = CN.quickEntry({ id: 'cn10-tk', track: 'ind', grade: 10, short: 'x', chapters: [{ ch: 1, title: 'C1' }] }, 1, { chapters: { 'cn10-tk:1': { mc: 12, tf: 2 } } });
+  var per = {};
+  ofType(CN.buildExam(e, 8), 'mcq').forEach(function (q) { var l = q.id.split(':')[2]; per[l] = (per[l] || 0) + 1; });
+  assert.deepStrictEqual(per, { 1: 5, 2: 5 });
+});
+test('scoreExam: kiểm tra nhanh đúng hết = 10 (6 + 4), đúng/sai tính 0,2 / 0,5 / 1 / 2 theo số ý đúng', function () {
+  var CN = fresh(); synthBook(CN, 'cn10-tk', 1, 4);
+  var e = CN.quickEntry({ id: 'cn10-tk', track: 'ind', grade: 10, short: 'x', chapters: [{ ch: 1, title: 'C1' }] }, 1, { chapters: { 'cn10-tk:1': { mc: 24, tf: 4 } } });
+  var ex = CN.buildExam(e, 3), good = {};
+  ex.forEach(function (q, i) { good[i] = q.type === 'mcq' ? q.correct : q.items.map(function (it) { return it.a; }); });
+  assert.deepStrictEqual(CN.scoreExam(ex, good), { parts: { mcq: 6, tf: 4 }, total: 10 });
+  assert.strictEqual(CN.scoreQuestion(ex[0], ex[0].correct), 0.6);
+  [0, 0.2, 0.5, 1, 2].forEach(function (w, right) {
+    assert.strictEqual(CN.scoreQuestion(ex[10], ex[10].items.map(function (it, k) { return k < right ? it.a : !it.a; })), w, right + ' ý đúng');
+  });
+});
+test('dữ liệu thật: mọi chương đã viết đều dựng được bài kiểm tra nhanh', function () {
+  var CN = fresh(), ctx = { CN: CN };
+  var books = require(path.join(__dirname, '..', 'js', 'cn', 'books.js'));
+  var man = require(path.join(__dirname, 'check-cn.js')).buildManifest(path.join(__dirname, '..'));
+  Object.keys(man.chapters).forEach(function (k) { vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', man.chapters[k].file), 'utf8'), ctx); });
+  var n = 0;
+  books.forEach(function (b) {
+    b.chapters.forEach(function (c) {
+      var e = CN.quickEntry(b, c.ch, man);
+      assert.strictEqual(e.available, true, e.id + ' ' + (e.reason || ''));
+      var ex = CN.buildExam(e, 7 + n); n++;
+      assert.strictEqual(ex.length, 12, e.id);
+    });
+  });
+  assert.strictEqual(n, 43);
+});
+
 // ---------- lịch sử làm bài, đồng hồ, chấm từng câu ----------
 test('parseHistory: null, JSON hỏng, không phải mảng, phần tử rác đều không ném lỗi', function () {
   var CN = fresh(), good = { id: 'b:cn10-tk:r', title: 'Đề trộn', mode: 'thi', total: 7.5, used: 1200, date: '12/11/2026 10:00', seed: 5 };

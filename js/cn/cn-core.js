@@ -9,8 +9,10 @@
   var GRADE_MC = 8;                           // đề định hướng: số trắc nghiệm mỗi lớp
   var GRADE_TF = { 10: 1, 11: 1, 12: 2 };     // đề định hướng: số bộ đúng/sai mỗi lớp
   var LESSON_CAP = 2;                         // tối đa số câu cùng loại của một bài trong một đề
+  // Kiểm tra nhanh một chương: 10 trắc nghiệm × 0,6 + 2 đúng/sai × 2 = thang 10, giữ tỉ lệ 6/4 như đề THPT
+  var QUICK = { mcq: 10, tf: 2, mcPts: 0.6, tfPts: 2, minutes: 15 };
 
-  var CN = { chapters: {}, hsgSets: {}, QUOTA: QUOTA, TF_SCORE: TF_SCORE, TRACKS: TRACKS };
+  var CN = { chapters: {}, hsgSets: {}, QUOTA: QUOTA, QUICK: QUICK, TF_SCORE: TF_SCORE, TRACKS: TRACKS };
 
   // ---------- RNG theo seed (mulberry32) ----------
   function rng(seed) {
@@ -115,14 +117,15 @@
     return out;
   }
   function select(pool, entry, kind, r) {
-    var total = QUOTA[kind], groups = {}, keys, quotas, taken = {}, out = [], i;
+    var total = (entry.quota || QUOTA)[kind], groups = {}, keys, quotas, taken = {}, out = [], i;
     var err = function () { return new Error('Không đủ câu hỏi để dựng đề (' + kind + ')'); };
-    pool.forEach(function (q) { var k = entry.kind === 'track' ? q.grade : q.ch; (groups[k] = groups[k] || []).push(q); });
+    pool.forEach(function (q) { var k = entry.kind === 'track' ? q.grade : (entry.kind === 'quick' ? q.lesson : q.ch); (groups[k] = groups[k] || []).push(q); });
     if (entry.kind === 'track') {
       keys = [10, 11, 12];
       quotas = keys.map(function (gr) { return kind === 'mcq' ? GRADE_MC : GRADE_TF[gr]; });
     } else {
       keys = Object.keys(groups).map(Number).sort(function (a, b) { return a - b; });
+      if (entry.kind === 'quick') keys = r.shuffle(keys);   // chia suất theo bài; bài nhận suất dư được bốc ngẫu nhiên
       var sizes = keys.map(function (k) { return groups[k].length; });
       quotas = allocate(total, sizes, sizes);
     }
@@ -140,28 +143,31 @@
   }
   function buildExam(entry, seed) {
     var s = (entry.mode === 'fixed' && typeof entry.seed === 'number' ? entry.seed : seed) >>> 0;
-    var r = rng(s), all = questions(entry.books), out = [];
+    var r = rng(s), all = questions(entry.books), out = [], max = entry.max || {};
+    if (entry.kind === 'quick') all = all.filter(function (q) { return q.ch === entry.ch; });
     var mc = select(all.filter(function (q) { return q.t === 'mc'; }), entry, 'mcq', r);
     var tf = select(all.filter(function (q) { return q.t === 'tf'; }), entry, 'tf', r);
     mc.sort(byCurriculum).forEach(function (q) {
       var idx = [0, 1, 2, 3];
       if (!q.fix) idx = rng((s ^ hashSeed(q.id)) >>> 0).shuffle(idx);
-      out.push({ type: 'mcq', id: q.id, text: q.q, options: idx.map(function (i) { return q.o[i]; }), correct: idx.indexOf(q.a), explain: q.why || '' });
+      out.push(withMax({ type: 'mcq', id: q.id, text: q.q, options: idx.map(function (i) { return q.o[i]; }), correct: idx.indexOf(q.a), explain: q.why || '' }, max.mcq));
     });
     tf.sort(byCurriculum).forEach(function (q) {
-      out.push({ type: 'tf', id: q.id, text: q.q, items: q.it.map(function (it) { return { t: it[0], a: !!it[1], explain: it[2] || '' }; }) });
+      out.push(withMax({ type: 'tf', id: q.id, text: q.q, items: q.it.map(function (it) { return { t: it[0], a: !!it[1], explain: it[2] || '' }; }) }, max.tf));
     });
     return out;
   }
 
-  // ---------- Chấm điểm: trắc nghiệm 0,25 ; đúng/sai theo TF_SCORE ----------
+  // ---------- Chấm điểm: trắc nghiệm 0,25 ; đúng/sai theo TF_SCORE (đề kiểm tra nhanh đặt q.max riêng) ----------
   function round2(x) { return Math.round(x * 100) / 100; }
+  function withMax(q, max) { if (max) q.max = max; return q; }
+  function maxScore(q) { return q.max || (q.type === 'tf' ? 1 : 0.25); }   // điểm tối đa một câu
   function scoreQuestion(q, a) {   // điểm một câu; a là chỉ số đáp án (mcq) hoặc mảng 4 true/false/undefined (tf)
-    if (q.type === 'mcq') return a === q.correct ? 0.25 : 0;
+    if (q.type === 'mcq') return a === q.correct ? maxScore(q) : 0;
     if (q.type === 'tf' && a) {
       var ok = 0;
       q.items.forEach(function (it, k) { if (a[k] === it.a) ok++; });
-      return TF_SCORE[ok];
+      return round2(TF_SCORE[ok] * maxScore(q));
     }
     return 0;
   }
@@ -217,6 +223,26 @@
     return n >= 1 && n <= 7200 ? n : def;
   }
 
+  // ---------- Kiểm tra nhanh theo chương ----------
+  // Đề của một chương (book là mục trong CN_BOOKS); null nếu sách không có chương đó
+  function quickEntry(book, ch, manifest) {
+    var meta = book && book.chapters.filter(function (c) { return c.ch === ch; })[0];
+    if (!meta) return null;
+    var m = ((manifest && manifest.chapters) || {})[book.id + ':' + ch] || {}, mc = m.mc || 0, tf = m.tf || 0, ok = mc >= QUICK.mcq && tf >= QUICK.tf;
+    var e = { id: 'q:' + book.id + ':' + ch, kind: 'quick', book: book.id, ch: ch, books: [book.id], track: book.track, grade: book.grade, mode: 'random',
+      quota: { mcq: QUICK.mcq, tf: QUICK.tf }, max: { mcq: QUICK.mcPts, tf: QUICK.tfPts }, minutes: QUICK.minutes, available: ok,
+      title: 'Kiểm tra nhanh · Chương ' + ch + ' · ' + meta.title };
+    if (!ok) e.reason = 'Chương chưa đủ câu hỏi (cần ≥ ' + QUICK.mcq + ' trắc nghiệm và ≥ ' + QUICK.tf + ' đúng/sai, hiện có ' + mc + ' và ' + tf + ').';
+    return e;
+  }
+  // Tham số ?quick=<mã sách>:<chương> -> { book, ch } hoặc null
+  function quickRef(s, books) {
+    var m = /^([a-z0-9-]+):(\d+)$/.exec(String(s || ''));
+    if (!m) return null;
+    var book = (books || []).filter(function (b) { return b.id === m[1]; })[0], ch = parseInt(m[2], 10);
+    return book && book.chapters.some(function (c) { return c.ch === ch; }) ? { book: book, ch: ch } : null;
+  }
+
   // ---------- Danh mục đề ----------
   function examCatalog(books, manifest) {
     var chap = (manifest && manifest.chapters) || {}, out = [], byTrack = {};
@@ -257,7 +283,8 @@
   CN.rng = rng; CN.hashSeed = hashSeed; CN.esc = esc; CN.text = text; CN.fmt = fmt;
   CN.chapter = chapter; CN.questions = questions; CN.examCatalog = examCatalog; CN.buildExam = buildExam; CN.scoreExam = scoreExam;
   CN.hsg = hsg; CN.hsgScore = hsgScore; CN.parseMap = parseMap;
-  CN.scoreQuestion = scoreQuestion; CN.parseHistory = parseHistory; CN.addHistory = addHistory; CN.mmss = mmss; CN.durationFrom = durationFrom;
+  CN.scoreQuestion = scoreQuestion; CN.maxScore = maxScore; CN.parseHistory = parseHistory; CN.addHistory = addHistory; CN.mmss = mmss; CN.durationFrom = durationFrom;
+  CN.quickEntry = quickEntry; CN.quickRef = quickRef;
 
   g.CN = CN;
   if (typeof module !== 'undefined' && module.exports) module.exports = CN;

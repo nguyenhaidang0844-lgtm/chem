@@ -62,6 +62,13 @@
     }
     return h + quizHTML(ls) + '</section>';
   }
+  function quickURL(book, meta) { return 'cong-nghe-de.html?quick=' + book.id + ':' + meta.ch; }
+  // Khối cuối chương: lối vào bài kiểm tra nhanh của chương
+  function quickHTML(book, meta) {
+    var e = CN.quickEntry(book, meta.ch, MAN);
+    if (!e || !e.available) return '';
+    return '<div class="cn-quickbox"><div><b>Kiểm tra nhanh chương ' + meta.ch + '</b><p>' + CN.QUICK.mcq + ' trắc nghiệm + ' + CN.QUICK.tf + ' đúng/sai bốc từ các bài vừa học, ' + CN.QUICK.minutes + ' phút, thang 10, có lời giải.</p></div><a class="btn" href="' + quickURL(book, meta) + '">Làm bài</a></div>';
+  }
   function navHTML(book, meta) {
     var prev = chapterMeta(book, meta.ch - 1), next = chapterMeta(book, meta.ch + 1), base = 'cn.html?b=' + book.id + '&c=';
     function soon(n) { return MAN.chapters[book.id + ':' + n] ? '' : ' · sắp ra mắt'; }
@@ -80,7 +87,7 @@
     return '<section class="hero nochem"><div class="petals" aria-hidden="true"></div><div class="wrap"><div>' +
       '<span class="chip">' + esc(book.title) + ' · Chương ' + meta.ch + '</span>' +
       '<h1' + (def.title.length > 22 ? ' class="cn-long"' : '') + '>' + esc(def.title) + '</h1><p class="lead">' + CN.text(def.lead) + '</p>' +
-      '<div class="hero-cta"><a class="btn" href="#' + first + '">Bắt đầu học</a><a class="btn ghost" href="cong-nghe-de.html?b=' + book.id + '">Làm đề sách này</a></div></div>' +
+      '<div class="hero-cta"><a class="btn" href="#' + first + '">Bắt đầu học</a>' + (quickHTML(book, meta) ? '<a class="btn ghost" href="' + quickURL(book, meta) + '">Kiểm tra nhanh</a>' : '') + '<a class="btn ghost" href="cong-nghe-de.html?b=' + book.id + '">Làm đề sách này</a></div></div>' +
       '<div class="pixcard"><div class="pixpanel">' + UI.gear() + '</div><div class="pixcap">Chương ' + meta.ch + ' · ' + esc(book.short) + '</div>' +
       '<div class="stats"><div class="stat"><b>' + UI.two(def.lessons.length) + '</b><span>Bài học</span></div><div class="stat"><b>' + UI.two(q) + '</b><span>Câu hỏi</span></div><div class="stat"><b>' + UI.two(keys) + '</b><span>Ghi nhớ</span></div></div></div></div></section>';
   }
@@ -94,7 +101,7 @@
     app.innerHTML = heroHTML(book, meta, def) +
       '<div class="wrap lt-wrap"><nav class="toc" aria-label="Mục lục"><p class="toc-h">Mục lục</p><ol id="toc"></ol></nav>' +
       '<main class="lt nochem"><details class="toc-m"><summary>Mục lục</summary><ol id="toc-m"></ol></details>' +
-      def.lessons.map(lessonHTML).join('') + navHTML(book, meta) + '</main></div>' + footer(book, meta);
+      def.lessons.map(lessonHTML).join('') + quickHTML(book, meta) + navHTML(book, meta) + '</main></div>' + footer(book, meta);
   }
 
   function start() {
