@@ -5,7 +5,7 @@ Website ôn tập gồm các môn:
   Mỗi phần có trang **lý thuyết** riêng: `ester-lipid.html` (Chương 1, Bài 1 – 3) và `carbohydrate.html` (Chương 2, Bài 4 – 7), gồm ghi nhớ, bẫy hay gặp, bài tập có đáp án ẩn (bấm để xem), câu hỏi tự kiểm tra chấm ngay, công thức bỏ túi, các dạng bài có lời giải và 7 mô phỏng tương tác.
 - **Sinh học 12** (`sinh.html` → `di-truyen-phan-tu.html`) — lý thuyết kèm mô phỏng tương tác (xưởng lắp DNA, chạc sao chép, bán bảo toàn, cắt nối exon, bảng mã di truyền, dịch mã từng bước) và 3 đề luyện (28 câu, 50 phút). Chương 1: Di truyền phân tử.
 
-- **Công nghệ 10–12** (`cong-nghe.html`) — lý thuyết từng bài theo Chương trình GDPT 2018 (hai định hướng Công nghiệp và Nông nghiệp, 6 bộ sách bám khung Kết nối tri thức), câu tự kiểm tra trong bài, đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai, 50 phút) và đề tự luận kiểu HSG TP.HCM (tự soạn).
+- **Công nghệ 10–12** (`cong-nghe.html`) — lý thuyết từng bài theo Chương trình GDPT 2018 (hai định hướng Công nghiệp và Nông nghiệp, 6 bộ sách bám khung Kết nối tri thức: 43 chương, 155 bài), câu tự kiểm tra trong bài, 6 mô phỏng tương tác, kiểm tra nhanh theo chương, đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai, 50 phút), 6 bộ đề tự luận kiểu HSG TP.HCM (tự soạn) và tìm kiếm toàn mục.
 - **Từ vựng SAT** (`sat.html`) — toàn bộ bảng SAT Vocabulary (Google Sheets), chia theo sheet và theo buổi, học kiểu Quizlet.
 
 `index.html` ở gốc là trang chọn môn học, dẫn vào từng môn ở trên.
@@ -25,14 +25,18 @@ Website ôn tập gồm các môn:
 - Muốn thêm chương mới: tạo file HTML tương tự, thêm 1 thẻ `.card` trỏ tới file đó trong `sinh.html`.
 
 ## Môn Công nghệ 10–12
-- **Trang:** `cong-nghe.html` (chọn sách/chương) → `cn.html?b=<sách>&c=<chương>` (đọc lý thuyết một chương) · `cong-nghe-de.html` (đề trắc nghiệm kiểu THPT: 24 trắc nghiệm + 4 đúng/sai, 50 phút, thang 10; đề trộn theo sách/định hướng và đề cố định) · `cong-nghe-hsg.html` (đề tự luận kiểu HSG: 120 phút, thang 20, đáp án mẫu và biểu điểm tự chấm).
-- **Hiện có (đợt 1):** Công nghệ 10 · Thiết kế và Công nghệ đủ ba chương (21 bài và bài Tổng ôn), 3 đề trắc nghiệm có sẵn (1 đề trộn, 2 đề cố định) và 1 bộ đề tự luận HSG định hướng Công nghiệp. Các sách còn lại hiện "Sắp ra mắt". Nội dung bài soạn từ bản tóm tắt các trang giải bài (không có văn bản gốc của sách), nên số liệu quan trọng cần đối chiếu sách giáo khoa; chỗ các nguồn lệch nhau được ghi chú ngay trong bài.
+- **Trang:** `cong-nghe.html` (chọn sách/chương) → `cn.html?b=<sách>&c=<chương>` (đọc lý thuyết một chương) · `cong-nghe-de.html` (đề trắc nghiệm kiểu THPT: 24 trắc nghiệm + 4 đúng/sai, 50 phút, thang 10; đề trộn theo sách/định hướng và đề cố định; kiểm tra nhanh theo chương ở `?quick=<sách>:<chương>`) · `cong-nghe-hsg.html` (đề tự luận kiểu HSG: 120 phút, thang 20, đáp án mẫu và biểu điểm tự chấm; mở thẳng một câu bằng `?id=<bộ đề>#eq<số câu>`) · `cong-nghe-mo-phong.html` (thư viện 6 mô phỏng, mở một mô phỏng bằng `?s=<mã>`) · `cong-nghe-tim.html` (tìm kiếm toàn mục, `?q=<từ khóa>`).
+- **Hiện có:** đủ 6 sách, 43 chương, 155 bài (kể cả bài Tổng ôn của mỗi chương) với 868 câu trắc nghiệm và 158 câu đúng/sai (1026 câu hỏi); 26 đề trắc nghiệm kiểu THPT (mỗi sách 1 đề trộn + 2 đề cố định; mỗi định hướng thêm 1 đề trộn + 3 đề cố định gộp ba lớp); 43 bài kiểm tra nhanh; 6 bộ đề tự luận HSG (3 Công nghiệp, 3 Nông nghiệp); 6 mô phỏng. Nội dung bài soạn từ bản tóm tắt các trang giải bài (không có văn bản gốc của sách), nên số liệu quan trọng cần đối chiếu sách giáo khoa; chỗ các nguồn lệch nhau được ghi chú ngay trong bài.
 - **6 bộ sách** (bám khung bài sách Kết nối tri thức, CT GDPT 2018): Công nghiệp = `cn10-tk` Thiết kế và Công nghệ, `cn11-ck` Cơ khí, `cn12-ddt` Điện – điện tử; Nông nghiệp = `cn10-tt` Trồng trọt, `cn11-cn` Chăn nuôi, `cn12-lts` Lâm nghiệp – Thủy sản. Danh mục chương/bài ở `js/cn/books.js`; chương chưa viết hiện "Sắp ra mắt".
 - **Dữ liệu:** mỗi chương một file `js/cn/data/<sách>/cN.js` gọi `CN.chapter({...})` (ghi chú HTML từng bài + câu hỏi `mc` / `tf`); kho câu hỏi dùng chung cho câu tự kiểm tra trong bài và đề trộn. Sau khi sửa dữ liệu chạy `node tools/check-cn.js --strict --write` (kiểm tra và sinh lại `js/cn/manifest.js`, đừng sửa tay); `node tools/test-cn.js` kiểm thử phần logic. Tên chương/bài trong file dữ liệu phải trùng `js/cn/books.js`.
 - **Không có bảng xếp hạng** cho Công nghệ (không gọi Firestore nên không cần sửa `firestore.rules`); lịch sử làm bài lưu trong trình duyệt.
 - **Đề HSG** là đề luyện tự soạn, ghi rõ không phải đề chính thức. Công nghệ chỉ có trong kỳ HSG lớp 12 TP.HCM từ năm học 2025–2026 (tự luận, 120 phút) và chưa có đề gốc công khai.
 - **Thêm bộ đề HSG:** thêm file `js/cn/hsg/hsg-ind-N.js` (hoặc `hsg-agr-N.js` cho Nông nghiệp) gọi `CN.hsg({ id, track, title, scope, time, total, qs })`; `scope` (tùy chọn) là dòng "Phạm vi" trên thẻ bộ đề, bỏ trống thì nối từ `scope` từng câu; tổng điểm các mục biểu điểm `rub` phải bằng `total`. Rồi chạy lệnh kiểm tra ở trên để bộ đề vào manifest.
 - **Thêm chương mới:** thêm file `js/cn/data/<sách>/cN.js` (copy một chương có sẵn, giữ khung `html` với các khối `.key`, `.trap`, `.tip`, `.ext`, `.tbl`, `.fig`, `.mind`), rồi chạy lệnh kiểm tra ở trên. Chỉ số dưới/trên viết bằng thẻ `<sub>`/`<sup>` (trang Công nghệ không tự định dạng công thức hóa học).
+- **Kiểm tra nhanh theo chương:** bốc 10 trắc nghiệm + 2 đúng/sai trong chương (chia theo bài), 15 phút, thang 10, có lời giải từng câu; cuối mỗi chương có thẻ dẫn vào. Chương cần ≥ 10 trắc nghiệm và ≥ 2 đúng/sai mới mở. Lịch sử và điểm cao nhất lưu trong trình duyệt.
+- **Mô phỏng:** 6 mô phỏng đặt ngay trong bài (trước phần bài tập) và gom ở `cong-nghe-mo-phong.html`: hình chiếu vuông góc (CN10 Thiết kế · Bài 9), động cơ đốt trong 4 kì (CN11 Cơ khí · Bài 18), đọc vạch màu điện trở (CN12 Điện – điện tử · Bài 15), cổng logic (Bài 21), tính lượng phân bón (CN10 Trồng trọt · Bài 8), tính thức ăn theo FCR (CN12 Lâm nghiệp – Thủy sản · Bài 16). Danh mục (mã, bài gắn, file) khai báo ở `SIMS` trong `js/cn/cn-sim-core.js` (phần tính toán thuần, chạy cả trong Node, có kiểm thử); phần vẽ và tương tác ở `js/cn/sim/*.js`, nạp khi cần bằng thẻ `<script>`. Số liệu và hình học viết từ nguyên lý, cần đối chiếu SGK. Thêm mô phỏng: khai báo vào `SIMS`, viết file trong `js/cn/sim/` gọi `CNSim.register(mã, function (root) {...})` (xem `dien-tro.js` làm mẫu).
+- **Tìm kiếm:** `js/cn/cn-search-core.js` (lõi thuần, có kiểm thử) và `cn-search.js`; tìm theo đầu chữ, phải có đủ mọi từ gõ; gõ không dấu thì khớp mọi dấu, gõ có dấu thì phải đúng dấu; lọc theo loại (bài học, câu HSG, mô phỏng) và định hướng. Dữ liệu nạp bằng thẻ `<script>` nên mở thẳng file `.html` vẫn chạy.
+- **Thứ tự phương án:** câu trắc nghiệm trong bài và trong đề được xáo phương án theo mã câu (mỗi lần tải ra cùng một thứ tự) để đáp án đúng rải đều A–D, nên trong file dữ liệu cứ viết đáp án đúng ở vị trí nào cũng được. Câu có `fix: 1` giữ nguyên thứ tự soạn (dùng cho phương án xếp theo thứ tự có nghĩa, như số tăng dần, hoặc kiểu "Cả A và B đúng").
 
 ## Từ vựng SAT
 - 8 bộ thẻ theo đúng các sheet: SAT Vocab v3.0 (794 thẻ, 40 buổi), SAT Vocab v2.1 (723, 36 buổi), Prefixes/Suffixes/Roots (33), Archaic words (53), SAT Math Vocab (140, theo chủ đề); và "Kho mở rộng" từ các sheet ẩn: SAT Vocab (Cũ) (757), SAT Vocab-old (721), Merge (2090, theo mức ưu tiên). Tổng 5.311 thẻ, 2.846 từ khác nhau. Sheet `Diff` không đưa vào vì trùng đúng danh sách từ của `Merge`.
@@ -66,15 +70,22 @@ cong-nghe.html             Công nghệ · trang chủ môn (chọn sách/chươ
 cn.html                    Công nghệ · trang đọc một chương (?b=<sách>&c=<chương>)
 cong-nghe-de.html          Công nghệ · luyện đề trắc nghiệm kiểu THPT
 cong-nghe-hsg.html         Công nghệ · luyện đề tự luận kiểu HSG
+cong-nghe-mo-phong.html    Công nghệ · thư viện 6 mô phỏng
+cong-nghe-tim.html         Công nghệ · tìm kiếm toàn mục
 css/cong-nghe.css          giao diện bổ sung cho mục Công nghệ
 js/cn/books.js             danh mục 6 sách, chương, bài
 js/cn/manifest.js          chương/bộ đề đã viết + số câu (SINH TỰ ĐỘNG)
 js/cn/cn-core.js           lõi: dựng đề, chấm điểm, định dạng chữ (chạy cả trong Node)
 js/cn/cn-ui.js, cn-hub.js, cn-reader.js, cn-exam.js, cn-hsg.js, cn-index.js   giao diện các trang Công nghệ
+js/cn/cn-sim-core.js       lõi mô phỏng: danh mục SIMS và phần tính toán thuần (chạy cả trong Node)
+js/cn/cn-sim.js, cn-sim-page.js   dựng khung/nạp từng mô phỏng, trang thư viện mô phỏng
+js/cn/sim/*.js             vẽ và tương tác từng mô phỏng (hinh-chieu, dong-co, dien-tro, cong-logic, tinh-toan)
+js/cn/cn-search-core.js    lõi tìm kiếm (thuần, chạy cả trong Node)
+js/cn/cn-search.js         trang tìm kiếm
 js/cn/data/<sách>/cN.js    nội dung từng chương
 js/cn/hsg/<id>.js          từng bộ đề tự luận
 tools/check-cn.js          kiểm tra dữ liệu Công nghệ, sinh manifest
-tools/test-cn.js           kiểm thử logic Công nghệ (node tools/test-cn.js)
+tools/test-cn.js           kiểm thử logic Công nghệ (node tools/test-cn.js, 80 kiểm thử)
 css/style.css              giao diện dùng chung
 css/ly-thuyet.css          giao diện trang lý thuyết Hóa (mục lục, khung ghi nhớ, mô phỏng, câu hỏi)
 js/ly-thuyet.js            trang lý thuyết: tự viết chỉ số công thức, mục lục, ô đáp án ẩn, câu tự kiểm tra
