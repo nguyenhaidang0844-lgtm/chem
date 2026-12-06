@@ -716,6 +716,43 @@ test('hình chiếu: câu đố chọn hình chiếu cạnh có 4 phương án k
   assert.deepStrictEqual(S.sideQuiz(9), S.sideQuiz(9));
 });
 
+// ---------- thứ tự phương án trong bài học ----------
+test('thứ tự phương án: câu fix giữ nguyên, câu thường xáo cố định theo mã câu', function () {
+  var CN = fresh(), seen = {};
+  assert.deepStrictEqual(CN.optionOrder({ fix: 1 }, 'x:1:1:0'), [0, 1, 2, 3]);
+  for (var i = 0; i < 60; i++) {
+    var o = CN.optionOrder({}, 'b:1:1:' + i);
+    assert.deepStrictEqual(o.slice().sort(), [0, 1, 2, 3]);
+    assert.deepStrictEqual(CN.optionOrder({}, 'b:1:1:' + i), o);
+    seen[o.join('')] = 1;
+  }
+  assert.ok(Object.keys(seen).length >= 12, 'các mã câu khác nhau phải cho các thứ tự khác nhau');
+});
+test('thứ tự phương án: dữ liệu thật, đáp án đúng rải đều A–D (cả toàn bộ lẫn từng sách) và vẫn trỏ đúng phương án', function () {
+  var CN = fresh(), root = path.join(__dirname, '..'), w = {}, tot = [0, 0, 0, 0], per = {}, n = 0;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'js', 'cn', 'manifest.js'), 'utf8'), { window: w });
+  var reg = {}, box = { CN: { chapter: function (d) { reg[d.book + ':' + d.ch] = d; }, hsg: function () {} } };
+  vm.createContext(box);
+  Object.keys(w.CN_MANIFEST.chapters).forEach(function (k) {
+    vm.runInContext(fs.readFileSync(path.join(root, w.CN_MANIFEST.chapters[k].file), 'utf8'), box);
+    var d = reg[k];
+    d.lessons.forEach(function (ls) {
+      (ls.qs || []).forEach(function (q, i) {
+        if (q.t !== 'mc') return;
+        var ord = CN.optionOrder(q, d.book + ':' + d.ch + ':' + ls.no + ':' + i), pos = ord.indexOf(q.a);
+        assert.strictEqual(q.o[ord[pos]], q.o[q.a]);
+        if (q.fix) assert.strictEqual(pos, q.a);
+        tot[pos]++; n++; (per[d.book] = per[d.book] || [0, 0, 0, 0])[pos]++;
+      });
+    });
+  });
+  tot.forEach(function (c, p) { assert.ok(c / n >= 0.2 && c / n <= 0.3, 'vị trí ' + 'ABCD'.charAt(p) + ' chiếm ' + Math.round(100 * c / n) + ' %'); });
+  Object.keys(per).forEach(function (b) {
+    var m = per[b].reduce(function (a, c) { return a + c; }, 0);
+    per[b].forEach(function (c, p) { assert.ok(c / m >= 0.15 && c / m <= 0.36, b + ' vị trí ' + 'ABCD'.charAt(p) + ' chiếm ' + Math.round(100 * c / m) + ' %'); });
+  });
+});
+
 // ---------- tìm kiếm (js/cn/cn-search-core.js) ----------
 function se() { return require(path.join(__dirname, '..', 'js', 'cn', 'cn-search-core.js')); }
 function doc(type, title, body, extra) {

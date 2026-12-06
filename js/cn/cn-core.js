@@ -141,6 +141,12 @@
   function byCurriculum(a, b) {
     return a.grade - b.grade || a.ch - b.ch || lessonOrder(a.lesson) - lessonOrder(b.lesson) || (+a.id.split(':')[3]) - (+b.id.split(':')[3]);
   }
+  // Thứ tự hiện phương án trong bài học: câu không đánh dấu fix được xáo theo mã câu (cố định mỗi lần tải),
+  // để đáp án đúng không dồn vào vài vị trí như khi giữ nguyên thứ tự soạn. Trả về mảng chỉ số phương án gốc.
+  function optionOrder(q, id) {
+    var idx = [0, 1, 2, 3];
+    return q.fix ? idx : rng(hashSeed('opt:' + id)).shuffle(idx);
+  }
   function buildExam(entry, seed) {
     var s = (entry.mode === 'fixed' && typeof entry.seed === 'number' ? entry.seed : seed) >>> 0;
     var r = rng(s), all = questions(entry.books), out = [], max = entry.max || {};
@@ -284,7 +290,7 @@
   CN.chapter = chapter; CN.questions = questions; CN.examCatalog = examCatalog; CN.buildExam = buildExam; CN.scoreExam = scoreExam;
   CN.hsg = hsg; CN.hsgScore = hsgScore; CN.parseMap = parseMap;
   CN.scoreQuestion = scoreQuestion; CN.maxScore = maxScore; CN.parseHistory = parseHistory; CN.addHistory = addHistory; CN.mmss = mmss; CN.durationFrom = durationFrom;
-  CN.quickEntry = quickEntry; CN.quickRef = quickRef;
+  CN.quickEntry = quickEntry; CN.quickRef = quickRef; CN.optionOrder = optionOrder;
 
   g.CN = CN;
   if (typeof module !== 'undefined' && module.exports) module.exports = CN;

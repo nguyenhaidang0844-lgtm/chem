@@ -35,15 +35,18 @@
     loadLt();
   }
 
-  function quizHTML(ls) {
+  // Phương án trong bài học xáo cố định theo mã câu (trừ câu fix), cùng quy ước mã với CN.questions: sách:chương:bài:số thứ tự
+  function quizHTML(ls, book, meta) {
     var n = 0, mc = [], tf = [], h = '<div class="qset"><h3>Câu hỏi tự kiểm tra</h3>';
-    (ls.qs || []).forEach(function (q) { (q.t === 'mc' ? mc : tf).push(q); });
-    mc.forEach(function (q) {
+    (ls.qs || []).forEach(function (q, i) { (q.t === 'mc' ? mc : tf).push({ q: q, id: book.id + ':' + meta.ch + ':' + ls.no + ':' + i }); });
+    mc.forEach(function (it) {
+      var q = it.q, ord = CN.optionOrder(q, it.id);
       n++;
-      h += '<div class="qz" data-a="' + LET.charAt(q.a) + '"><p><span class="qno">Câu ' + n + '</span>' + CN.text(q.q) + '</p><ol>' +
-        q.o.map(function (o) { return '<li>' + CN.text(o) + '</li>'; }).join('') + '</ol><div class="why">' + CN.text(q.why) + '</div></div>';
+      h += '<div class="qz" data-a="' + LET.charAt(ord.indexOf(q.a)) + '"><p><span class="qno">Câu ' + n + '</span>' + CN.text(q.q) + '</p><ol>' +
+        ord.map(function (k) { return '<li>' + CN.text(q.o[k]) + '</li>'; }).join('') + '</ol><div class="why">' + CN.text(q.why) + '</div></div>';
     });
-    tf.forEach(function (q) {
+    tf.forEach(function (x) {
+      var q = x.q;
       h += '<div class="tfq"><p><span class="qno">Đúng / Sai</span>' + CN.text(q.q) + '</p><ul>' +
         q.it.map(function (it) { return '<li data-a="' + (it[1] ? 1 : 0) + '">' + CN.text(it[0]) + '<span class="why">' + CN.text(it[2]) + '</span></li>'; }).join('') + '</ul></div>';
     });
@@ -65,7 +68,7 @@
         h += '<div class="ex"><p><span class="exn">Bài tập ' + (i + 1) + '</span>' + e.q + '</p><details class="ans"><summary>Lời giải</summary><div>' + e.a + '</div></details></div>';
       });
     }
-    return h + quizHTML(ls) + '</section>';
+    return h + quizHTML(ls, book, meta) + '</section>';
   }
   function quickURL(book, meta) { return 'cong-nghe-de.html?quick=' + book.id + ':' + meta.ch; }
   // Khối cuối chương: lối vào bài kiểm tra nhanh của chương
