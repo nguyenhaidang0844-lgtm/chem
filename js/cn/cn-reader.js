@@ -49,11 +49,16 @@
     });
     return h + '</div>';
   }
-  function lessonHTML(ls) {
+  // Mô phỏng gắn với bài này (danh mục ở cn-sim-core.js); khung dựng ngay, nội dung nạp sau
+  function simsHTML(book, meta, ls) {
+    if (!g.CNSim || !g.CNSimCore) return '';
+    return g.CNSimCore.simsAt(book.id, meta.ch, ls.no).map(g.CNSim.shell).join('');
+  }
+  function lessonHTML(ls, book, meta) {
     var tong = ls.no === 0, label = tong ? 'Tổng ôn' : 'Bài ' + ls.no, id = tong ? 'tong-on' : 'b' + ls.no;
     var title = tong ? ls.title.replace(/^Tổng ôn\s*/, '') : ls.title;
     var h = '<section class="lesson" id="' + id + '"><div class="lesson-head"><span class="ln">' + label + '</span><h2 id="bai-' + (tong ? 'tong-on' : ls.no) + '">' + esc(title) + '</h2></div>';
-    h += '<p class="lead-in">' + CN.text(ls.aim) + '</p>' + ls.html;
+    h += '<p class="lead-in">' + CN.text(ls.aim) + '</p>' + ls.html + simsHTML(book, meta, ls);
     if (ls.ex && ls.ex.length) {
       h += '<h3>Bài tập tự luận</h3>';
       ls.ex.forEach(function (e, i) {
@@ -101,7 +106,7 @@
     app.innerHTML = heroHTML(book, meta, def) +
       '<div class="wrap lt-wrap"><nav class="toc" aria-label="Mục lục"><p class="toc-h">Mục lục</p><ol id="toc"></ol></nav>' +
       '<main class="lt nochem"><details class="toc-m"><summary>Mục lục</summary><ol id="toc-m"></ol></details>' +
-      def.lessons.map(lessonHTML).join('') + quickHTML(book, meta) + navHTML(book, meta) + '</main></div>' + footer(book, meta);
+      def.lessons.map(function (ls) { return lessonHTML(ls, book, meta); }).join('') + quickHTML(book, meta) + navHTML(book, meta) + '</main></div>' + footer(book, meta);
   }
 
   function start() {
@@ -113,7 +118,8 @@
       var def = CN.chapters[book.id + ':' + ch];
       if (!ok || !def) return missing('Không nạp được nội dung chương', 'Hãy kiểm tra mạng rồi tải lại trang.', book);
       render(book, meta, def);
-      loadLt();
+      // dựng xong mô phỏng rồi mới nạp ly-thuyet.js, để nhảy tới #bài đúng vị trí
+      if (g.CNSim) g.CNSim.mount(app, loadLt); else loadLt();
     });
   }
   start();

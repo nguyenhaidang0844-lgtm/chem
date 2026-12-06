@@ -523,6 +523,199 @@ test('manifestSource: chuỗi nạp lại cho đúng manifest ban đầu', funct
   assert.ok(/^\/\*/.test(src), 'có dòng chú thích sinh tự động');
 });
 
+// ---------- mô phỏng (js/cn/cn-sim-core.js) ----------
+function sim() { return require(path.join(__dirname, '..', 'js', 'cn', 'cn-sim-core.js')); }
+test('danh mục mô phỏng: id không trùng, mỗi vị trí nhúng trỏ tới bài có thật và chương đã viết', function () {
+  var S = sim(), books = require(path.join(__dirname, '..', 'js', 'cn', 'books.js'));
+  var man = require(path.join(__dirname, 'check-cn.js')).buildManifest(path.join(__dirname, '..'));
+  assert.strictEqual(new Set(S.SIMS.map(function (x) { return x.id; })).size, S.SIMS.length);
+  S.SIMS.forEach(function (m) {
+    assert.ok(m.title && m.desc && m.keys, m.id);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', m.file)), 'thiếu file ' + m.file);
+    assert.ok(m.at.length, m.id + ' chưa gắn vào bài nào');
+    m.at.forEach(function (a) {
+      var b = books.filter(function (x) { return x.id === a[0]; })[0], c = b && b.chapters.filter(function (x) { return x.ch === a[1]; })[0];
+      assert.ok(c && c.lessons.some(function (l) { return l[0] === a[2]; }), m.id + ' trỏ sai bài ' + a.join(':'));
+      assert.ok(man.chapters[a[0] + ':' + a[1]], m.id + ' chương chưa viết ' + a.join(':'));
+    });
+  });
+  assert.deepStrictEqual(S.simsAt('cn12-ddt', 6, 15).map(function (x) { return x.id; }), ['dien-tro']);
+  assert.deepStrictEqual(S.simsAt('cn12-ddt', 6, 16), []);
+  assert.strictEqual(S.simById('dong-co').title.indexOf('Động cơ') >= 0, true);
+  assert.strictEqual(S.simById('khong-co'), null);
+});
+test('điện trở: đọc 4 vạch và 5 vạch đúng bảng màu của bài 15, có khoảng sai số', function () {
+  var S = sim();
+  assert.deepStrictEqual(S.readResistor(['vang', 'tim', 'do', 'kim']), { ohms: 4700, tol: 5, min: 4465, max: 4935 });
+  assert.deepStrictEqual(S.readResistor(['nau', 'den', 'den', 'nau', 'nau']), { ohms: 1000, tol: 1, min: 990, max: 1010 });
+  assert.strictEqual(S.readResistor(['vang', 'tim', 'cam', 'bac']).ohms, 47000);
+  assert.strictEqual(S.readResistor(['nau', 'den', 'kim', 'kim']).ohms, 1);
+  assert.strictEqual(S.readResistor(['vang', 'tim', 'bac', 'bac']).ohms, 0.47);
+  assert.strictEqual(S.readResistor(['do', 'do', 'do', 'khong']).tol, 20);
+});
+test('điện trở: vạch đặt sai vị trí thì báo lỗi, không trả số bừa', function () {
+  var S = sim();
+  assert.ok(S.readResistor(['kim', 'tim', 'do', 'kim']).error);
+  assert.ok(S.readResistor(['vang', 'tim', 'do', 'cam']).error);
+  assert.ok(S.readResistor(['vang', 'tim', 'do']).error);
+  assert.ok(S.readResistor(['vang', 'tim', 'xxx', 'kim']).error);
+  assert.ok(S.readResistor(['vang', 'tim', 'khong', 'kim']).error);
+});
+test('điện trở: lựa chọn màu theo vị trí khớp quy tắc đọc', function () {
+  var S = sim();
+  assert.strictEqual(S.bandChoices(4, 0).indexOf('den'), -1);       // vạch đầu không dùng đen
+  assert.ok(S.bandChoices(4, 1).indexOf('den') >= 0);
+  assert.strictEqual(S.bandChoices(4, 1).indexOf('kim'), -1);
+  assert.ok(S.bandChoices(4, 2).indexOf('kim') >= 0);               // vạch nhân
+  assert.deepStrictEqual(S.bandChoices(4, 3), ['nau', 'do', 'luc', 'lam', 'tim', 'xam', 'kim', 'bac', 'khong']);
+  assert.strictEqual(S.bandChoices(5, 4).indexOf('khong'), -1);
+  assert.ok(S.bandChoices(5, 2).indexOf('den') >= 0);
+});
+test('điện trở: ghi trị số kiểu Việt Nam theo Ω, kΩ, MΩ', function () {
+  var S = sim();
+  assert.strictEqual(S.fmtOhm(4700), '4,7 kΩ');
+  assert.strictEqual(S.fmtOhm(1000000), '1 MΩ');
+  assert.strictEqual(S.fmtOhm(0.47), '0,47 Ω');
+  assert.strictEqual(S.fmtOhm(1020), '1,02 kΩ');
+  assert.strictEqual(S.fmtOhm(4465), '4,465 kΩ');
+  assert.strictEqual(S.fmtOhm(2200000000), '2,2 GΩ');
+});
+test('điện trở: câu đố có 4 đáp án khác nhau, đáp án đúng khớp vạch màu, cùng seed cùng câu', function () {
+  var S = sim();
+  for (var s = 1; s <= 200; s++) {
+    var q = S.resistorQuiz(s), v = S.readResistor(q.bands);
+    assert.ok(!v.error, 'seed ' + s);
+    assert.strictEqual(q.options.length, 4);
+    assert.strictEqual(new Set(q.options).size, 4, 'seed ' + s + ' ' + q.options);
+    assert.strictEqual(q.options[q.answer], S.fmtOhm(v.ohms) + ' ±' + String(v.tol).replace('.', ',') + ' %');
+  }
+  assert.deepStrictEqual(S.resistorQuiz(5), S.resistorQuiz(5));
+  var pos = {}; for (var t = 1; t <= 100; t++) pos[S.resistorQuiz(t).answer] = 1;
+  assert.strictEqual(Object.keys(pos).length, 4);
+});
+test('cổng logic: bảng chân lí khớp bài 21', function () {
+  var S = sim();
+  var col = function (id) { return S.truthTable(id).map(function (r) { return r[r.length - 1]; }).join(''); };
+  assert.strictEqual(col('and'), '0001');
+  assert.strictEqual(col('or'), '0111');
+  assert.strictEqual(col('nand'), '1110');
+  assert.strictEqual(col('nor'), '1000');
+  assert.strictEqual(col('xor'), '0110');
+  assert.deepStrictEqual(S.truthTable('not'), [[0, 1], [1, 0]]);
+  assert.strictEqual(S.gate('and', 1, 1), 1);
+});
+test('phân bón: phân đơn theo đúng ví dụ trong đề HSG và trong bài 8', function () {
+  var S = sim(), kg = function (p) { var o = {}; p.items.forEach(function (x) { o[x.id] = x.kg; }); return o; };
+  assert.deepStrictEqual(kg(S.fertPlan({ area: 1, n: 92, p: 64, k: 60 })), { urea: 200, lan: 400, kali: 100 });
+  assert.deepStrictEqual(kg(S.fertPlan({ area: 1, n: 60, p: 40, k: 30 })), { urea: 130.4, lan: 250, kali: 50 });
+  assert.deepStrictEqual(kg(S.fertPlan({ area: 0.5, n: 92, p: 64, k: 60 })), { urea: 100, lan: 200, kali: 50 });
+});
+test('phân bón: dùng NPK hỗn hợp không bón thừa chất nào, phần thiếu bù bằng phân đơn (đề HSG số 3)', function () {
+  var S = sim(), r = S.fertPlan({ area: 1, n: 100, p: 60, k: 45, npk: [20, 20, 15] }), o = {};
+  r.items.forEach(function (x) { o[x.id] = x.kg; });
+  assert.deepStrictEqual(o, { npk: 300, urea: 87, lan: 0, kali: 0 });
+  assert.deepStrictEqual(r.fromNpk, { n: 60, p: 60, k: 45 });
+  var z = S.fertPlan({ area: 1, n: 100, p: 0, k: 45, npk: [20, 20, 15] });
+  assert.strictEqual(z.items.filter(function (x) { return x.id === 'npk'; })[0].kg, 0);
+});
+test('phân bón: số liệu sai thì báo lỗi', function () {
+  var S = sim();
+  assert.ok(S.fertPlan({ area: 0, n: 92, p: 64, k: 60 }).error);
+  assert.ok(S.fertPlan({ area: 1, n: -1, p: 64, k: 60 }).error);
+  assert.ok(S.fertPlan({ area: 1, n: NaN, p: 64, k: 60 }).error);
+  assert.ok(S.fertPlan({ area: 1, n: 1, p: 1, k: 1, npk: [0, 0, 0] }).error);
+  assert.ok(S.fertPlan({ area: 1, n: 1, p: 1, k: 1, grade: { urea: 0 } }).error);
+});
+test('thức ăn: tính theo FCR đúng ví dụ tôm trong đề HSG số 3', function () {
+  var S = sim(), r = S.feedPlan({ count: 240000, survival: 85, startG: 5, endG: 25, fcr: 1.2 });
+  assert.deepStrictEqual(r, { alive: 204000, startKg: 1200, endKg: 5100, gainKg: 3900, feedKg: 4680 });
+  assert.ok(S.feedPlan({ count: 100, survival: 120, startG: 5, endG: 25, fcr: 1.2 }).error);
+  assert.ok(S.feedPlan({ count: 100, survival: 50, startG: 20, endG: 30, fcr: 1.2 }).error);   // sản lượng không tăng
+  assert.ok(S.feedPlan({ count: 100, survival: 90, startG: 5, endG: 25, fcr: 0 }).error);
+});
+test('động cơ: bốn kì đúng thứ tự, xu páp và tia lửa/phun nhiên liệu đúng kì', function () {
+  var S = sim(), st = function (a, f) { return S.engineState(a, f || 'xang'); };
+  assert.deepStrictEqual([0, 180, 360, 540].map(function (a) { return st(a).stroke; }), [0, 1, 2, 3]);
+  assert.deepStrictEqual(S.STROKES.map(function (s) { return s.id; }), ['nap', 'nen', 'chay', 'thai']);
+  assert.strictEqual(st(90).intake, true); assert.strictEqual(st(90).exhaust, false);
+  assert.strictEqual(st(630).exhaust, true); assert.strictEqual(st(630).intake, false);
+  assert.strictEqual(st(270).intake || st(270).exhaust || st(450).intake || st(450).exhaust, false);
+  assert.strictEqual(st(355).spark, true); assert.strictEqual(st(355).inject, false);
+  assert.strictEqual(st(355, 'diesel').spark, false); assert.strictEqual(st(355, 'diesel').inject, true);
+  assert.strictEqual(st(200).spark, false);
+  assert.strictEqual(st(720).angle, 0); assert.strictEqual(st(-10).angle, 710); assert.strictEqual(st(-10).stroke, 3);
+});
+test('động cơ: pít tông ở ĐCT/ĐCD đúng góc, giữa hành trình đã qua nửa đường (thanh truyền nghiêng)', function () {
+  var S = sim(), p = function (a) { return S.engineState(a, 'xang').piston; };
+  assert.strictEqual(p(0), 0); assert.strictEqual(p(180), 1); assert.strictEqual(p(360), 0); assert.strictEqual(p(540), 1);
+  assert.ok(p(90) > 0.5 && p(90) < 0.7, String(p(90)));
+  assert.ok(Math.abs(p(100) - p(620)) < 1e-9);
+});
+function uniq(lines) { var o = {}; lines.forEach(function (l) { o[l.join(',')] = 1; }); return Object.keys(o).sort(); }
+function seg(v) { return v.lines.map(function (l) { return [l.x1, l.y1, l.x2, l.y2, l.hidden ? 'h' : 'v'].join(' '); }).sort(); }
+test('hình chiếu: khối lập phương cho ba hình vuông, không nét khuất', function () {
+  var S = sim(), cube = { size: [1, 1, 1], add: [[0, 0, 0, 1, 1, 1]] };
+  ['front', 'top', 'left'].forEach(function (v) {
+    var p = S.projection(cube, v);
+    assert.deepStrictEqual([p.w, p.h], [1, 1]);
+    assert.deepStrictEqual(seg(p), ['0 0 0 1 v', '0 0 1 0 v', '0 1 1 1 v', '1 0 1 1 v']);
+  });
+});
+test('hình chiếu: khối chữ L theo góc thứ nhất, bậc khuất ở hình chiếu cạnh là nét đứt', function () {
+  var S = sim(), L = { size: [2, 2, 1], add: [[0, 0, 0, 2, 1, 1], [0, 1, 0, 1, 2, 1]] };
+  assert.deepStrictEqual(seg(S.projection(L, 'front')), ['0 0 0 2 v', '0 0 1 0 v', '0 2 2 2 v', '1 0 1 1 v', '1 1 2 1 v', '2 1 2 2 v']);
+  assert.deepStrictEqual(seg(S.projection(L, 'top')), ['0 0 0 1 v', '0 0 2 0 v', '0 1 2 1 v', '1 0 1 1 v', '2 0 2 1 v']);
+  var left = S.projection(L, 'left');
+  assert.deepStrictEqual([left.w, left.h], [1, 2]);
+  assert.deepStrictEqual(seg(left), ['0 0 0 2 v', '0 0 1 0 v', '0 1 1 1 h', '0 2 1 2 v', '1 0 1 2 v']);
+});
+test('hình chiếu: mặt trước vật thể nằm bên phải hình chiếu cạnh và phía dưới hình chiếu bằng (góc thứ nhất)', function () {
+  var S = sim(), s = { size: [1, 2, 2], add: [[0, 0, 0, 1, 1, 2], [0, 1, 0, 1, 2, 1]] };   // phần cao nằm phía sau (z = 0)
+  var left = S.projection(s, 'left'), top = S.projection(s, 'top');
+  assert.ok(seg(left).indexOf('1 1 2 1 v') >= 0, 'bậc nằm bên phải hình chiếu cạnh: ' + seg(left));
+  assert.ok(seg(left).indexOf('0 0 0 2 v') >= 0);
+  assert.ok(seg(left).indexOf('2 0 2 1 v') === -1);
+  assert.ok(seg(top).indexOf('0 1 1 1 v') >= 0);   // vạch chia: nửa trên (sau) cao, nửa dưới (trước) thấp
+});
+test('hình chiếu: hình trục đo chỉ vẽ cạnh thật, mặt kề đồng phẳng không có đường chia', function () {
+  var S = sim();
+  var one = S.isoDrawing({ size: [1, 1, 1], add: [[0, 0, 0, 1, 1, 1]] });
+  assert.strictEqual(one.faces.length, 3);
+  assert.strictEqual(uniq([].concat.apply([], one.faces.map(function (f) { return f.edges3; }))).length, 9);
+  var two = S.isoDrawing({ size: [2, 1, 1], add: [[0, 0, 0, 2, 1, 1]] });
+  assert.strictEqual(two.faces.length, 5);
+  var e = uniq([].concat.apply([], two.faces.map(function (f) { return f.edges3; })));
+  assert.strictEqual(e.length, 12);
+  assert.strictEqual(e.indexOf('1,1,0,1,1,1'), -1);
+  two.faces.forEach(function (f) { assert.strictEqual(f.pts.length, 4); });
+});
+test('hình chiếu: mọi vật thể mẫu hợp lệ, tên không trùng, ba hình cùng khớp kích thước (đường gióng)', function () {
+  var S = sim();
+  assert.ok(S.SOLIDS.length >= 6);
+  assert.strictEqual(new Set(S.SOLIDS.map(function (s) { return s.name; })).size, S.SOLIDS.length);
+  S.SOLIDS.forEach(function (s) {
+    var f = S.projection(s, 'front'), t = S.projection(s, 'top'), l = S.projection(s, 'left');
+    assert.deepStrictEqual([f.w, f.h], [s.size[0], s.size[1]], s.id);
+    assert.deepStrictEqual([t.w, t.h], [s.size[0], s.size[2]], s.id);
+    assert.deepStrictEqual([l.w, l.h], [s.size[2], s.size[1]], s.id);
+    [f, t, l].forEach(function (p) { assert.ok(p.lines.length >= 4, s.id); });
+  });
+  assert.ok(S.SOLIDS.some(function (s) { return ['front', 'top', 'left'].some(function (v) { return S.projection(s, v).lines.some(function (x) { return x.hidden; }); }); }));
+});
+test('hình chiếu: câu đố chọn hình chiếu cạnh có 4 phương án khác nhau, đúng một phương án đúng', function () {
+  var S = sim(), pos = {};
+  for (var s = 1; s <= 150; s++) {
+    var q = S.sideQuiz(s), key = S.viewKey(S.projection(q.solid, 'left'));
+    assert.strictEqual(q.options.length, 4);
+    var keys = q.options.map(S.viewKey);
+    assert.strictEqual(new Set(keys).size, 4, 'seed ' + s);
+    assert.strictEqual(keys[q.answer], key);
+    pos[q.answer] = 1;
+  }
+  assert.strictEqual(Object.keys(pos).length, 4);
+  assert.deepStrictEqual(S.sideQuiz(9), S.sideQuiz(9));
+});
+
 // ---------- chạy ----------
 var failed = 0;
 tests.forEach(function (t) {
