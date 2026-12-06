@@ -716,6 +716,121 @@ test('hình chiếu: câu đố chọn hình chiếu cạnh có 4 phương án k
   assert.deepStrictEqual(S.sideQuiz(9), S.sideQuiz(9));
 });
 
+// ---------- tìm kiếm (js/cn/cn-search-core.js) ----------
+function se() { return require(path.join(__dirname, '..', 'js', 'cn', 'cn-search-core.js')); }
+function doc(type, title, body, extra) {
+  var d = { type: type, track: 'ind', title: title, crumb: '', href: title, body: body };
+  Object.keys(extra || {}).forEach(function (k) { d[k] = extra[k]; });
+  return d;
+}
+function titles(r) { return r.results.map(function (x) { return x.doc.title; }); }
+test('tìm kiếm: low chữ thường, gộp hai kiểu đặt dấu thanh, chỉ số về số thường, giữ độ dài', function () {
+  var F = se();
+  assert.strictEqual(F.low('Hoà BÌNH'), F.low('hòa bình'));
+  assert.strictEqual(F.low('thuỷ sản'), F.low('thủy sản'));
+  assert.strictEqual(F.low('khoẻ'), F.low('khỏe'));
+  assert.strictEqual(F.low('P₂O₅ và cm³'), 'p2o5 và cm3');
+  assert.strictEqual(F.low('Đòn bẩy'.normalize('NFD')), 'đòn bẩy');
+  ['Hoà thuận, khoẻ mạnh', 'Động cơ ĐỐT TRONG', 'P₂O₅ ≈ 5 %'].forEach(function (s) {
+    assert.strictEqual(F.low(s).length, s.normalize('NFC').length, s);
+    assert.strictEqual(F.fold(F.low(s)).length, s.normalize('NFC').length, s);
+  });
+});
+test('tìm kiếm: fold bỏ dấu tiếng Việt và đ thành d', function () {
+  assert.strictEqual(se().fold('đòn bẩy ở động cơ, thủy sản ưu tiên'), 'don bay o dong co, thuy san uu tien');
+});
+test('tìm kiếm: plain bỏ thẻ, giải mã thực thể, nối chỉ số dưới vào chữ', function () {
+  var F = se();
+  assert.strictEqual(F.plain('<p>H<sub>2</sub>O &lt; 5&nbsp;kg &amp; hơn</p><ul><li>a</li><li><b>b</b>c</li></ul>'), 'H2O < 5 kg & hơn a bc');
+  assert.strictEqual(F.plain('H_{2}O và x^{2}<br>dòng hai'), 'H2O và x2 dòng hai');
+  assert.strictEqual(F.plain('<svg><text x="1">ĐCT</text><text>ĐCD</text></svg>'), 'ĐCT ĐCD');
+  assert.strictEqual(F.plain('<div class="key"><b class="lbl">Ghi nhớ</b>Công nghệ là <b>giải pháp</b>.</div>'), 'Ghi nhớ Công nghệ là giải pháp.');
+  assert.strictEqual(F.plain(undefined), '');
+});
+test('tìm kiếm: tài liệu từ chương, đề HSG và mô phỏng có đường dẫn đúng chỗ', function () {
+  var F = se(), book = { id: 'cn10-tk', track: 'ind', grade: 10, short: 'Thiết kế và Công nghệ', chapters: [{ ch: 2, title: 'Vẽ kĩ thuật', lessons: [[9, 'Hình chiếu vuông góc']] }] };
+  var d = F.chapterDocs({ book: 'cn10-tk', ch: 2, title: 'Vẽ kĩ thuật', lead: '', lessons: [
+    { no: 9, title: 'Hình chiếu vuông góc', aim: 'mục tiêu alpha', html: '<p>nội dung beta</p>', ex: [{ q: '<p>đề gamma</p>', a: 'giải delta' }], qs: [{ t: 'mc', q: 'hỏi epsilon', o: ['zeta', 'b', 'c', 'd'], a: 0, why: 'vì eta' }, { t: 'tf', q: 'xét theta', it: [['ý iota', 1, 'vì kappa'], ['b', 0, ''], ['c', 0, ''], ['d', 1, '']] }] },
+    { no: 0, title: 'Tổng ôn sách', aim: '', html: '<p>x</p>', qs: [] }
+  ] }, book);
+  assert.deepStrictEqual(d.map(function (x) { return x.href; }), ['cn.html?b=cn10-tk&c=2#b9', 'cn.html?b=cn10-tk&c=2#tong-on']);
+  assert.deepStrictEqual([d[0].type, d[0].track, d[0].title, d[1].title], ['bai', 'ind', 'Bài 9 · Hình chiếu vuông góc', 'Tổng ôn sách']);
+  assert.ok(/Thiết kế và Công nghệ · Chương 2/.test(d[0].crumb));
+  ['alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta', 'iota', 'kappa'].forEach(function (w) { assert.ok(d[0].body.indexOf(w) >= 0, w); });
+  var h = F.hsgDocs({ id: 'hsg-ind-1', track: 'ind', title: 'Đề số 1', qs: [{ no: 2, scope: 'Công nghệ 11 · Bài 3', text: '<p>câu lambda</p>', parts: [{ k: 'a', text: 'ý mu', ans: '<ul><li>đáp nu</li></ul>', rub: [['mốc', 1]] }] }] });
+  assert.deepStrictEqual([h[0].type, h[0].href, h[0].title, h[0].crumb], ['hsg', 'cong-nghe-hsg.html?id=hsg-ind-1#eq2', 'Đề số 1 · Câu 2', 'Đề tự luận HSG · Công nghệ 11 · Bài 3']);
+  ['lambda', 'mu', 'nu'].forEach(function (w) { assert.ok(h[0].body.indexOf(w) >= 0, w); });
+  var m = F.simDocs([{ id: 'x', title: 'Mô phỏng X', at: [['cn10-tk', 2, 9]], desc: 'mô tả omicron', keys: 'từ khóa pi' }], [book]);
+  assert.deepStrictEqual([m[0].type, m[0].track, m[0].href, m[0].crumb], ['sim', 'ind', 'cong-nghe-mo-phong.html?s=x', 'Mô phỏng · Thiết kế và Công nghệ · Bài 9']);
+  assert.ok(/omicron/.test(m[0].body) && /pi/.test(m[0].body));
+});
+test('tìm kiếm: không dấu khớp mọi dấu; có dấu thì phải đúng dấu; chỉ khớp từ đầu chữ', function () {
+  var F = se(), D = [doc('bai', 'Điện trở', 'linh kiện cản trở dòng điện'), doc('bai', 'Trò chơi', 'cơm nắm')];
+  assert.deepStrictEqual(titles(F.search(D, 'dien tro')), ['Điện trở']);
+  assert.deepStrictEqual(titles(F.search(D, 'tro')).length, 2);
+  assert.deepStrictEqual(titles(F.search(D, 'trở')), ['Điện trở']);
+  assert.deepStrictEqual(titles(F.search(D, 'ơm')), []);
+  assert.deepStrictEqual(titles(F.search(D, 'co')), ['Trò chơi']);
+  assert.deepStrictEqual(titles(F.search(D, 'ĐIỆN')), ['Điện trở']);
+});
+test('tìm kiếm: phải đủ mọi từ; ô trống không ra gì', function () {
+  var F = se(), D = [doc('bai', 'Điện trở', 'linh kiện')];
+  assert.strictEqual(F.search(D, 'điện trở xyz').total, 0);
+  assert.strictEqual(F.search(D, '   ').total, 0);
+  assert.strictEqual(F.search(D, '?!').total, 0);
+  assert.deepStrictEqual(F.search(D, 'Điện, TRỞ!').terms, ['điện', 'trở']);
+});
+test('tìm kiếm: tiêu đề đứng trên nội dung, cụm từ liền nhau đứng trên từ rời', function () {
+  var F = se();
+  var D = [doc('bai', 'Bài khác', 'động cơ động cơ động cơ'), doc('bai', 'Động cơ', 'x'), doc('bai', 'Rời', 'cổng nhà có mạch logic'), doc('bai', 'Liền', 'đây là cổng logic')];
+  assert.strictEqual(titles(F.search(D, 'động cơ'))[0], 'Động cơ');
+  assert.deepStrictEqual(titles(F.search(D, 'cổng logic')), ['Liền', 'Rời']);
+});
+test('tìm kiếm: lọc theo loại và định hướng, giới hạn số kết quả nhưng đếm đủ', function () {
+  var F = se(), D = [];
+  for (var i = 0; i < 7; i++) D.push(doc(i % 2 ? 'hsg' : 'bai', 'T' + i, 'phân bón', { track: i < 4 ? 'agr' : 'ind' }));
+  assert.strictEqual(F.search(D, 'phan bon').total, 7);
+  assert.strictEqual(F.search(D, 'phan bon', { type: 'hsg' }).total, 3);
+  assert.strictEqual(F.search(D, 'phan bon', { track: 'ind' }).total, 3);
+  assert.strictEqual(F.search(D, 'phan bon', { type: 'bai', track: 'agr' }).total, 2);
+  var r = F.search(D, 'phan bon', { limit: 2 });
+  assert.deepStrictEqual([r.total, r.results.length], [7, 2]);
+});
+test('tìm kiếm: đoạn trích bọc <mark> đúng chữ gốc và escape HTML', function () {
+  var F = se(), long = new Array(60).join('chữ đệm ') + 'xem &lt;script&gt; rồi Điện trở màu ' + new Array(60).join('đuôi ');
+  var r = F.search([doc('bai', 'Bài <1>', F.plain(long))], 'dien tro').results[0];
+  assert.ok(r.snippet.indexOf('<mark>Điện</mark> <mark>trở</mark>') >= 0, r.snippet);
+  assert.ok(r.snippet.indexOf('&lt;script&gt;') >= 0 && r.snippet.indexOf('<script>') < 0);
+  assert.ok(r.snippet.indexOf('… ') === 0 && /…$/.test(r.snippet));
+  assert.ok(r.snippet.replace(/<\/?mark>/g, '').length < 260);
+  assert.strictEqual(r.title, 'Bài &lt;1&gt;');
+});
+test('tìm kiếm: dữ liệu thật nạp đủ và trả đúng bài cần tìm', function () {
+  var F = se(), CN = require(path.join(__dirname, '..', 'js', 'cn', 'cn-core.js')), root = path.join(__dirname, '..');
+  var BOOKS = require(path.join(root, 'js', 'cn', 'books.js')), S = sim(), w = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'js', 'cn', 'manifest.js'), 'utf8'), { window: w });
+  var reg = { chapters: {}, sets: {} }, box = { CN: { chapter: function (d) { reg.chapters[d.book + ':' + d.ch] = d; }, hsg: function (d) { reg.sets[d.id] = d; } } };
+  vm.createContext(box);
+  var docs = [], lessons = 0;
+  Object.keys(w.CN_MANIFEST.chapters).forEach(function (k) {
+    vm.runInContext(fs.readFileSync(path.join(root, w.CN_MANIFEST.chapters[k].file), 'utf8'), box);
+    var d = reg.chapters[k], b = BOOKS.filter(function (x) { return x.id === d.book; })[0];
+    lessons += d.lessons.length; docs = docs.concat(F.chapterDocs(d, b));
+  });
+  var hsg = 0;
+  w.CN_MANIFEST.hsg.forEach(function (e) { vm.runInContext(fs.readFileSync(path.join(root, e.file), 'utf8'), box); hsg += e.qs; docs = docs.concat(F.hsgDocs(reg.sets[e.id])); });
+  docs = docs.concat(F.simDocs(S.SIMS, BOOKS));
+  assert.strictEqual(docs.length, lessons + hsg + S.SIMS.length);
+  assert.strictEqual(new Set(docs.map(function (d) { return d.href; })).size, docs.length);
+  var top = function (q, n) { return F.search(docs, q).results.slice(0, n || 3).map(function (x) { return x.doc.href; }); };
+  assert.ok(top('hinh chieu vuong goc').indexOf('cn.html?b=cn10-tk&c=2#b9') >= 0, String(top('hinh chieu vuong goc')));
+  assert.ok(top('fcr', 6).indexOf('cong-nghe-mo-phong.html?s=thuc-an') >= 0, String(top('fcr', 6)));
+  assert.ok(top('vạch màu điện trở').indexOf('cong-nghe-mo-phong.html?s=dien-tro') >= 0, String(top('vạch màu điện trở')));
+  assert.ok(F.search(docs, 'thủy sản').total >= 20);
+  assert.strictEqual(F.search(docs, 'thủy sản').total, F.search(docs, 'thuỷ sản').total);
+  assert.ok(CN);
+});
+
 // ---------- chạy ----------
 var failed = 0;
 tests.forEach(function (t) {

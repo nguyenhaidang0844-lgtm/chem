@@ -2,7 +2,7 @@
    Mọi số liệu lấy từ CN_BOOKS (danh mục) và CN_MANIFEST (chương đã viết), không gõ tay. */
 (function (g) {
   'use strict';
-  var CN = g.CN, UI = g.CNUI, BOOKS = g.CN_BOOKS || [], MAN = g.CN_MANIFEST || { chapters: {}, hsg: [] };
+  var CN = g.CN, UI = g.CNUI, S = g.CNSimCore, BOOKS = g.CN_BOOKS || [], MAN = g.CN_MANIFEST || { chapters: {}, hsg: [] };
   var app = g.document.getElementById('app'), ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
   function esc(s) { return CN.esc(s); }
 
@@ -44,11 +44,14 @@
   function render() {
     var lessons = 0, q = 0, cat = CN.examCatalog(BOOKS, MAN), avail = cat.filter(function (e) { return e.available; }).length, hsg = MAN.hsg.length;
     BOOKS.forEach(function (b) { var s = bookStats(b); lessons += s.lessons; q += s.q; });
-    var h = UI.topbar('Ôn thi THPT', UI.link('#sach', 'Sách') + UI.link('#luyen', 'Luyện đề') + UI.link('#hsg', 'HSG TP.HCM') + UI.link('index.html', 'Trang chủ'));
+    var quick = 0;
+    BOOKS.forEach(function (b) { b.chapters.forEach(function (c) { var q = CN.quickEntry(b, c.ch, MAN); if (q && q.available) quick++; }); });
+    var h = UI.topbar('Ôn thi THPT', UI.link('#sach', 'Sách') + UI.link('#luyen', 'Luyện đề') + UI.link('cong-nghe-mo-phong.html', 'Mô phỏng') + UI.link('#hsg', 'HSG TP.HCM') + UI.link('cong-nghe-tim.html', 'Tìm kiếm') + UI.link('index.html', 'Trang chủ'));
 
     h += '<section class="hero nochem">' + UI.petals() + '<div class="wrap"><div><span class="chip">Công nghệ 10 · 11 · 12 · GDPT 2018</span>' +
       '<h1>Ôn thi<br>Công nghệ</h1>' +
-      '<p class="lead">Toàn bộ kiến thức Công nghệ 10, 11, 12 chia theo hai định hướng <b>Công nghiệp</b> và <b>Nông nghiệp</b>. Mỗi bài có ghi nhớ, bẫy hay gặp, bảng so sánh và câu hỏi tự kiểm tra chấm ngay. Luyện đề trắc nghiệm kiểu THPT và đề tự luận kiểu HSG TP.HCM.</p>' +
+      '<p class="lead">Toàn bộ kiến thức Công nghệ 10, 11, 12 chia theo hai định hướng <b>Công nghiệp</b> và <b>Nông nghiệp</b>. Mỗi bài có ghi nhớ, bẫy hay gặp, bảng so sánh và câu hỏi tự kiểm tra chấm ngay. Có đề trắc nghiệm kiểu THPT, kiểm tra nhanh từng chương, đề tự luận kiểu HSG TP.HCM, mô phỏng tương tác và tìm kiếm toàn mục.</p>' +
+      '<form class="cn-herofind" action="cong-nghe-tim.html" method="get" role="search"><input type="search" name="q" autocomplete="off" placeholder="Tìm bài, đề HSG, mô phỏng… (ví dụ: động cơ 4 kì)" aria-label="Tìm trong Công nghệ"><button class="btn" type="submit">Tìm</button></form>' +
       '<div class="hero-cta"><a class="btn" href="#sach">Chọn sách</a><a class="btn ghost" href="#luyen">Luyện đề</a></div></div>' +
       '<div class="pixcard"><div class="pixpanel">' + UI.gear() + '</div><div class="pixcap">2 định hướng · 6 bộ sách</div>' +
       '<div class="stats"><div class="stat"><b>' + UI.two(lessons) + '</b><span>Bài học</span></div><div class="stat"><b>' + UI.two(q) + '</b><span>Câu hỏi</span></div><div class="stat"><b>' + UI.two(avail + hsg) + '</b><span>Bộ đề</span></div></div></div></div></section>';
@@ -60,13 +63,21 @@
       '</div></section>';
 
     h += '<section class="cream" id="luyen"><div class="wrap"><h2 class="sec-title">Luyện đề</h2>' +
-      '<p class="sec-sub">Hai cách luyện: đề trắc nghiệm theo cấu trúc đề tốt nghiệp (chấm tự động) và đề tự luận theo hình thức HSG (tự chấm theo biểu điểm).</p><div class="grid">' +
+      '<p class="sec-sub">Đề trắc nghiệm theo cấu trúc đề tốt nghiệp (chấm tự động), đề tự luận theo hình thức HSG (tự chấm theo biểu điểm), kiểm tra nhanh từng chương và mô phỏng để tự thử.</p>' +
+      '<div class="phan"><h3 class="phan-title">Đề thi</h3></div><div class="grid">' +
       '<div class="card"><div class="no">01</div><div class="chap">Trắc nghiệm · Kiểu THPT</div><h3>Đề trắc nghiệm</h3>' +
       '<p>24 trắc nghiệm + 4 đúng/sai, 50 phút, thang 10. Đề trộn ngẫu nhiên theo sách hoặc theo định hướng (mỗi lần làm là một đề khác) và đề cố định để so điểm. Có lời giải từng câu.</p>' +
       '<div class="cardfoot">' + (avail ? '<span>' + avail + ' đề có sẵn</span><a class="btn" href="cong-nghe-de.html">Làm đề</a>' : '<span>Mở khi đủ câu hỏi</span>') + '</div></div>' +
       '<div class="card"><div class="no">02</div><div class="chap">Tự luận · Kiểu HSG TP.HCM</div><h3>Đề tự luận HSG</h3>' +
       '<p>120 phút, thang 20. Có đáp án mẫu kèm biểu điểm dạng ô tích để tự chấm. Đây là đề luyện tự soạn theo hình thức HSG, không phải đề chính thức.</p>' +
       '<div class="cardfoot">' + (hsg ? '<span>' + hsg + ' bộ đề</span><a class="btn" href="cong-nghe-hsg.html">Vào luyện</a>' : '<span>Sắp ra mắt</span>') + '</div></div>' +
+      '</div><div class="phan"><h3 class="phan-title">Theo chương và tự thử</h3></div><div class="grid">' +
+      '<div class="card"><div class="no">03</div><div class="chap">Theo chương · ' + CN.QUICK.minutes + ' phút</div><h3>Kiểm tra nhanh</h3>' +
+      '<p>' + CN.QUICK.mcq + ' trắc nghiệm + ' + CN.QUICK.tf + ' đúng/sai bốc từ một chương, thang 10, có lời giải. Dùng ngay sau khi học xong chương để biết chỗ còn yếu.</p>' +
+      '<div class="cardfoot">' + (quick ? '<span>' + quick + ' chương có sẵn</span><a class="btn" href="cong-nghe-de.html#nhanh">Chọn chương</a>' : '<span>Sắp ra mắt</span>') + '</div></div>' +
+      '<div class="card"><div class="no">04</div><div class="chap">Tương tác · ' + S.SIMS.length + ' mô phỏng</div><h3>Mô phỏng</h3>' +
+      '<p>Hình chiếu vuông góc, động cơ 4 kì, vạch màu điện trở, cổng logic, tính lượng phân bón và thức ăn theo FCR. Mỗi mô phỏng cũng nằm sẵn trong bài lí thuyết.</p>' +
+      '<div class="cardfoot"><span>' + S.SIMS.length + ' mô phỏng</span><a class="btn" href="cong-nghe-mo-phong.html">Mở</a></div></div>' +
       '</div></div></section>';
 
     h += '<section class="cream" id="hsg"><div class="wrap"><h2 class="sec-title">Kỳ thi HSG lớp 12 TP.HCM · Công nghệ</h2>' +

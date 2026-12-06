@@ -6,13 +6,26 @@
   var app = doc.getElementById('app');
   var DKEY = 'cn.hsg.draft.', RKEY = 'cn.hsg.rub.', SKEY = 'cn.hsg.score.';
   var LABEL = 'Đề luyện tự soạn theo hình thức HSG TP.HCM, không phải đề chính thức.';
-  var cur = null, drafts = {}, ticks = {}, timer = null, left = 0, DURATION = 0;
+  var cur = null, drafts = {}, ticks = {}, timer = null, left = 0, DURATION = 0, pendingHash = '';
 
   function $(s) { return doc.querySelector(s); }
   function esc(s) { return CN.esc(s); }
   function lsGet(k) { try { return g.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { g.localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } }
   function lsDel(k) { try { g.localStorage.removeItem(k); } catch (e) { /* bỏ qua */ } }
+  function param(k) {
+    var m = new RegExp('[?&]' + k + '=([^&#]*)').exec(g.location.search);
+    try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; } catch (e) { return ''; }
+  }
+  // Bỏ ?id= khỏi địa chỉ khi về danh sách (trang tìm kiếm mở thẳng một bộ đề bằng ?id=…#eqN)
+  function dropId() {
+    try {
+      if (!param('id')) return;
+      var sp = new g.URLSearchParams(g.location.search), s;
+      sp.delete('id'); s = sp.toString();
+      g.history.replaceState(null, '', g.location.pathname + (s ? '?' + s : ''));
+    } catch (e) { /* mở bằng file:// hoặc trình duyệt cũ: bỏ qua */ }
+  }
   function isStr(v) { return typeof v === 'string'; }
   function isTrue(v) { return v === true; }
   function partMax(p) { return p.rub.reduce(function (a, r) { return a + r[1]; }, 0); }
@@ -34,7 +47,7 @@
       '<button class="btn" data-act="open" data-id="' + esc(e.id) + '">Làm đề</button></div></div>';
   }
   function home() {
-    stopTimer(); cur = null; g.scrollTo(0, 0);
+    stopTimer(); cur = null; pendingHash = ''; dropId(); g.scrollTo(0, 0);
     doc.title = 'Luyện đề tự luận HSG Công nghệ';
     var h = topbar(), n = MAN.hsg.length;
     h += '<section class="hero nochem">' + UI.petals() + '<div class="wrap"><div><span class="chip">Công nghệ · Kiểu HSG TP.HCM</span><h1>Đề tự luận<br>HSG</h1>' +
@@ -93,6 +106,10 @@
     Array.prototype.forEach.call(doc.querySelectorAll('.es-draft'), function (t) { t.value = drafts[t.getAttribute('data-key')] || ''; });
     Array.prototype.forEach.call(doc.querySelectorAll('.rub-i input'), function (c) { c.checked = ticks[c.getAttribute('data-k')] === true; });
     refreshScore();
+    if (pendingHash) {   // liên kết sâu tới một câu (#eqN) từ trang tìm kiếm
+      var el = doc.getElementById(pendingHash.slice(1)); pendingHash = '';
+      if (el) el.scrollIntoView();
+    }
   }
   function open(id) {
     var e = MAN.hsg.filter(function (x) { return x.id === id; })[0];
@@ -160,5 +177,6 @@
     lsSet(SKEY + cur.id, String(refreshScore()));
   });
 
-  home();
+  var want = param('id');
+  if (want && MAN.hsg.some(function (x) { return x.id === want; })) { pendingHash = g.location.hash; open(want); } else home();
 })(window);
