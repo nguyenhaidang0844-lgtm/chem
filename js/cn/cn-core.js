@@ -147,6 +147,12 @@
     var idx = [0, 1, 2, 3];
     return q.fix ? idx : rng(hashSeed('opt:' + id)).shuffle(idx);
   }
+  // Lời giải từng ý đúng/sai mở đầu bằng "Đúng." hoặc "Sai." (nhiều ý chỉ có đúng chữ đó). Bảng kết quả đã in nhãn
+  // ĐÚNG/SAI nên bỏ chữ ấy nếu nó khớp đáp án; lệch đáp án thì giữ nguyên để không che dữ liệu sai.
+  function trimVerdict(explain, truth) {
+    var s = explain == null ? '' : String(explain), m = /^(Đúng|Sai)\.(?:\s+|$)/.exec(s);
+    return m && (m[1] === 'Đúng') === !!truth ? s.slice(m[0].length) : s;
+  }
   function buildExam(entry, seed) {
     var s = (entry.mode === 'fixed' && typeof entry.seed === 'number' ? entry.seed : seed) >>> 0;
     var r = rng(s), all = questions(entry.books), out = [], max = entry.max || {};
@@ -290,7 +296,7 @@
   CN.chapter = chapter; CN.questions = questions; CN.examCatalog = examCatalog; CN.buildExam = buildExam; CN.scoreExam = scoreExam;
   CN.hsg = hsg; CN.hsgScore = hsgScore; CN.parseMap = parseMap;
   CN.scoreQuestion = scoreQuestion; CN.maxScore = maxScore; CN.parseHistory = parseHistory; CN.addHistory = addHistory; CN.mmss = mmss; CN.durationFrom = durationFrom;
-  CN.quickEntry = quickEntry; CN.quickRef = quickRef; CN.optionOrder = optionOrder;
+  CN.quickEntry = quickEntry; CN.quickRef = quickRef; CN.optionOrder = optionOrder; CN.trimVerdict = trimVerdict;
 
   g.CN = CN;
   if (typeof module !== 'undefined' && module.exports) module.exports = CN;

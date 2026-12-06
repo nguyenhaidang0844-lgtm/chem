@@ -204,7 +204,10 @@
   function explainBlock(q) {
     var t;
     if (q.type === 'tf') {
-      t = q.items.map(function (it, k) { return '<b>' + String.fromCharCode(97 + k) + ') ' + (it.a ? 'ĐÚNG' : 'SAI') + '</b>' + (it.explain ? ' — ' + CN.text(it.explain) : ''); }).join('<br>');
+      t = q.items.map(function (it, k) {
+        var e = CN.trimVerdict(it.explain, it.a);   // bỏ chữ "Đúng."/"Sai." lặp lại nhãn ĐÚNG/SAI
+        return '<b>' + String.fromCharCode(97 + k) + ') ' + (it.a ? 'ĐÚNG' : 'SAI') + '</b>' + (e ? ' — ' + CN.text(e) : '');
+      }).join('<br>');
     } else {
       t = '<b>Đáp án đúng: ' + L[q.correct] + '.</b>' + (q.explain ? ' ' + CN.text(q.explain) : '');
     }

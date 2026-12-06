@@ -753,6 +753,40 @@ test('thứ tự phương án: dữ liệu thật, đáp án đúng rải đều
   });
 });
 
+// ---------- lời giải ý đúng/sai: bỏ chữ "Đúng."/"Sai." đầu câu khi bảng kết quả đã có nhãn ĐÚNG/SAI ----------
+test('lời giải đúng/sai: bỏ từ phán quyết đầu câu khi khớp đáp án, giữ nguyên các trường hợp còn lại', function () {
+  var CN = fresh();
+  assert.strictEqual(CN.trimVerdict('Đúng. Đây là các lĩnh vực của khoa học tự nhiên.', true), 'Đây là các lĩnh vực của khoa học tự nhiên.');
+  assert.strictEqual(CN.trimVerdict('Sai. Công nghệ là giải pháp, quy trình.', false), 'Công nghệ là giải pháp, quy trình.');
+  assert.strictEqual(CN.trimVerdict('Sai. Nhưng lệch đáp án.', true), 'Sai. Nhưng lệch đáp án.');       // mâu thuẫn dữ liệu: không che
+  assert.strictEqual(CN.trimVerdict('Đúng theo bài.', true), 'Đúng theo bài.');                          // không phải mẫu "Đúng. "
+  assert.strictEqual(CN.trimVerdict('Đúng.', true), '');                                                 // chỉ có phán quyết: bỏ hẳn (nhãn ĐÚNG đã đủ)
+  assert.strictEqual(CN.trimVerdict('Sai.', true), 'Sai.');                                              // lệch đáp án thì giữ
+  assert.strictEqual(CN.trimVerdict('', false), '');
+  assert.strictEqual(CN.trimVerdict(undefined, true), '');
+});
+test('lời giải đúng/sai: dữ liệu thật, lời giải bắt đầu bằng Đúng./Sai. luôn khớp đáp án đã lưu và sau khi bỏ không còn lặp phán quyết', function () {
+  var CN = fresh(), root = path.join(__dirname, '..'), w = {}, n = 0, cut = 0;
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'js', 'cn', 'manifest.js'), 'utf8'), { window: w });
+  var reg = {}, box = { CN: { chapter: function (d) { reg[d.book + ':' + d.ch] = d; }, hsg: function () {} } };
+  vm.createContext(box);
+  Object.keys(w.CN_MANIFEST.chapters).forEach(function (k) {
+    vm.runInContext(fs.readFileSync(path.join(root, w.CN_MANIFEST.chapters[k].file), 'utf8'), box);
+    reg[k].lessons.forEach(function (ls) {
+      (ls.qs || []).forEach(function (q) {
+        if (q.t !== 'tf') return;
+        q.it.forEach(function (it) {
+          var m = /^(Đúng|Sai)\.\s/.exec(it[2] || '');
+          if (m) assert.strictEqual(m[1] === 'Đúng', !!it[1], 'lời giải mâu thuẫn đáp án: ' + it[2].slice(0, 60));
+          var t = CN.trimVerdict(it[2], !!it[1]);
+          n++; if (t !== it[2]) { cut++; assert.ok(!/^(Đúng|Sai)(\.|$)/.test(t) || /^(Đúng|Sai)\.\s+(Đúng|Sai)\./.test(it[2]), 'chưa bỏ: ' + t.slice(0, 40)); }
+        });
+      });
+    });
+  });
+  assert.ok(n > 600 && cut / n > 0.9, 'bỏ được ' + cut + '/' + n);
+});
+
 // ---------- tìm kiếm (js/cn/cn-search-core.js) ----------
 function se() { return require(path.join(__dirname, '..', 'js', 'cn', 'cn-search-core.js')); }
 function doc(type, title, body, extra) {
