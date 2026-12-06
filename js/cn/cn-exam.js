@@ -132,7 +132,7 @@
       modeButtons(DURATION) +
       '<h2 class="sec-title" style="margin-top:44px">Bộ đề</h2>';
     if (onlyBook) h += '<p class="sec-sub">Đang chỉ hiện đề của <b>' + esc(bookOf(onlyBook).title) + '</b>. <button class="link" data-act="allbooks" style="padding-left:0">Hiện tất cả đề</button></p>';
-    else h += '<p class="sec-sub">Chọn đề theo từng sách hoặc đề tổng hợp ba lớp của một định hướng. Đề chưa đủ câu hỏi sẽ mở khi sách được biên soạn xong.</p>';
+    else h += '<p class="sec-sub">Chọn đề theo từng sách hoặc đề tổng hợp ba lớp của một định hướng. Đề trộn bốc lại câu hỏi mỗi lần làm, đề cố định cho cùng một đề để so điểm.</p>';
     var tracks = trackSection('ind', 'Công nghiệp') + trackSection('agr', 'Nông nghiệp');
     h += tracks || '<div class="cn-empty">Sách này chưa có đề.</div>';
     h += '</div></section>';
