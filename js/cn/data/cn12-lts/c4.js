@@ -25,12 +25,12 @@ CN.chapter({
 <tbody>
 <tr><td><b>Lợi thế tự nhiên</b></td><td>Bờ biển dài hơn <b>3 260 km</b>, vùng đặc quyền kinh tế rộng; vũng, vịnh, đầm phá, rừng ngập mặn (nuôi mặn, lợ); sông suối, kênh rạch (nuôi ngọt)</td></tr>
 <tr><td><b>Việc làm, đời sống</b></td><td>Giải quyết việc làm cho trên <b>3,5 triệu</b> lao động, thu nhập tương đương bình quân cả nước; xây dựng làng cá văn minh gắn nông thôn mới</td></tr>
-<tr><td><b>Nhu cầu tiêu dùng</b></td><td>Giá trị sản xuất tăng khoảng <b>3–4%/năm</b>; tổng sản lượng <b>9,8 triệu tấn</b> (nuôi 7,0; khai thác 2,8)</td></tr>
+<tr><td><b>Nhu cầu tiêu dùng</b></td><td>Giá trị sản xuất tăng khoảng <b>3–4%/năm</b>; đến 2030 tổng sản lượng <b>9,8 triệu tấn</b> (nuôi 7,0; khai thác 2,8)</td></tr>
 <tr><td><b>Hội nhập</b></td><td>Tăng xuất khẩu hàng chế biến, kim ngạch khoảng <b>14–16 tỉ USD/năm</b>; đến 2045 thuộc <b>ba nước dẫn đầu</b> thế giới</td></tr>
 <tr><td><b>Kinh tế biển</b></td><td>Quốc gia mạnh về biển, giàu từ biển, phát triển bền vững gắn quốc phòng, an ninh</td></tr>
 </tbody></table></div>
 <figure class="fig"><svg viewBox="0 0 360 84" role="img" aria-label="Cơ cấu mục tiêu sản lượng thủy sản 9,8 triệu tấn: nuôi trồng 7 triệu tấn, khai thác 2,8 triệu tấn">
-<text x="180" y="16" font-size="11" font-weight="800" fill="#2a0a14" text-anchor="middle">Mục tiêu tổng sản lượng: 9,8 triệu tấn</text>
+<text x="180" y="16" font-size="11" font-weight="800" fill="#2a0a14" text-anchor="middle">Mục tiêu 2030: tổng sản lượng 9,8 triệu tấn</text>
 <g stroke="#2a0a14" stroke-width="2"><rect x="4" y="26" width="252" height="30" fill="#9b1c40"/><rect x="256" y="26" width="100" height="30" fill="#ffd166"/></g>
 <g font-size="12" font-weight="800" text-anchor="middle"><text x="130" y="46" fill="#fff">Nuôi trồng 7,0</text><text x="306" y="46" fill="#2a0a14">Khai thác 2,8</text></g>
 <text x="180" y="76" font-size="11" font-weight="700" fill="#2a0a14" text-anchor="middle">nuôi trồng chiếm khoảng 7 phần 10</text>
