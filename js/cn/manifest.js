@@ -33,7 +33,10 @@ window.CN_MANIFEST = {
     "cn12-ddt:6": {"file":"js/cn/data/cn12-ddt/c6.js","lessons":3,"mc":16,"tf":3},
     "cn12-ddt:7": {"file":"js/cn/data/cn12-ddt/c7.js","lessons":3,"mc":16,"tf":3},
     "cn12-ddt:8": {"file":"js/cn/data/cn12-ddt/c8.js","lessons":3,"mc":16,"tf":3},
-    "cn12-ddt:9": {"file":"js/cn/data/cn12-ddt/c9.js","lessons":4,"mc":21,"tf":4}
+    "cn12-ddt:9": {"file":"js/cn/data/cn12-ddt/c9.js","lessons":4,"mc":21,"tf":4},
+    "cn12-lts:1": {"file":"js/cn/data/cn12-lts/c1.js","lessons":2,"mc":12,"tf":2},
+    "cn12-lts:2": {"file":"js/cn/data/cn12-lts/c2.js","lessons":3,"mc":18,"tf":3},
+    "cn12-lts:3": {"file":"js/cn/data/cn12-lts/c3.js","lessons":2,"mc":12,"tf":2}
   },
   "hsg": [{"id":"hsg-ind-1","file":"js/cn/hsg/hsg-ind-1.js","track":"ind","title":"Đề luyện thử số 1 · Công nghệ 10","time":120,"total":20,"qs":6,"scope":"Công nghệ 10 · Thiết kế và Công nghệ (Chương 1–3)"},{"id":"hsg-ind-2","file":"js/cn/hsg/hsg-ind-2.js","track":"ind","title":"Đề luyện thử số 2 · Tổng hợp cơ khí, điện, điện tử","time":120,"total":20,"qs":6,"scope":"Công nghệ 11 (Cơ khí) và Công nghệ 12 (Điện – điện tử)"},{"id":"hsg-ind-3","file":"js/cn/hsg/hsg-ind-3.js","track":"ind","title":"Đề luyện thử số 3 · Nâng cao Công nghệ 10–12","time":120,"total":20,"qs":6,"scope":"Công nghệ 10 (Thiết kế), 11 (Cơ khí), 12 (Điện – điện tử)"}]
 };
