@@ -4,7 +4,9 @@
 (function () {
   'use strict';
   var BOOK = window.ZH_BOOK, Z = window.ZH, HW = window.HanziWriter;
-  var C = BOOK.chapters, app = document.getElementById('app');
+  var C = BOOK.chapters, BR = BOOK.bridge || [], app = document.getElementById('app');
+  C.forEach(function (c) { c.key = String(c.n); });
+  var ALLCH = C.slice(0, 20).concat(BR, C.slice(20)); // thứ tự học: 1–20, bậc cầu C1–C6, 21–44
   var KEY = 'zh.v1';
 
   // ---------- Lưu tiến độ ----------
@@ -18,10 +20,16 @@
   function $$(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
   var HAN = /[㐀-鿿]/;
   function zhOnly(s) { return (String(s).match(/[㐀-鿿0-9，。、；：！？“”%％]+/g) || []).join('，'); }
-  function chOf(lessonN) { return C[Math.floor((lessonN - 1) / 4)]; }
+  function getCh(k) { k = String(k); var m = k.match(/^c(\d+)$/i); return m ? BR[+m[1] - 1] : C[+k - 1]; }
+  function chOf(lessonN) { var m = String(lessonN).match(/^C(\d+)-/); return m ? BR[+m[1] - 1] : C[Math.floor((lessonN - 1) / 4)]; }
+  function lessonOf(n) { var c = chOf(n); return c && c.lessons.filter(function (l) { return String(l.n) === String(n); })[0]; }
+  function lab(c) { return c.bridge ? 'C' + c.n : ('0' + c.n).slice(-2); }
+  function lnum(n) { return String(n).replace('-', '.'); }
+  var ORDER = []; ALLCH.forEach(function (c) { c.lessons.forEach(function (l) { ORDER.push(l.n); }); });
   var LEVELS = [
     { n: 1, name: 'Làm quen', from: 1, to: 8, goal: 'Nghe món và người thân, viết pinyin và chữ đơn.' },
     { n: 2, name: 'Sơ cấp', from: 9, to: 20, goal: 'Tự xử lý một ngày đi học, mua sắm, hẹn gặp.' },
+    { n: 'C', name: 'Bậc cầu', bridge: true, goal: 'Soạn thêm: dạy trước khoảng 50 chữ mà chương 21–24 cần. Viết tin nhắn 30–40 chữ.' },
     { n: 3, name: 'Giao tiếp độc lập', from: 21, to: 24, goal: 'Viết tin nhắn 40–60 chữ, xác nhận hẹn khi có thay đổi.' },
     { n: 4, name: 'Kể và giải thích', from: 25, to: 28, goal: 'Viết 80–120 chữ, kể lại 90 giây.' },
     { n: 5, name: 'Phân tích', from: 29, to: 32, goal: 'Viết 140–200 chữ cân nhắc hai phía.' },
@@ -29,11 +37,13 @@
     { n: 7, name: 'Nghề nghiệp', from: 37, to: 40, goal: 'Biên bản 260–380 chữ, sửa theo tin mới.' },
     { n: 8, name: 'Master', from: 41, to: 44, goal: 'Viết tay 600–900 chữ, bảo vệ 5 phút.' }
   ];
+  function chapsOf(L) { return L.bridge ? BR : C.slice(L.from - 1, L.to); }
+  function levelOf(c) { return LEVELS.filter(function (x) { return c.bridge ? x.bridge : !x.bridge && c.n >= x.from && c.n <= x.to; })[0]; }
   var CHALLENGE = { 16: 'Biển tên ở quán', 32: 'Trang lịch gia đình', 48: 'Hóa đơn tự viết', 64: 'Bưu thiếp đường đi', 80: 'Một buổi hẹn trọn vẹn' };
 
   // từ điển chữ/từ để tách mảnh và tra nhanh
   var DICT = {}, CHARINFO = {};
-  C.forEach(function (c) {
+  ALLCH.forEach(function (c) {
     (c.vocab || []).forEach(function (v) { if (v.zh) { DICT[v.zh] = v; if (v.zh.length === 1 && !CHARINFO[v.zh]) CHARINFO[v.zh] = { py: v.py, vi: v.vi, ch: c.n }; } });
     (c.sheet.chars || []).forEach(function (x) { CHARINFO[x.zh] = Object.assign({ py: x.py, vi: x.vi, ch: c.n }, CHARINFO[x.zh] && CHARINFO[x.zh].note ? { note: CHARINFO[x.zh].note } : {}); });
     (c.cards || []).forEach(function (t) { var z = t.charAt(0); if (HAN.test(z)) { CHARINFO[z] = CHARINFO[z] || { ch: c.n }; CHARINFO[z].note = t.replace(/^\S+ \S+ — /, ''); } });
@@ -41,23 +51,75 @@
   });
 
   // ---------- Giọng đọc ----------
-  var voice = null, voiceTried = false;
+  // Hai nguồn: (1) giọng tiếng Trung cài sẵn trong máy/trình duyệt; (2) giọng trực tuyến.
+  // Máy chỉ có giọng tiếng Anh thì giọng đó đọc chữ Hán thành im lặng, nên phải chuyển sang (2).
+  // Dịch vụ trực tuyến từ chối yêu cầu có kèm địa chỉ trang gửi, nên âm thanh phát trong một khung ẩn
+  // đặt chính sách no-referrer (không đặt cho cả trang để không ảnh hưởng đăng nhập Firebase).
+  var HAS_TTS = 'speechSynthesis' in window;
+  function ttsUrl() { return window.ZH_TTS_URL || 'https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob'; }
+  var AKEY = 'zh.audio', voice = null, utt = null, frame = null, warned = {};
+  function audioMode() { try { return localStorage.getItem(AKEY) || 'auto'; } catch (e) { return 'auto'; } }
+  function setAudioMode(m) { try { localStorage.setItem(AKEY, m); } catch (e) { /* bỏ qua */ } }
   function pickVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    var vs = speechSynthesis.getVoices();
-    voice = vs.filter(function (v) { return /^zh[-_]CN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^zh/i.test(v.lang) || /Chinese|中文|普通话/.test(v.name); })[0] || null;
+    if (!HAS_TTS) return null;
+    var vs = speechSynthesis.getVoices().filter(function (v) { return !/HK|yue|Cantonese|粤/i.test(v.lang + v.name); });
+    voice = vs.filter(function (v) { return /^zh[-_]CN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^(zh|cmn)/i.test(v.lang) || /Chinese|Mandarin|中文|普通话/.test(v.name); })[0] || null;
     return voice;
   }
-  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function speak(text, rate) {
-    if (!('speechSynthesis' in window)) { toast('Trình duyệt này không có giọng đọc. Hãy nhờ người đọc giúp.'); return; }
-    if (!voice) pickVoice();
-    if (!voice && !voiceTried) { voiceTried = true; toast('Máy chưa có giọng tiếng Trung; trình duyệt sẽ đọc bằng giọng mặc định. Trên Windows: Cài đặt › Thời gian & ngôn ngữ › Giọng nói › thêm tiếng Trung.'); }
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(String(text).replace(/[“”]/g, ''));
-    u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = rate || 0.8;
-    speechSynthesis.speak(u);
+  if (HAS_TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function engine() { var m = audioMode(); if (m === 'voice' || m === 'online') return m; return pickVoice() ? 'voice' : 'online'; }
+  function cleanSay(t) { return String(t || '').replace(/[“”"「」（）()]/g, '').replace(/[A-Za-zÀ-ỹ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function player() {
+    if (frame && frame.contentDocument && frame.contentDocument.getElementById('a')) return frame.contentDocument.getElementById('a');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true'); frame.tabIndex = -1;
+      frame.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px';
+      frame.srcdoc = '<!doctype html><meta name="referrer" content="no-referrer"><audio id="a" preload="auto"></audio>';
+      document.body.appendChild(frame);
+    }
+    return null;
   }
+  function chunks(s) {
+    var out = [], cur = '';
+    s.split(/(?<=[，。！？；、,.!?;])/).forEach(function (p) { if ((cur + p).length > 150 && cur) { out.push(cur); cur = ''; } cur += p; });
+    if (cur) out.push(cur);
+    return out.reduce(function (a, c) { while (c.length > 150) { a.push(c.slice(0, 150)); c = c.slice(150); } if (c) a.push(c); return a; }, []);
+  }
+  function speakOnline(s, rate, onFail) {
+    var a = player();
+    if (!a) { setTimeout(function () { var b = player(); if (b) speakOnline(s, rate, onFail); else if (onFail) onFail(); }, 150); return; }
+    var parts = chunks(s), i = 0;
+    a.onended = function () { i++; if (i < parts.length) go(); };
+    a.onerror = function () { if (onFail) onFail(); };
+    function go() {
+      a.src = ttsUrl() + (rate && rate < 0.7 ? '&ttsspeed=0.3' : '') + '&q=' + encodeURIComponent(parts[i]);
+      var p = a.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name !== 'AbortError' && onFail) onFail(); });
+    }
+    go();
+  }
+  function speakVoice(s, rate) {
+    speechSynthesis.cancel();
+    utt = new SpeechSynthesisUtterance(s); // giữ tham chiếu để Chrome không thu hồi giữa chừng
+    utt.lang = 'zh-CN'; if (voice) utt.voice = voice; utt.rate = rate || 0.8;
+    // Chrome đôi khi nuốt câu nếu gọi speak() ngay sau cancel()
+    setTimeout(function () { speechSynthesis.resume(); speechSynthesis.speak(utt); }, 60);
+  }
+  function stopAudio() { if (HAS_TTS) speechSynthesis.cancel(); var a = player(); if (a) { a.pause(); a.onended = null; } }
+  function speak(text, rate) {
+    var s = cleanSay(text); if (!s) return;
+    var e = engine();
+    if (e === 'voice' && HAS_TTS) {
+      if (!voice && !warned.v) { warned.v = 1; toast('Máy không có giọng tiếng Trung nên giọng máy có thể im lặng. Ở trang chủ, chọn “Giọng trực tuyến”.'); }
+      return speakVoice(s, rate);
+    }
+    stopAudio();
+    speakOnline(s, rate, function () {
+      if (!warned.o) { warned.o = 1; toast('Không phát được giọng trực tuyến (mất mạng hoặc dịch vụ chặn). ' + (voice ? 'Chuyển sang giọng của máy.' : 'Cách khác: dùng trình duyệt Edge hoặc cài giọng tiếng Trung (Windows: Cài đặt › Thời gian & ngôn ngữ › Giọng nói).'), 'bad'); }
+      if (voice && HAS_TTS) speakVoice(s, rate);
+    });
+  }
+  player();
 
   // ---------- Thông báo, thưởng ----------
   function toast(msg, kind) {
@@ -107,35 +169,36 @@
 
   // ---------- Trang chủ: bản đồ khu phố ----------
   function lessonsDone(c) { return c.lessons.filter(function (l) { return P.lessons[l.n]; }).length; }
-  function nextLesson() { for (var i = 1; i <= 176; i++) if (!P.lessons[i]) return i; return 176; }
+  function nextLesson() { for (var i = 0; i < ORDER.length; i++) if (!P.lessons[ORDER[i]]) return ORDER[i]; return 176; }
   function dueChars() { var d = Z.today(); return Object.keys(P.chars).filter(function (z) { return Z.isDue(P.chars[z].srs, d); }); }
-  function dueLessons() { var d = Z.today(); return Object.keys(P.lessonReview).filter(function (n) { return Z.isDue(P.lessonReview[n], d); }).map(Number); }
+  function dueLessons() { var d = Z.today(); return Object.keys(P.lessonReview).filter(function (n) { return Z.isDue(P.lessonReview[n], d) && lessonOf(n); }); }
 
   function viewHub() {
     var lv = Z.level(P.xp), nx = nextLesson(), nc = chOf(nx), due = dueChars().length + dueLessons().length;
     var d = P.days[Z.today()] || 0;
     var h = '<section class="zhero">' +
-      '<div><span class="chip dark">44 chương · 176 bài · 131 chữ tập viết</span>' +
+      '<div><span class="chip dark">44 chương + 6 chương cầu · 200 bài · 149 chữ tập viết</span>' +
       '<h1>Khu phố<br><em>tiếng Trung</em></h1>' +
       '<p>Mỗi bài là một việc nhỏ ở khu phố: gọi trà, ghi lịch hẹn, chỉ đường. Nghe, viết pinyin, tập chữ Hán theo nét rồi che mẫu tự viết. Làm đúng nhận XP, giữ chuỗi ngày và sưu tầm tem.</p>' +
-      '<div class="hero-cta"><a class="btn" href="#/c/' + nc.n + '/' + nx + '">' + (nx === 1 && !P.lessons[1] ? 'Bắt đầu bài 01' : 'Tiếp tục bài ' + nx) + '</a>' +
+      '<div class="hero-cta"><a class="btn" href="#/c/' + nc.key + '/' + nx + '">' + (nx === 1 && !P.lessons[1] ? 'Bắt đầu bài 01' : 'Tiếp tục bài ' + lnum(nx)) + '</a>' +
       '<a class="btn dark" href="#/viet">Tập viết chữ Hán</a>' +
       '<a class="btn ghost2" href="#/on">Ôn hôm nay' + (due ? ' <span class="pill">' + due + '</span>' : '') + '</a></div></div>' +
       '<div class="zstat">' +
       '<div class="zlv"><div class="pix big">' + lv.n + '</div><div><b>' + esc(lv.name) + '</b><div class="bar"><i style="width:' + Math.round(lv.pct * 100) + '%"></i></div><small>' + P.xp + (lv.to ? ' / ' + lv.to : '') + ' XP</small></div></div>' +
       '<div class="zrow"><div class="ring big" style="--p:' + Math.min(100, d / P.goal * 100) + '%"><b class="pix">' + d + '</b><small>/' + P.goal + ' XP</small></div>' +
       '<div><b class="pix big2">' + Z.streak(P) + '</b> ngày liên tiếp<br><small>Mục tiêu mỗi ngày: <select id="goal">' + [20, 30, 50, 80].map(function (g) { return '<option' + (g === P.goal ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select> XP</small></div></div>' +
+      '<div class="zaudio"><label>Âm thanh <select id="amode">' + [['auto', 'Tự động'], ['online', 'Giọng trực tuyến'], ['voice', 'Giọng của máy']].map(function (o) { return '<option value="' + o[0] + '"' + (audioMode() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><button class="btn small dark" id="atest">▶ Thử: 你好</button><small id="astat"></small></div>' +
       '</div></section>';
 
-    h += '<section class="zsec"><h2 class="sec-title">Lộ trình 8 cấp</h2><p class="muted">Người mới bắt đầu từ bài 01. Đã học tới gia đình và sở hữu (Duolingo “Phần 1, Cửa 5”) có thể vào thẳng <a href="#/c/6">chương 6</a>. Chương 1–20 là 80 bài nền tảng; chương 21–44 là 96 bài mở rộng.</p>';
+    h += '<section class="zsec"><h2 class="sec-title">Lộ trình 8 cấp</h2><p class="muted">Người mới bắt đầu từ bài 01. Đã học tới gia đình và sở hữu (Duolingo “Phần 1, Cửa 5”) có thể vào thẳng <a href="#/c/6">chương 6</a>. Chương 1–20 là 80 bài nền tảng; bậc cầu C1–C6 (24 bài, soạn thêm) nối sang chương 21–44 là 96 bài mở rộng.</p>';
     LEVELS.forEach(function (L) {
-      var chs = C.slice(L.from - 1, L.to), done = chs.reduce(function (s, c) { return s + lessonsDone(c); }, 0), tot = chs.length * 4;
-      h += '<div class="zlevel' + (done === tot ? ' full' : '') + '"><div class="zlevel-h"><span class="tag">Cấp ' + L.n + '</span><h3>' + L.name + '</h3><small>' + esc(L.goal) + '</small><span class="zcount pix">' + done + '/' + tot + '</span></div>';
-      if (L.n === 3) h += '<p class="zwarn"><b>Bậc cầu.</b> Từ chương 21, ngữ liệu dùng nhiều chữ chưa được dạy (giáo trình chỉ giải nghĩa 3 từ mỗi chương). Bấm vào bất kỳ chữ nào để nghe và tập viết; nên ôn hết chữ của chương 1–20 trước.</p>';
+      var chs = chapsOf(L), done = chs.reduce(function (s, c) { return s + lessonsDone(c); }, 0), tot = chs.length * 4;
+      h += '<div class="zlevel' + (done === tot ? ' full' : '') + (L.bridge ? ' bridge' : '') + '"><div class="zlevel-h"><span class="tag">' + (L.bridge ? 'Bậc cầu' : 'Cấp ' + L.n) + '</span><h3>' + L.name + '</h3><small>' + esc(L.goal) + '</small><span class="zcount pix">' + done + '/' + tot + '</span></div>';
+      if (L.bridge) h += '<p class="zwarn"><b>Không có trong bản PDF.</b> Từ chương 21, ngữ liệu dùng khoảng 50 chữ chưa được dạy, mỗi chương chỉ giải nghĩa 3 từ. Sáu chương cầu này dạy trước các chữ đó theo cùng kiểu bài của chương 1–20. Ở chương 21 trở đi, vẫn bấm được vào bất kỳ chữ nào để nghe và tập viết.</p>';
       h += '<div class="zmap">';
       chs.forEach(function (c) {
         var k = lessonsDone(c), chars = c.sheet.chars.map(function (x) { return x.zh; }).join('');
-        h += '<a class="ztile' + (k === 4 ? ' done' : k ? ' part' : '') + '" href="#/c/' + c.n + '"><span class="no pix">' + ('0' + c.n).slice(-2) + '</span><span class="zh">' + esc(chars) + '</span><span class="t">' + esc(c.title) + '</span><span class="dots">' + c.lessons.map(function (l) { return '<i class="' + (P.lessons[l.n] ? 'on' : '') + (CHALLENGE[l.n] ? ' star' : '') + '"></i>'; }).join('') + '</span>' + (k === 4 ? '<span class="stamp">印</span>' : '') + '</a>';
+        h += '<a class="ztile' + (k === 4 ? ' done' : k ? ' part' : '') + '" href="#/c/' + c.key + '"><span class="no pix">' + lab(c) + '</span><span class="zh">' + esc(chars) + '</span><span class="t">' + esc(c.title) + '</span><span class="dots">' + c.lessons.map(function (l) { return '<i class="' + (P.lessons[l.n] ? 'on' : '') + (CHALLENGE[l.n] ? ' star' : '') + '"></i>'; }).join('') + '</span>' + (k === 4 ? '<span class="stamp">印</span>' : '') + '</a>';
       });
       h += '</div></div>';
     });
@@ -146,18 +209,22 @@
     h += '<section class="zsec"><div class="card mixz"><span class="chap">Kiểm tra giáo trình</span><h3>Đã sửa ' + BOOK.fixes.length + ' lỗi, còn ' + FINDINGS.length + ' điểm cần biết</h3><p>Mâu thuẫn chữ tập viết, chữ dùng trước khi dạy, độ vênh giữa chương 20 và 21, mục tiêu viết 600–900 chữ khi chỉ có 131 chữ được luyện…</p><div class="cardfoot"><a class="btn small" href="#/kiem-tra">Xem báo cáo</a> <button class="link" id="reset" style="color:var(--muted)">Xóa tiến độ</button></div></div></section>';
     shell(h);
     $('#goal').onchange = function () { P.goal = +this.value; save(); viewHub(); };
+    function astat() { var e = engine(); $('#astat').textContent = e === 'voice' ? (voice ? 'Đang dùng: ' + voice.name : 'Máy không có giọng tiếng Trung, nên chọn Giọng trực tuyến') : 'Đang dùng: giọng trực tuyến (cần mạng)' + (voice ? '' : ' · máy chưa có giọng tiếng Trung'); }
+    astat(); if (HAS_TTS) setTimeout(astat, 800);
+    $('#amode').onchange = function () { setAudioMode(this.value); warned = {}; astat(); speak('你好'); };
+    $('#atest').onclick = function () { speak('你好'); };
     $('#reset').onclick = function () { if (confirm('Xóa toàn bộ XP, tem và tiến độ tập viết trên máy này?')) { P = Z.newProfile(); P.lessonReview = {}; save(); viewHub(); } };
     $$('.stampbox').forEach(function (s) { s.onclick = function () { speak(s.getAttribute('data-say')); }; });
   }
   function stampsHtml() {
     var h = '<div class="stamps">';
     Object.keys(CHALLENGE).forEach(function (n) {
-      var l = chOf(+n).lessons[(n - 1) % 4], on = !!P.lessons[n];
+      var l = lessonOf(n), on = !!P.lessons[n];
       h += '<button class="stampbox' + (on ? ' on' : '') + '" ' + (on ? 'data-say="' + esc(l.zh) + '" title="Chạm để nghe lại: ' + esc(l.zh) + '"' : 'disabled title="Hoàn thành bài ' + n + ' để nhận tem"') + '><b>' + n + '</b><small>' + esc(CHALLENGE[n]) + '</small></button>';
     });
     LEVELS.forEach(function (L) {
-      var all = true; for (var i = (L.from - 1) * 4 + 1; i <= L.to * 4; i++) if (!P.lessons[i]) all = false;
-      h += '<span class="stampbox lvl' + (all ? ' on' : '') + '" title="Hoàn thành cấp ' + L.n + '"><b>C' + L.n + '</b><small>' + esc(L.name) + '</small></span>';
+      var all = chapsOf(L).every(function (c) { return lessonsDone(c) === 4; });
+      h += '<span class="stampbox lvl' + (all ? ' on' : '') + '" title="Hoàn thành ' + (L.bridge ? 'bậc cầu' : 'cấp ' + L.n) + '"><b>' + (L.bridge ? 'Cầu' : 'C' + L.n) + '</b><small>' + esc(L.name) + '</small></span>';
     });
     return h + '</div>';
   }
@@ -170,15 +237,17 @@
     if (!v.zh) return '<span class="vc grp"><b>' + esc(v.group || v.raw) + '</b><small>' + esc(v.vi || '') + '</small></span>';
     return '<button class="vc" data-say="' + esc(v.zh) + '"><b class="zh">' + esc(v.zh) + '</b><span class="py">' + esc(v.py) + '</span><small>' + esc(v.vi) + (v.added ? ' <em class="added" title="Bổ sung khi kiểm tra giáo trình">bổ sung</em>' : '') + '</small></button>';
   }
-  function viewChapter(n, focus) {
-    var c = C[n - 1]; if (!c) return viewHub();
-    var L = LEVELS.filter(function (x) { return n >= x.from && n <= x.to; })[0];
+  function chNameLow(c) { return (c.bridge ? 'chương cầu ' : 'chương ') + lab(c); }
+  function chName(c) { return (c.bridge ? 'Chương cầu ' : 'Chương ') + lab(c); }
+  function viewChapter(key, focus) {
+    var c = getCh(key); if (!c) return viewHub();
+    var n = c.key, L = levelOf(c), idx = ALLCH.indexOf(c), prev = ALLCH[idx - 1], next = ALLCH[idx + 1];
     var chars = c.sheet.chars.map(function (x) { return x.zh; }).join('');
-    var h = '<section class="zch-head"><div><span class="tag">Cấp ' + L.n + ' · ' + L.name + '</span><h1><span class="pix">' + ('0' + n).slice(-2) + '</span> ' + esc(c.title) + '</h1>' +
+    var h = '<section class="zch-head"><div><span class="tag">' + (L.bridge ? 'Bậc cầu · soạn thêm' : 'Cấp ' + L.n + ' · ' + L.name) + '</span><h1><span class="pix">' + lab(c) + '</span> ' + esc(c.title) + '</h1>' +
       '<p>' + esc(c.scene || 'Bài ' + c.lessons[0].n + '–' + c.lessons[3].n + '. Đọc ngữ liệu, làm bốn nhiệm vụ rồi tự đối chiếu với mốc mẫu.') + '</p></div>' +
-      '<div class="zch-write"><small>Chữ tập viết của phiếu ' + n + '</small><div class="big-zh">' + esc(chars) + '</div><a class="btn small" href="#/viet/' + encodeURIComponent(chars) + '?c=' + n + '">Tập viết ngay</a> <a class="link" href="#/in/' + n + '">In phiếu</a></div></section>';
+      '<div class="zch-write"><small>Chữ tập viết của phiếu ' + lab(c) + '</small><div class="big-zh">' + esc(chars) + '</div><a class="btn small" href="#/viet/' + encodeURIComponent(chars) + '?c=' + n + '">Tập viết ngay</a> <a class="link" href="#/in/' + n + '">In phiếu</a></div></section>';
 
-    if (n <= 20) {
+    if (!c.texts) {
       h += '<section class="zsec"><h2 class="sec-title">Từ và mẫu câu <small class="muted">bấm để nghe</small></h2><div class="vcs">' + c.vocab.map(vocabCard).join('') + '</div>' +
         '<div class="note"><b>Mẫu câu.</b> ' + clickableZh(c.grammar) + '</div><div class="note sound"><b>Nghe và đọc.</b> ' + clickableZh(c.sound) + '</div></section>';
     } else {
@@ -200,14 +269,14 @@
     h += '</section>';
 
     var dic = c.sheetDictation || c.dictation;
-    if (dic) h += '<section class="zsec"><h2 class="sec-title">Chính tả phiếu ' + n + '</h2><div class="dict"><button class="btn small" data-say="' + esc(dic.zh) + '">▶ Nghe</button><button class="btn small dark" data-say-slow="' + esc(dic.zh) + '">▶ Chậm</button>' +
+    if (dic) h += '<section class="zsec"><h2 class="sec-title">Chính tả phiếu ' + lab(c) + '</h2><div class="dict"><button class="btn small" data-say="' + esc(dic.zh) + '">▶ Nghe</button><button class="btn small dark" data-say-slow="' + esc(dic.zh) + '">▶ Chậm</button>' +
       '<p class="muted">Viết bằng tay lên giấy hoặc bảng dưới đây (chữ Hán, dòng sau ghi pinyin), rồi mới mở đáp án.</p><div class="pad-wrap"><canvas class="pad" width="900" height="220"></canvas><button class="link padclr">Xóa bảng</button></div>' +
       '<details class="reveal"><summary>Mở đáp án</summary><p class="zh-l">' + esc(dic.zh) + '</p><p class="py">' + esc(dic.py) + '</p><div class="rate" data-dict="' + n + '"><button class="btn small" data-ok="1">Mình viết đúng</button><button class="btn small dark" data-ok="0">Còn sai, ôn lại</button></div></details></div></section>';
 
-    h += '<nav class="znav">' + (n > 1 ? '<a class="btn dark" href="#/c/' + (n - 1) + '">← Chương ' + (n - 1) + '</a>' : '<span></span>') + (n < 44 ? '<a class="btn" href="#/c/' + (n + 1) + '">Chương ' + (n + 1) + ' →</a>' : '') + '</nav>';
-    shell(h, '<a href="#/">Lộ trình</a> › Chương ' + n);
+    h += '<nav class="znav">' + (prev ? '<a class="btn dark" href="#/c/' + prev.key + '">← ' + chName(prev) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/c/' + next.key + '">' + chName(next) + ' →</a>' : '') + '</nav>';
+    shell(h, '<a href="#/">Lộ trình</a> › ' + chName(c));
     bindCommon(app);
-    c.lessons.forEach(function (l) { bindLesson(l, c); });
+    c.lessons.forEach(function (l) { bindLesson(l, c); bindCommon($('.play[data-l="' + l.n + '"]')); });
     var pad = $('.pad'); if (pad) drawPad(pad, $('.padclr'));
     $$('.rate[data-dict] button').forEach(function (b) { b.onclick = function (ev) { var key = 'd' + n; var first = !P.games[key]; P.games[key] = 1; if (b.getAttribute('data-ok') === '1') award(first ? 6 : 2, 'chính tả phiếu ' + n, ev); else toast('Ghi lại chữ còn sai và tập viết chữ đó ở phần thẻ chữ.'); b.parentNode.innerHTML = '<span class="ok-l">Đã ghi nhận.</span>'; save(); }; });
     if (focus) { var el = document.getElementById('L' + focus); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('focus'); } }
@@ -218,10 +287,10 @@
   function lessonHtml(l) {
     var done = P.lessons[l.n];
     var h = '<article class="lesson' + (done ? ' done' : '') + (CHALLENGE[l.n] ? ' chal' : '') + '" id="L' + l.n + '">' +
-      '<header><span class="pix ln">' + l.n + '</span><h3>' + esc(l.title) + '</h3>' + (CHALLENGE[l.n] ? '<span class="tag">Thử thách · tem</span>' : '') +
+      '<header><span class="pix ln">' + lnum(l.n) + '</span><h3>' + esc(l.title) + '</h3>' + (CHALLENGE[l.n] ? '<span class="tag">Thử thách · tem</span>' : '') +
       (done ? '<span class="lvtag lv' + done.lv + '">' + LV_TXT[done.lv] + '</span>' : '') + '</header>' +
       '<p class="task">' + clickableZh(l.task) + '</p>';
-    if (l.write) h += '<a class="wchip" href="#/viet/' + encodeURIComponent(l.write) + '?c=' + chOf(l.n).n + '&l=' + l.n + '">Viết <b>' + esc(l.write) + '</b></a>';
+    if (l.write) h += '<a class="wchip" href="#/viet/' + encodeURIComponent(l.write) + '?c=' + chOf(l.n).key + '&l=' + l.n + '">Viết <b>' + esc(l.write) + '</b></a>';
     h += '<div class="play" data-l="' + l.n + '"></div></article>';
     return h;
   }
@@ -239,10 +308,10 @@
     else if (P.lessonReview[l.n]) P.lessonReview[l.n] = Z.srsReview(P.lessonReview[l.n], true);
     var xp = prev ? Z.XP.lessonRepeat : (lv === 3 ? Z.XP.lessonFirst : lv === 2 ? 6 : 3);
     if (l.kind === 'open' && !prev) xp = lv >= 2 ? Z.XP.open : 5;
-    award(xp, 'bài ' + l.n + (prev ? ' (luyện lại)' : ''), ev);
+    award(xp, 'bài ' + lnum(l.n) + (prev ? ' (luyện lại)' : ''), ev);
     if (CHALLENGE[l.n] && !prev) toast('Nhận tem <b>' + esc(CHALLENGE[l.n]) + '</b>. Chạm tem ở trang chủ để nghe lại câu của bạn.', 'lv');
     var c = chOf(l.n);
-    if (lessonsDone(c) === 4 && !prev) toast('Xong chương ' + c.n + '! Đóng dấu 印 lên bản đồ.', 'lv');
+    if (lessonsDone(c) === 4 && !prev) toast('Xong ' + chNameLow(c) + '! Đóng dấu 印 lên bản đồ.', 'lv');
     var art = document.getElementById('L' + l.n);
     if (art) { art.classList.add('done'); var hd = $('header', art), t = $('.lvtag', hd); if (t) t.remove(); hd.insertAdjacentHTML('beforeend', '<span class="lvtag lv' + P.lessons[l.n].lv + '">' + LV_TXT[P.lessons[l.n].lv] + '</span>'); }
   }
@@ -270,7 +339,7 @@
       bindPinyin(box, l.target, function (ok, ev) { if (ok) after(true, ev); else tries++; });
       $('.showans', box).onclick = function () { reveal(); finishLesson(l, 1); };
     } else if (l.kind === 'build') {
-      var tokens = Z.tokenize(l.zh, DICT), goal = Z.stripPunct(l.zh), pool = Z.shuffle(tokens, l.n * 7919 + 3);
+      var tokens = Z.tokenize(l.zh, DICT), goal = Z.stripPunct(l.zh), pool = Z.shuffle(tokens, String(l.n).split('').reduce(function (a, ch) { return a * 31 + ch.charCodeAt(0); }, 7) + 3);
       if (tokens.length < 2) { // câu quá ngắn: chọn đúng từ trong 4 phương án của chương
         var opts = [l.zh].concat(Z.shuffle(c.vocab.filter(function (v) { return v.zh && v.zh !== l.zh; }).map(function (v) { return v.zh; }), l.n).slice(0, 3));
         opts = Z.shuffle(opts, l.n + 11);
@@ -355,11 +424,11 @@
       '<div class="zch-write"><small>Tập chữ bất kỳ</small><form id="anyf"><input id="anyc" maxlength="12" placeholder="Gõ chữ Hán, vd. 爱"><button class="btn small">Tập</button></form></div></section>';
     h += '<section class="zsec"><div class="legend"><span><i class="s0"></i>chưa tập</span><span><i class="s1"></i>1★</span><span><i class="s2"></i>2★</span><span><i class="s3"></i>3★</span><span><i class="due"></i>đến hạn ôn</span></div>';
     LEVELS.forEach(function (L) {
-      h += '<h3 class="wl">Cấp ' + L.n + ' · ' + L.name + '</h3><div class="wgrid">';
-      C.slice(L.from - 1, L.to).forEach(function (c) {
+      h += '<h3 class="wl">' + (L.bridge ? 'Bậc cầu (soạn thêm)' : 'Cấp ' + L.n + ' · ' + L.name) + '</h3><div class="wgrid">';
+      chapsOf(L).forEach(function (c) {
         var cs = c.sheet.chars.map(function (x) { return x.zh; }).join('');
-        h += '<div class="wset"><a class="wset-h" href="#/viet/' + encodeURIComponent(cs) + '?c=' + c.n + '"><span class="pix">' + ('0' + c.n).slice(-2) + '</span> ' + esc(c.title) + '</a><div>' +
-          c.sheet.chars.map(function (x) { var st = P.chars[x.zh], k = st ? st.best : 0, due = st && Z.isDue(st.srs); return '<a class="wch s' + k + (due ? ' due' : '') + '" href="#/viet/' + encodeURIComponent(x.zh) + '?c=' + c.n + '" title="' + esc(x.py + ' — ' + x.vi) + '">' + x.zh + '</a>'; }).join('') + '</div></div>';
+        h += '<div class="wset"><a class="wset-h" href="#/viet/' + encodeURIComponent(cs) + '?c=' + c.key + '"><span class="pix">' + lab(c) + '</span> ' + esc(c.title) + '</a><div>' +
+          c.sheet.chars.map(function (x) { var st = P.chars[x.zh], k = st ? st.best : 0, due = st && Z.isDue(st.srs); return '<a class="wch s' + k + (due ? ' due' : '') + '" href="#/viet/' + encodeURIComponent(x.zh) + '?c=' + c.key + '" title="' + esc(x.py + ' — ' + x.vi) + '">' + x.zh + '</a>'; }).join('') + '</div></div>';
       });
       h += '</div>';
     });
@@ -388,7 +457,7 @@
     if (!list.length) return viewWriteHub();
     var review = q.mode === 'on', back = q.c ? '#/c/' + q.c + (q.l ? '/' + q.l : '') : review ? '#/on' : '#/viet';
     var idx = 0, results = [];
-    shell('<section class="wbox"><div class="wtop"><a class="link" href="' + back + '">← ' + (q.c ? 'Về chương ' + q.c : review ? 'Về ôn tập' : 'Về bàn tập') + '</a><div class="wprog"></div></div><div id="wstage"></div></section>',
+    shell('<section class="wbox"><div class="wtop"><a class="link" href="' + back + '">← ' + (q.c && getCh(q.c) ? 'Về ' + chNameLow(getCh(q.c)) : review ? 'Về ôn tập' : 'Về bàn tập') + '</a><div class="wprog"></div></div><div id="wstage"></div></section>',
       '<a href="#/">Lộ trình</a> › <a href="#/viet">Tập viết</a> › ' + esc(list.join('')));
     if (!HW) { $('#wstage').innerHTML = '<p class="zwarn">Không tải được thư viện thứ tự nét (cần mạng). Hãy kiểm tra kết nối rồi tải lại trang.</p>'; return; }
     function prog() { $('.wprog').innerHTML = list.map(function (z, i) { return '<span class="' + (i < idx ? 'past' : i === idx ? 'cur' : '') + '">' + z + '</span>'; }).join(''); }
@@ -473,7 +542,7 @@
       if (idx < list.length) return stage(list[idx]);
       prog();
       $('#wstage').innerHTML = '<div class="wdone"><h2>Xong ' + results.length + ' chữ</h2><div class="wres">' + results.map(function (r) { return '<span><b class="big-zh">' + r.z + '</b>' + starStr(r.stars) + '</span>'; }).join('') + '</div>' +
-        '<p>Đừng quên viết lại trên giấy khi che mẫu: <a href="#/in/' + (q.c || chOf(nextLesson()).n) + '">in phiếu ô vuông</a>.</p><div class="row"><a class="btn" href="' + back + '">Tiếp tục</a><a class="btn dark" href="#/viet/' + encodeURIComponent(list.join('')) + (q.c ? '?c=' + q.c : '') + '">Viết lại cả lượt</a></div></div>';
+        '<p>Đừng quên viết lại trên giấy khi che mẫu: <a href="#/in/' + (q.c || chOf(nextLesson()).key) + '">in phiếu ô vuông</a>.</p><div class="row"><a class="btn" href="' + back + '">Tiếp tục</a><a class="btn dark" href="#/viet/' + encodeURIComponent(list.join('')) + (q.c ? '?c=' + q.c : '') + '">Viết lại cả lượt</a></div></div>';
     }
     stage(list[0]);
   }
@@ -485,18 +554,18 @@
     var h = '<section class="zch-head"><div><span class="tag">Ôn ngắt quãng</span><h1>Ôn hôm nay</h1><p>Chữ viết đúng được hẹn lại sau 1, 3, 7, 14 rồi 30 ngày; viết sai thì quay về lần ôn gần. Bài làm sau gợi ý hoặc cần mẫu cũng được hẹn làm lại. Ôn đúng hạn: +4 XP mỗi mục.</p></div></section>';
     if (!dc.length && !dl.length) {
       var soon = Object.keys(P.chars).map(function (z) { return P.chars[z].srs && P.chars[z].srs.due; }).filter(Boolean).sort()[0];
-      h += '<section class="zsec"><div class="card"><h3>Không có mục nào đến hạn</h3><p>' + (soon ? 'Lượt ôn kế tiếp: ' + fmtDay(soon) + '.' : 'Hãy tập viết vài chữ để bắt đầu lịch ôn.') + '</p><div class="cardfoot"><a class="btn small" href="#/c/' + chOf(nextLesson()).n + '">Học bài mới</a> <a class="btn small dark" href="#/viet">Tập viết</a></div></div></section>';
+      h += '<section class="zsec"><div class="card"><h3>Không có mục nào đến hạn</h3><p>' + (soon ? 'Lượt ôn kế tiếp: ' + fmtDay(soon) + '.' : 'Hãy tập viết vài chữ để bắt đầu lịch ôn.') + '</p><div class="cardfoot"><a class="btn small" href="#/c/' + chOf(nextLesson()).key + '">Học bài mới</a> <a class="btn small dark" href="#/viet">Tập viết</a></div></div></section>';
     } else {
       if (dc.length) h += '<section class="zsec"><h2 class="sec-title">' + dc.length + ' chữ cần viết lại</h2><p class="big-zh line">' + esc(dc.join(' ')) + '</p><a class="btn" href="#/viet/' + encodeURIComponent(dc.join('')) + '?mode=on">Viết lại khi che mẫu</a></section>';
-      if (dl.length) h += '<section class="zsec"><h2 class="sec-title">' + dl.length + ' bài cần làm lại</h2><div class="relist">' + dl.map(function (n) { var c = chOf(n), l = c.lessons[(n - 1) % 4]; return '<a class="ztile part" href="#/c/' + c.n + '/' + n + '"><span class="no pix">' + n + '</span><span class="t">' + esc(l.title) + '</span><small>Chương ' + c.n + '</small></a>'; }).join('') + '</div></section>';
+      if (dl.length) h += '<section class="zsec"><h2 class="sec-title">' + dl.length + ' bài cần làm lại</h2><div class="relist">' + dl.map(function (n) { var c = chOf(n), l = lessonOf(n); return '<a class="ztile part" href="#/c/' + c.key + '/' + n + '"><span class="no pix">' + lnum(n) + '</span><span class="t">' + esc(l.title) + '</span><small>' + chName(c) + '</small></a>'; }).join('') + '</div></section>';
     }
     shell(h, '<a href="#/">Lộ trình</a> › Ôn hôm nay');
   }
 
   // ---------- Trò chơi ----------
   function learnedVocab(single) {
-    var maxCh = Math.max(3, chOf(nextLesson()).n);
-    var out = []; C.slice(0, Math.min(20, maxCh)).forEach(function (c) { c.vocab.forEach(function (v) { if (v.zh && v.py && (!single || (v.zh.length === 1 && Z.syllables(v.py) && Z.syllables(v.py).length === 1 && Z.syllables(v.py)[0].tone))) out.push(v); }); });
+    var upto = Math.max(3, ALLCH.indexOf(chOf(nextLesson())) + 1);
+    var out = []; ALLCH.slice(0, Math.min(26, upto)).forEach(function (c) { c.vocab.forEach(function (v) { if (v.zh && v.py && (!single || (v.zh.length === 1 && Z.syllables(v.py) && Z.syllables(v.py).length === 1 && Z.syllables(v.py)[0].tone))) out.push(v); }); });
     return out;
   }
   function viewGames() {
@@ -562,20 +631,20 @@
 
   // ---------- In phiếu ô vuông ----------
   function viewPrint(n) {
-    var c = C[n - 1]; if (!c) return viewHub();
+    var c = getCh(n); if (!c) return viewHub(); n = c.key;
     var box = function (z, cls) { return '<span class="pbox ' + (cls || '') + '">' + GRID_SVG + (z ? '<b>' + z + '</b>' : '') + '</span>'; };
-    var h = '<div class="noprint row"><a class="link" href="#/c/' + n + '">← Về chương ' + n + '</a><button class="btn small" onclick="window.print()">In phiếu</button></div>' +
-      '<section class="psheet"><h2>Phiếu ' + ('0' + n).slice(-2) + ' · ' + esc(c.title) + '</h2><p>Ngày luyện ________ &nbsp; Ngày viết lại ________</p>' +
+    var h = '<div class="noprint row"><a class="link" href="#/c/' + n + '">← Về ' + chNameLow(c) + '</a><button class="btn small" onclick="window.print()">In phiếu</button></div>' +
+      '<section class="psheet"><h2>Phiếu ' + lab(c) + ' · ' + esc(c.title) + '</h2><p>Ngày luyện ________ &nbsp; Ngày viết lại ________</p>' +
       '<h3>1. Viết pinyin rồi đọc thành tiếng</h3><p class="pyline"><span>' + esc(c.sheet.py) + '</span><span class="faint">' + esc(c.sheet.py) + '</span><span></span><span></span></p>' +
       '<h3>2. Đồ một lượt, che mẫu và tự viết</h3>';
     c.sheet.chars.forEach(function (x) { h += '<div class="prow"><span class="plab"><b>' + esc(x.py) + '</b><small>' + esc(x.vi) + '</small></span>' + box(x.zh) + box(x.zh, 'faint') + box(x.zh, 'faint') + box() + box() + box() + box() + box() + box() + '</div>'; });
     h += '<h3>3. Nghe và viết từ trí nhớ</h3><div class="prow">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function () { return box(); }).join('') + '</div><h3>4. Dùng chữ vừa viết</h3><p>' + esc(c.sheet.use) + '</p><div class="plines"></div></section>';
-    shell(h, '<a href="#/">Lộ trình</a> › <a href="#/c/' + n + '">Chương ' + n + '</a> › In phiếu');
+    shell(h, '<a href="#/">Lộ trình</a> › <a href="#/c/' + n + '">' + chName(c) + '</a> › In phiếu');
   }
 
   // ---------- Báo cáo kiểm tra ----------
   var FINDINGS = [
-    { t: 'Độ dốc giữa chương 20 và 21', d: 'Chương 1–20 dạy 59 chữ có phiếu tập viết, câu dài nhất khoảng 15 chữ. Từ chương 21, mỗi ngữ liệu có 30–90 chữ khác nhau, phần lớn chưa dạy, trong khi mỗi chương chỉ giải nghĩa 3 từ và tập 3 chữ. Người học xong 80 bài nền tảng khó tự đọc được chương 21.', fix: 'Trên web: bấm chữ bất kỳ trong ngữ liệu để nghe và tập viết; cảnh báo “Bậc cầu” ở cấp 3. Nên soạn thêm khoảng 6–10 chương cầu nối (tương đương HSK 2–3) trước chương 21.' },
+    { t: 'Độ dốc giữa chương 20 và 21', d: 'Chương 1–20 dạy 59 chữ có phiếu tập viết, câu dài nhất khoảng 15 chữ. Từ chương 21, mỗi ngữ liệu có 30–90 chữ khác nhau, phần lớn chưa dạy, trong khi mỗi chương chỉ giải nghĩa 3 từ và tập 3 chữ. Người học xong 80 bài nền tảng khó tự đọc được chương 21.', fix: 'Đã soạn thêm bậc cầu C1–C6 (24 bài, 18 chữ tập viết) đặt giữa chương 20 và 21, dạy trước toàn bộ 44 chữ mà ngữ liệu chương 21–24 cần. Từ chương 25 trở đi, khoảng cách vẫn còn; trên web, bấm chữ bất kỳ trong ngữ liệu để nghe và tập viết.' },
     { t: 'Mục tiêu viết vượt xa lượng chữ được dạy', d: 'Toàn giáo trình dùng khoảng 600 chữ khác nhau nhưng chỉ 131 chữ có phiếu tập viết. Chương 44 yêu cầu viết tay 600–900 chữ Hán, cấp 6 đã yêu cầu 250–350 chữ.', fix: 'Coi các bài viết dài ở chương 33–44 là mục tiêu xa; chuẩn HSK/GF0025-2021 ở trình độ cao cần vài nghìn chữ. Cần thêm phiếu tập viết theo từng ngữ liệu.' },
     { t: 'Tên “Master” và cấp độ', d: 'Giáo trình tự đặt 8 cấp, gọi cấp cuối là “Master” và có nhắc GF0025-2021, nhưng không đối chiếu cấp nào với chuẩn đó. Chính sách xếp cấp HSK cần bài đánh giá riêng (sách cũng tự ghi chú như vậy).', fix: 'Trên web gọi là “cấp nội bộ của giáo trình”, không quy đổi sang HSK.' },
     { t: 'Chữ “Viết …” thường không có trong đáp án', d: 'Khoảng 30/80 bài nền tảng giao chữ cần viết không xuất hiện trong câu trả lời của bài (ví dụ bài 30 “Viết 日” với đáp án 三点半; bài 37 “Viết 早” với 我七点起床). Đây là cách sách luân phiên chữ của phiếu, nhưng dễ gây hiểu nhầm.', fix: 'Trên web, nút “Viết …” dẫn thẳng tới bàn tập chữ đó; giữ nguyên phân công của sách. Riêng bài 52 đã sửa vì mâu thuẫn trực tiếp với nhiệm vụ.' },
@@ -598,12 +667,12 @@
     if (qi >= 0) { hs.slice(qi + 1).split('&').forEach(function (kv) { var p = kv.split('='); qs[p[0]] = decodeURIComponent(p[1] || ''); }); hs = hs.slice(0, qi); }
     var p = hs.split('/').map(function (x) { return decodeURIComponent(x); });
     var old = $('.hzpop'); if (old) old.remove();
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
-    if (p[0] === 'c') return viewChapter(+p[1], +p[2] || 0);
+    stopAudio();
+    if (p[0] === 'c') return viewChapter(p[1], p[2] || 0);
     if (p[0] === 'viet') return p[1] ? viewWrite(p[1], qs) : viewWriteHub();
     if (p[0] === 'on') return viewReview();
     if (p[0] === 'choi') return p[1] === 'tra' ? gameTea() : p[1] === 'thanh' ? gameTone() : viewGames();
-    if (p[0] === 'in') return viewPrint(+p[1]);
+    if (p[0] === 'in') return viewPrint(p[1]);
     if (p[0] === 'kiem-tra') return viewAudit();
     viewHub();
   }

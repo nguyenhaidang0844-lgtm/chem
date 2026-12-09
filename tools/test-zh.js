@@ -5,8 +5,36 @@ const path = require('path');
 const ZH = require('../js/zh/zh-core.js');
 global.window = {};
 require(path.join(__dirname, '../js/zh/book.js'));
+require(path.join(__dirname, '../js/zh/bridge.js'));
 const BOOK = window.ZH_BOOK;
 let n = 0; const t = (name, fn) => { fn(); n++; };
+
+t('bậc cầu C1–C6 hợp lệ và phủ chữ của chương 21–24', () => {
+  const BR = BOOK.bridge, H = s => (String(s).match(/[㐀-鿿]/g) || []);
+  assert.strictEqual(BR.length, 6);
+  BR.forEach((c, i) => {
+    assert.strictEqual(c.key, 'c' + (i + 1));
+    assert.strictEqual(c.lessons.length, 4);
+    c.lessons.forEach((l, j) => {
+      assert.strictEqual(l.n, 'C' + (i + 1) + '-' + (j + 1));
+      const syl = ZH.syllables(l.py); assert.ok(syl, 'pinyin ' + l.n + ': ' + l.py);
+      assert.strictEqual(syl.length, H(l.zh).length, 'số âm tiết ' + l.n + ' ' + l.zh);
+      assert.ok(c.sheet.chars.some(x => x.zh === l.write), 'chữ viết ' + l.n);
+    });
+    c.vocab.forEach(v => assert.ok(ZH.syllables(v.py) && ZH.syllables(v.py).length === H(v.zh).length, 'từ ' + v.zh + ' ' + v.py));
+    c.sheet.chars.forEach(x => assert.strictEqual(ZH.syllables(x.py).length, 1, x.zh));
+    assert.strictEqual(ZH.syllables(c.sheetDictation.py).length, H(c.sheetDictation.zh).length, 'chính tả ' + c.key);
+  });
+  // chữ chương 21–24 cần mà chương 1–20 chưa dạy: bậc cầu phải dạy phần lớn
+  const known = new Set();
+  BOOK.chapters.slice(0, 20).forEach(c => { c.vocab.forEach(v => H(v.zh || v.group).forEach(z => known.add(z))); c.lessons.forEach(l => H((l.zh || '') + l.task).forEach(z => known.add(z))); });
+  const need = new Set();
+  BOOK.chapters.slice(20, 24).forEach(c => H(c.texts.join('') + c.vocab.map(v => v.zh).join('')).forEach(z => { if (!known.has(z)) need.add(z); }));
+  const taught = new Set(); BR.forEach(c => { c.vocab.forEach(v => H(v.zh).forEach(z => taught.add(z))); c.lessons.forEach(l => H(l.zh).forEach(z => taught.add(z))); });
+  const miss = [...need].filter(z => !taught.has(z));
+  assert.ok(miss.length <= need.size * 0.25, 'bậc cầu còn thiếu nhiều chữ: ' + miss.join(''));
+  console.log('  bậc cầu dạy trước ' + (need.size - miss.length) + '/' + need.size + ' chữ chương 21–24 cần; còn lại: ' + miss.join(''));
+});
 
 t('đặt dấu', () => {
   assert.strictEqual(ZH.mark('shui', 3), 'shuǐ');

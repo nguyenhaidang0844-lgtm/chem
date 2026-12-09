@@ -36,6 +36,9 @@
 .ring.big b { font-size: 1.3rem; line-height: 1; }
 .ring.big small { font-size: .65rem; color: var(--muted); }
 .zstat select { font: inherit; border: 2px solid var(--burg-900); }
+.zaudio { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 2px dashed var(--pink-300); padding-top: 12px; font-size: .85rem; font-weight: 700; }
+.zaudio small { flex: 1 1 100%; font-weight: 500; color: var(--muted); }
+.zt.bad { background: var(--bad-soft); }
 .zsec { margin: 34px 0; }
 .sec-title { font-size: 1.3rem; font-weight: 900; text-transform: uppercase; color: var(--burg-800); margin-bottom: 12px; }
 .sec-title small { font-size: .75rem; text-transform: none; font-weight: 500; }

@@ -180,7 +180,7 @@
     var got = [];
     var chars = Object.keys(p.chars).filter(function (c) { return p.chars[c].best > 0; });
     var perfect = Object.keys(p.chars).filter(function (c) { return p.chars[c].best === 3; }).length;
-    var nLessons = Object.keys(p.lessons).length;
+    var nLessons = Object.keys(p.lessons).filter(function (k) { return /^\d+$/.test(k); }).length; // chỉ 176 bài của sách
     var base = 0; for (var i = 1; i <= 80; i++) if (p.lessons[i]) base++;
     var s = streak(p, day);
     var cond = {

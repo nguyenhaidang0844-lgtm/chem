@@ -122,6 +122,7 @@ Ký hiệu công thức: `C4H8O2` tự thành chỉ số dưới; dùng `C_{n}H_
 
 ## Tiếng Trung nhập môn
 - **Trang:** `tieng-trung.html`, điều hướng bằng hash: `#/` lộ trình 8 cấp · `#/c/<chương>[/<bài>]` · `#/viet` bàn tập viết và vở pinyin · `#/viet/<chữ>?c=<chương>` tập chữ · `#/on` ôn hôm nay · `#/choi` trò chơi · `#/in/<chương>` in phiếu ô vuông · `#/kiem-tra` báo cáo kiểm tra giáo trình.
+- **Bậc cầu:** `js/zh/bridge.js` (`ZH_BOOK.bridge`, 6 chương C1–C6, 24 bài, mã bài `C1-1`…), soạn thêm ngoài PDF, đặt giữa chương 20 và 21, dạy trước 44 chữ mà ngữ liệu chương 21–24 cần. Đường dẫn `#/c/c1`…`#/c/c6`.
 - **Dữ liệu:** `js/zh/book.js` (`window.ZH_BOOK`: 44 chương, mỗi chương 4 bài, phiếu tập viết, câu chính tả; `fixes` liệt kê các chỗ đã sửa so với PDF). Sửa trực tiếp file này. Chương 1–20: bài có `zh/py/vi` (kiểu `build` = xếp câu); bài 1, 2, 25 là `tone`/`pinyin`; chương 21–44 là `open` (bản nháp + mốc đối chiếu + tự chấm 0–3).
 - **Lõi:** `js/zh/zh-core.js` (đặt dấu, chấm pinyin có lời nhắc, tách mảnh xếp câu, ôn 1-3-7-14-30 ngày, XP/cấp/huy hiệu), chạy cả trong Node. Kiểm thử: `node tools/test-zh.js` (gồm kiểm tra dữ liệu: 176 bài, pinyin khớp số chữ Hán, chữ tập viết có trong phiếu).
-- **Ngoài:** thứ tự nét dùng Hanzi Writer 3.5.0 qua jsDelivr (cần mạng); giọng đọc là giọng tiếng Trung có sẵn của trình duyệt (Windows cần cài thêm gói giọng tiếng Trung). Tiến độ lưu trong localStorage (`zh.v1`), không gọi Firestore.
+- **Ngoài:** thứ tự nét dùng Hanzi Writer 3.5.0 qua jsDelivr (cần mạng); âm thanh dùng giọng tiếng Trung của máy nếu có, không có thì dùng giọng trực tuyến (Google Translate TTS, phát trong khung ẩn `no-referrer` vì dịch vụ từ chối yêu cầu có Referer); chọn nguồn ở trang chủ. Tiến độ lưu trong localStorage (`zh.v1`), không gọi Firestore.
