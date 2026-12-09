@@ -6,6 +6,7 @@ Website ôn tập gồm các môn:
 - **Sinh học 12** (`sinh.html` → `di-truyen-phan-tu.html`) — lý thuyết kèm mô phỏng tương tác (xưởng lắp DNA, chạc sao chép, bán bảo toàn, cắt nối exon, bảng mã di truyền, dịch mã từng bước) và 3 đề luyện (28 câu, 50 phút). Chương 1: Di truyền phân tử.
 
 - **Công nghệ 10–12** (`cong-nghe.html`) — lý thuyết từng bài theo Chương trình GDPT 2018 (hai định hướng Công nghiệp và Nông nghiệp, 6 bộ sách bám khung Kết nối tri thức: 43 chương, 155 bài), câu tự kiểm tra trong bài, 6 mô phỏng tương tác, kiểm tra nhanh theo chương, đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai, 50 phút), 6 bộ đề tự luận kiểu HSG TP.HCM (tự soạn) và tìm kiếm toàn mục.
+- **Tiếng Trung nhập môn** (`tieng-trung.html`) — giáo trình 44 chương, 176 bài (từ hai bản PDF giáo trình + vở tập viết, đã kiểm tra và sửa), bài tương tác (nghe, xếp câu, viết pinyin), tập viết chữ Hán theo thứ tự nét, ôn ngắt quãng, XP/chuỗi ngày/tem/huy hiệu, trò chơi.
 - **Từ vựng SAT** (`sat.html`) — toàn bộ bảng SAT Vocabulary (Google Sheets), chia theo sheet và theo buổi, học kiểu Quizlet.
 
 `index.html` ở gốc là trang chọn môn học, dẫn vào từng môn ở trên.
@@ -118,3 +119,9 @@ Ký hiệu công thức: `C4H8O2` tự thành chỉ số dưới; dùng `C_{n}H_
 3. Khung có sẵn: `.box`, `.key` (ghi nhớ), `.trap` (bẫy), `.tip`, `.ext` (mở rộng), `.eq` (phương trình), `.tbl` (bảng), ô ẩn đáp án `class="hid"` + nút `data-reveal="id-bảng"`, lời giải `<details class="ans">`.
 4. Câu tự kiểm tra: `<div class="qz" data-a="B"><p>đề</p><ol><li>A</li>…</ol><div class="why">giải thích</div></div>`; câu đúng/sai: `<div class="tfq"><ul><li data-a="1">phát biểu<span class="why">…</span></li></ul></div>`; gom vào `<div class="qset">` để có bộ đếm điểm.
 5. Khai báo `theory: { href, chap, name, desc, meta }` trong `E.section(...)` của phần tương ứng ở `js/exams/meta.js`.
+
+## Tiếng Trung nhập môn
+- **Trang:** `tieng-trung.html`, điều hướng bằng hash: `#/` lộ trình 8 cấp · `#/c/<chương>[/<bài>]` · `#/viet` bàn tập viết và vở pinyin · `#/viet/<chữ>?c=<chương>` tập chữ · `#/on` ôn hôm nay · `#/choi` trò chơi · `#/in/<chương>` in phiếu ô vuông · `#/kiem-tra` báo cáo kiểm tra giáo trình.
+- **Dữ liệu:** `js/zh/book.js` (`window.ZH_BOOK`: 44 chương, mỗi chương 4 bài, phiếu tập viết, câu chính tả; `fixes` liệt kê các chỗ đã sửa so với PDF). Sửa trực tiếp file này. Chương 1–20: bài có `zh/py/vi` (kiểu `build` = xếp câu); bài 1, 2, 25 là `tone`/`pinyin`; chương 21–44 là `open` (bản nháp + mốc đối chiếu + tự chấm 0–3).
+- **Lõi:** `js/zh/zh-core.js` (đặt dấu, chấm pinyin có lời nhắc, tách mảnh xếp câu, ôn 1-3-7-14-30 ngày, XP/cấp/huy hiệu), chạy cả trong Node. Kiểm thử: `node tools/test-zh.js` (gồm kiểm tra dữ liệu: 176 bài, pinyin khớp số chữ Hán, chữ tập viết có trong phiếu).
+- **Ngoài:** thứ tự nét dùng Hanzi Writer 3.5.0 qua jsDelivr (cần mạng); giọng đọc là giọng tiếng Trung có sẵn của trình duyệt (Windows cần cài thêm gói giọng tiếng Trung). Tiến độ lưu trong localStorage (`zh.v1`), không gọi Firestore.
