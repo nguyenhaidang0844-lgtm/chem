@@ -7,6 +7,8 @@
   var C = BOOK.chapters, BR = BOOK.bridge || [], app = document.getElementById('app');
   C.forEach(function (c) { c.key = String(c.n); });
   var ALLCH = C.slice(0, 20).concat(BR, C.slice(20)); // thứ tự học: 1–20, bậc cầu C1–C6, 21–44
+  var GLOSS = window.ZH_GLOSS || {}, CURCH = null; // từ mới + pinyin ngữ liệu chương 21–44 (soạn thêm)
+  function pyPref() { try { return localStorage.getItem('zh.py') === '1'; } catch (e) { return false; } }
   var KEY = 'zh.v1';
 
   // ---------- Lưu tiến độ ----------
@@ -242,6 +244,7 @@
   function viewChapter(key, focus) {
     var c = getCh(key); if (!c) return viewHub();
     var n = c.key, L = levelOf(c), idx = ALLCH.indexOf(c), prev = ALLCH[idx - 1], next = ALLCH[idx + 1];
+    CURCH = c;
     var chars = c.sheet.chars.map(function (x) { return x.zh; }).join('');
     var h = '<section class="zch-head"><div><span class="tag">' + (L.bridge ? 'Bậc cầu · soạn thêm' : 'Cấp ' + L.n + ' · ' + L.name) + '</span><h1><span class="pix">' + lab(c) + '</span> ' + esc(c.title) + '</h1>' +
       '<p>' + esc(c.scene || 'Bài ' + c.lessons[0].n + '–' + c.lessons[3].n + '. Đọc ngữ liệu, làm bốn nhiệm vụ rồi tự đối chiếu với mốc mẫu.') + '</p></div>' +
@@ -251,9 +254,14 @@
       h += '<section class="zsec"><h2 class="sec-title">Từ và mẫu câu <small class="muted">bấm để nghe</small></h2><div class="vcs">' + c.vocab.map(vocabCard).join('') + '</div>' +
         '<div class="note"><b>Mẫu câu.</b> ' + clickableZh(c.grammar) + '</div><div class="note sound"><b>Nghe và đọc.</b> ' + clickableZh(c.sound) + '</div></section>';
     } else {
-      h += '<section class="zsec"><h2 class="sec-title">Ngữ liệu tình huống <small class="muted">bấm một chữ để nghe và tập viết</small></h2>' +
-        c.texts.map(function (t) { var m = t.match(/^([A-D])\. ([\s\S]*)$/); var body = m ? m[2] : t; return '<div class="ztext"><button class="say" data-say="' + esc(zhOnly(body)) + '" aria-label="Nghe đoạn ' + (m ? m[1] : '') + '">▶</button><b>' + (m ? m[1] : '') + '</b><p>' + clickableZh(body) + '</p></div>'; }).join('') +
-        '<div class="vcs">' + c.vocab.map(vocabCard).join('') + '</div><div class="note"><b>Cách dùng và đọc.</b> ' + clickableZh(c.grammar) + '</div></section>';
+      var G = GLOSS[c.n] || {}, showPy = pyPref();
+      h += '<section class="zsec"><h2 class="sec-title">Ngữ liệu tình huống <small class="muted">bấm một chữ để nghe và tra</small></h2>' +
+        (G.textsPy ? '<label class="pytoggle"><input type="checkbox" id="pytg"' + (showPy ? ' checked' : '') + '> Hiện pinyin dưới ngữ liệu</label>' : '') +
+        '<div class="texts' + (showPy ? ' showpy' : '') + '">' +
+        c.texts.map(function (t, i) { var m = t.match(/^([A-D])\. ([\s\S]*)$/); var body = m ? m[2] : t; var py = G.textsPy && G.textsPy[i] ? G.textsPy[i].replace(/^[A-D]\.\s*/, '') : ''; return '<div class="ztext"><button class="say" data-say="' + esc(zhOnly(body)) + '" aria-label="Nghe đoạn ' + (m ? m[1] : '') + '">▶</button><b>' + (m ? m[1] : '') + '</b><div><p>' + clickableZh(body) + '</p>' + (py ? '<p class="tpy">' + esc(py) + '</p>' : '') + '</div></div>'; }).join('') + '</div>' +
+        '<div class="vcs">' + c.vocab.map(vocabCard).join('') + '</div><div class="note"><b>Cách dùng và đọc.</b> ' + clickableZh(c.grammar) + '</div>' +
+        (G.gloss && G.gloss.length ? '<h3 class="wl">Từ mới trong ngữ liệu (' + G.gloss.length + ') <small class="muted">soạn thêm, bấm để nghe</small></h3><div class="vcs gloss">' + G.gloss.map(vocabCard).join('') + '</div>' : '') +
+        '</section>';
     }
 
     h += '<section class="zsec"><h2 class="sec-title">Bốn bài thực hành</h2><div class="lessons">' + c.lessons.map(lessonHtml).join('') + '</div></section>';
@@ -277,6 +285,7 @@
     shell(h, '<a href="#/">Lộ trình</a> › ' + chName(c));
     bindCommon(app);
     c.lessons.forEach(function (l) { bindLesson(l, c); bindCommon($('.play[data-l="' + l.n + '"]')); });
+    var tg = $('#pytg'); if (tg) tg.onchange = function () { $('.texts').classList.toggle('showpy', tg.checked); try { localStorage.setItem('zh.py', tg.checked ? '1' : '0'); } catch (e) { /* bỏ qua */ } };
     var pad = $('.pad'); if (pad) drawPad(pad, $('.padclr'));
     $$('.rate[data-dict] button').forEach(function (b) { b.onclick = function (ev) { var key = 'd' + n; var first = !P.games[key]; P.games[key] = 1; if (b.getAttribute('data-ok') === '1') award(first ? 6 : 2, 'chính tả phiếu ' + n, ev); else toast('Ghi lại chữ còn sai và tập viết chữ đó ở phần thẻ chữ.'); b.parentNode.innerHTML = '<span class="ok-l">Đã ghi nhận.</span>'; save(); }; });
     if (focus) { var el = document.getElementById('L' + focus); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('focus'); } }
@@ -399,8 +408,13 @@
     var z = s.getAttribute('data-z'); speak(z, 0.7);
     var old = $('.hzpop'); if (old) old.remove();
     var info = CHARINFO[z], p = document.createElement('div'); p.className = 'hzpop';
-    p.innerHTML = '<b class="zh">' + z + '</b>' + (info && info.py ? '<span>' + esc(info.py) + ' — ' + esc(info.vi || '') + '</span>' : '<span class="muted">Chưa có trong phiếu tập viết</span>') + '<a class="btn small" href="#/viet/' + encodeURIComponent(z) + '">Tập viết</a>';
+    // từ của chương đang mở có chứa chữ này (bảng từ mới soạn thêm)
+    var g = CURCH && GLOSS[CURCH.n] && !CURCH.bridge ? (GLOSS[CURCH.n].gloss || []).filter(function (w) { return w.zh.indexOf(z) >= 0; }).sort(function (a, b) { return a.zh.length - b.zh.length; })[0] : null;
+    p.innerHTML = '<b class="zh">' + z + '</b><span>' + (info && info.py ? esc(info.py) + ' — ' + esc(info.vi || '') : !g ? '<span class="muted">Chưa có trong phiếu tập viết</span>' : '') +
+      (g && g.zh !== z ? (info && info.py ? '<br>' : '') + 'Trong từ <b class="zh" data-say="' + esc(g.zh) + '">' + esc(g.zh) + '</b> ' + esc(g.py) + ' — ' + esc(g.vi) : g ? esc(g.py) + ' — ' + esc(g.vi) : '') + '</span>' +
+      '<a class="btn small" href="#/viet/' + encodeURIComponent(z) + '">Tập viết</a>';
     document.body.appendChild(p);
+    $$('[data-say]', p).forEach(function (b) { b.style.cursor = 'pointer'; b.onclick = function () { speak(b.getAttribute('data-say')); }; });
     var r = s.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(window.innerWidth - 240, r.left + window.scrollX - 20)) + 'px'; p.style.top = (r.bottom + window.scrollY + 6) + 'px';
     setTimeout(function () { document.addEventListener('click', function off(ev) { if (!p.contains(ev.target)) { p.remove(); document.removeEventListener('click', off); } }); }, 0);
   }

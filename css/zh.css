@@ -108,6 +108,12 @@
 .ztext { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: start; background: #fff; border: 2px solid var(--burg-900); padding: 12px; margin: 10px 0; }
 .ztext p { margin: 0; font-size: 1.2rem; line-height: 1.9; }
 .ztext b { font: 400 1rem var(--pixel); color: var(--burg-600); padding-top: 6px; }
+.pytoggle { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; font-weight: 700; color: var(--burg-700); margin-bottom: 4px; cursor: pointer; }
+.ztext > div { min-width: 0; overflow-wrap: anywhere; }
+.ztext .tpy { display: none; font-size: .92rem; color: var(--burg-600); margin-top: 4px; line-height: 1.6; }
+.texts.showpy .tpy { display: block; }
+.vcs.gloss .vc { box-shadow: 3px 3px 0 var(--gold); }
+.hzpop span { line-height: 1.45; }
 .say { width: 36px; height: 36px; border: 2px solid var(--burg-900); background: var(--pink-500); font-weight: 900; }
 .lessons { display: grid; gap: 18px; }
 .lesson { background: #fff; border: 2px solid var(--burg-900); box-shadow: var(--hard); padding: 16px 18px; }

@@ -9,6 +9,31 @@ require(path.join(__dirname, '../js/zh/bridge.js'));
 const BOOK = window.ZH_BOOK;
 let n = 0; const t = (name, fn) => { fn(); n++; };
 
+t('pinyin ngữ liệu và từ mới chương 21–44 (gloss.js)', () => {
+  require(path.join(__dirname, '../js/zh/gloss.js'));
+  const G = window.ZH_GLOSS, H = s => (String(s).match(/[㐀-鿿]/g) || []);
+  for (let n = 21; n <= 44; n++) {
+    const c = BOOK.chapters[n - 1], g = G[n];
+    assert.ok(g, 'thiếu chương ' + n);
+    assert.strictEqual(g.textsPy.length, c.texts.length, 'số đoạn ' + n);
+    c.texts.forEach((t, i) => {
+      if (!H(t).length) { assert.strictEqual(g.textsPy[i], '', 'đoạn tiếng Việt ' + n + '/' + i); return; }
+      let py = g.textsPy[i].replace(/^[A-D]\.\s*/, '');
+      // phần tiếng Việt có sẵn trong ngữ liệu gốc được giữ nguyên, không tính là pinyin
+      t.replace(/^[A-D]\.\s*/, '').split(/[㐀-鿿，。、；：！？“”]+/).map(r => r.trim()).filter(r => /[A-Za-zÀ-ỹ]/.test(r)).forEach(r => { py = py.split(r).join(' '); });
+      const s = ZH.syllables(py.replace(/[“”‘’"「」《》（）()…—]/g, ' '));
+      assert.ok(s, 'pinyin không hợp lệ ' + n + '/' + i);
+      assert.strictEqual(s.length, H(t).length, 'số âm tiết ' + n + '/' + i);
+    });
+    const src = c.texts.join('') + c.lessons.map(l => l.model).join('') + c.dictation.zh;
+    g.gloss.forEach(w => {
+      assert.ok(src.includes(w.zh), n + ': ' + w.zh + ' không có trong chương');
+      assert.strictEqual((ZH.syllables(w.py) || []).length, H(w.zh).length, n + ': ' + w.zh + ' ' + w.py);
+      assert.ok(w.vi, n + ': thiếu nghĩa ' + w.zh);
+    });
+  }
+});
+
 t('bậc cầu C1–C6 hợp lệ và phủ chữ của chương 21–24', () => {
   const BR = BOOK.bridge, H = s => (String(s).match(/[㐀-鿿]/g) || []);
   assert.strictEqual(BR.length, 6);
