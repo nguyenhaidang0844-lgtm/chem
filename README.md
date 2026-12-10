@@ -7,6 +7,7 @@ Website ôn tập gồm các môn:
 
 - **Công nghệ 10–12** (`cong-nghe.html`) — lý thuyết từng bài theo Chương trình GDPT 2018 (hai định hướng Công nghiệp và Nông nghiệp, 6 bộ sách bám khung Kết nối tri thức: 43 chương, 155 bài), câu tự kiểm tra trong bài, 6 mô phỏng tương tác, kiểm tra nhanh theo chương, đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai, 50 phút), 6 bộ đề tự luận kiểu HSG TP.HCM (tự soạn) và tìm kiếm toàn mục.
 - **Tiếng Trung nhập môn** (`tieng-trung.html`) — giáo trình 44 chương, 176 bài (từ hai bản PDF giáo trình + vở tập viết, đã kiểm tra và sửa), bài tương tác (nghe, xếp câu, viết pinyin), tập viết chữ Hán theo thứ tự nét, ôn ngắt quãng, XP/chuỗi ngày/tem/huy hiệu, trò chơi.
+- **Vật lý 12** (`vat-ly.html`) — 20 đề ôn thi học kì I (Vật lí nhiệt, Khí lí tưởng), 18 + 4 + 6 câu, 45 phút, đề cố định (không đổi số), có lời giải và nút tải Word. Xem mục "Môn Vật lý 12" bên dưới.
 - **Từ vựng SAT** (`sat.html`) — toàn bộ bảng SAT Vocabulary (Google Sheets), chia theo sheet và theo buổi, học kiểu Quizlet.
 
 `index.html` ở gốc là trang chọn môn học, dẫn vào từng môn ở trên.
@@ -128,3 +129,10 @@ Ký hiệu công thức: `C4H8O2` tự thành chỉ số dưới; dùng `C_{n}H_
 - **Dữ liệu:** `js/zh/book.js` (`window.ZH_BOOK`: 44 chương, mỗi chương 4 bài, phiếu tập viết, câu chính tả; `fixes` liệt kê các chỗ đã sửa so với PDF). Sửa trực tiếp file này. Chương 1–20: bài có `zh/py/vi` (kiểu `build` = xếp câu); bài 1, 2, 25 là `tone`/`pinyin`; chương 21–44 là `open` (bản nháp + mốc đối chiếu + tự chấm 0–3).
 - **Lõi:** `js/zh/zh-core.js` (đặt dấu, chấm pinyin có lời nhắc, tách mảnh xếp câu, ôn 1-3-7-14-30 ngày, XP/cấp/huy hiệu), chạy cả trong Node. Kiểm thử: `node tools/test-zh.js` (gồm kiểm tra dữ liệu: 176 bài, pinyin khớp số chữ Hán, chữ tập viết có trong phiếu).
 - **Ngoài:** thứ tự nét dùng Hanzi Writer 3.5.0 qua jsDelivr (cần mạng); âm thanh dùng giọng tiếng Trung của máy nếu có, không có thì dùng giọng trực tuyến (Google Translate TTS, phát trong khung ẩn `no-referrer` vì dịch vụ từ chối yêu cầu có Referer); chọn nguồn ở trang chủ. Tiến độ lưu trong localStorage (`zh.v1`), không gọi Firestore.
+
+## Môn Vật lý 12 (Ôn thi HK1)
+- **Nguồn đề:** `../vat-ly-hk1/json/deNN.json` (theo `../vat-ly-hk1/SPEC.md`). Thứ tự làm: `python ../vat-ly-hk1/make_docx.py` (ra `../vat-ly-hk1/word/De_NN_On_thi_HK1_Vat_ly_12.docx`) → `node tools/build-ly.js` → `node tools/test-ly.js`.
+- `tools/build-ly.js [thư_mục_json] [thư_mục_word]` sinh `js/ly/exams/meta.js` và `js/ly/exams/lyN.js` (đừng sửa tay), cập nhật khối `<!-- ly-exams:begin/end -->` trong `vat-ly.html` và chép file Word vào `files/vat-ly/`. Nút "Tải Word" chỉ hiện với đề đã có file Word lúc build.
+- `vat-ly.html` dùng chung `js/engine.js`, `js/render.js` và CSS với Hóa; giao diện riêng ở `js/ly/ly-app.js` (45 phút, lịch sử `ly12.history.v1`). **Không có bảng xếp hạng** (không gọi Firestore, `firestore.rules` chỉ nhận đề Hóa) và không có trang lý thuyết. Vẫn qua cổng đăng nhập `gate.js` như các trang khác.
+- Mỗi đề đúng 18/4/6 câu, giữ nguyên thứ tự câu; phương án trắc nghiệm được engine xáo mỗi lần làm (trừ phương án bắt đầu bằng chữ số hoặc có kiểu "Cả A và B").
+- `node tools/test-ly.js` dựng mọi đề bằng `Chem.build` với nhiều seed và kiểm tra đủ 28 câu, đáp án hợp lệ, chấm đúng hết ra 10 điểm.
