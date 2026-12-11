@@ -83,6 +83,13 @@ t('chấm pinyin có lời nhắc', () => {
   assert.match(ZH.checkPinyin('māmā', 'māma').msg, /đọc nhẹ/);
   assert.ok(ZH.checkPinyin('Nǐ hǎo!', 'nǐ hǎo').ok);
 });
+t('chuẩn hóa chuỗi đọc và tên file âm thanh', () => {
+  assert.strictEqual(ZH.cleanSay('“你好”'), '你好');
+  assert.strictEqual(ZH.cleanSay('Mẫu 我先问问经理'), '我先问问经理');
+  assert.strictEqual(ZH.sayHash('你好'), ZH.sayHash(ZH.cleanSay(' 你好 ')));
+  assert.match(ZH.sayHash('茶'), /^[0-9a-f]{8}$/);
+  assert.notStrictEqual(ZH.sayHash('他'), ZH.sayHash('她'));
+});
 t('tách từ xếp câu', () => {
   const dict = { '我们': 1, '越南': 1 };
   assert.deepStrictEqual(ZH.tokenize('我们是越南人。', dict), ['我们', '是', '越南', '人']);

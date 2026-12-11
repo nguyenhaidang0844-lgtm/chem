@@ -21,7 +21,7 @@
   function $(sel, r) { return (r || document).querySelector(sel); }
   function $$(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
   var HAN = /[㐀-鿿]/;
-  function zhOnly(s) { return (String(s).match(/[㐀-鿿0-9，。、；：！？“”%％]+/g) || []).join('，'); }
+  function zhOnly(s) { return Z.zhOnly(s); }
   function getCh(k) { k = String(k); var m = k.match(/^c(\d+)$/i); return m ? BR[+m[1] - 1] : C[+k - 1]; }
   function chOf(lessonN) { var m = String(lessonN).match(/^C(\d+)-/); return m ? BR[+m[1] - 1] : C[Math.floor((lessonN - 1) / 4)]; }
   function lessonOf(n) { var c = chOf(n); return c && c.lessons.filter(function (l) { return String(l.n) === String(n); })[0]; }
@@ -53,75 +53,65 @@
   });
 
   // ---------- Giọng đọc ----------
-  // Hai nguồn: (1) giọng tiếng Trung cài sẵn trong máy/trình duyệt; (2) giọng trực tuyến.
-  // Máy chỉ có giọng tiếng Anh thì giọng đó đọc chữ Hán thành im lặng, nên phải chuyển sang (2).
-  // Dịch vụ trực tuyến từ chối yêu cầu có kèm địa chỉ trang gửi, nên âm thanh phát trong một khung ẩn
-  // đặt chính sách no-referrer (không đặt cho cả trang để không ảnh hưởng đăng nhập Firebase).
+  // Thứ tự nguồn âm thanh:
+  // (1) file MP3 tạo sẵn trên chính site (audio/zh/<mã>.mp3, sinh bởi tools/build-audio.js, danh sách ở ZH_AUDIO):
+  //     cùng origin, phát bằng MỘT phần tử <audio> dùng chung, gọi play() đồng bộ ngay trong lúc bấm
+  //     nên chạy được trên mọi trình duyệt (kể cả iOS) mà không cần giọng tiếng Trung trong máy;
+  // (2) giọng tiếng Trung của máy (speechSynthesis), chỉ cho chuỗi không có file (vd. chữ tự gõ ở bàn tập viết),
+  //     có watchdog: sau 2,5 giây mà không phát thì báo lỗi thay vì im lặng.
   var HAS_TTS = 'speechSynthesis' in window;
-  function ttsUrl() { return window.ZH_TTS_URL || 'https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob'; }
-  var AKEY = 'zh.audio', voice = null, utt = null, frame = null, warned = {};
-  function audioMode() { try { return localStorage.getItem(AKEY) || 'auto'; } catch (e) { return 'auto'; } }
+  var HAVE = {}; String(window.ZH_AUDIO || '').split(' ').forEach(function (h) { if (h) HAVE[h] = 1; });
+  var AKEY = 'zh.audio', voice = null, utt = null, dog = null, lastAudio = { src: '-', err: '' };
+  var au = new Audio(); au.preload = 'auto';
+  function audioMode() { try { return localStorage.getItem(AKEY) === 'voice' ? 'voice' : 'file'; } catch (e) { return 'file'; } }
   function setAudioMode(m) { try { localStorage.setItem(AKEY, m); } catch (e) { /* bỏ qua */ } }
   function pickVoice() {
     if (!HAS_TTS) return null;
-    var vs = speechSynthesis.getVoices().filter(function (v) { return !/HK|yue|Cantonese|粤/i.test(v.lang + v.name); });
-    voice = vs.filter(function (v) { return /^zh[-_]CN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^(zh|cmn)/i.test(v.lang) || /Chinese|Mandarin|中文|普通话/.test(v.name); })[0] || null;
+    var vs = speechSynthesis.getVoices().filter(function (v) { return !/HK|TW|yue|Cantonese|粤/i.test(v.lang + v.name); });
+    voice = vs.filter(function (v) { return /^zh[-_]CN/i.test(v.lang); })[0] || vs.filter(function (v) { return /^(zh|cmn)/i.test(v.lang); })[0] || null;
     return voice;
   }
   if (HAS_TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function engine() { var m = audioMode(); if (m === 'voice' || m === 'online') return m; return pickVoice() ? 'voice' : 'online'; }
-  function cleanSay(t) { return String(t || '').replace(/[“”"「」（）()]/g, '').replace(/[A-Za-zÀ-ỹ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
-  function player() {
-    if (frame && frame.contentDocument && frame.contentDocument.getElementById('a')) return frame.contentDocument.getElementById('a');
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.setAttribute('aria-hidden', 'true'); frame.tabIndex = -1;
-      frame.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px';
-      frame.srcdoc = '<!doctype html><meta name="referrer" content="no-referrer"><audio id="a" preload="auto"></audio>';
-      document.body.appendChild(frame);
-    }
-    return null;
-  }
-  function chunks(s) {
-    var out = [], cur = '';
-    s.split(/(?<=[，。！？；、,.!?;])/).forEach(function (p) { if ((cur + p).length > 150 && cur) { out.push(cur); cur = ''; } cur += p; });
-    if (cur) out.push(cur);
-    return out.reduce(function (a, c) { while (c.length > 150) { a.push(c.slice(0, 150)); c = c.slice(150); } if (c) a.push(c); return a; }, []);
-  }
-  function speakOnline(s, rate, onFail) {
-    var a = player();
-    if (!a) { setTimeout(function () { var b = player(); if (b) speakOnline(s, rate, onFail); else if (onFail) onFail(); }, 150); return; }
-    var parts = chunks(s), i = 0;
-    a.onended = function () { i++; if (i < parts.length) go(); };
-    a.onerror = function () { if (onFail) onFail(); };
-    function go() {
-      a.src = ttsUrl() + (rate && rate < 0.7 ? '&ttsspeed=0.3' : '') + '&q=' + encodeURIComponent(parts[i]);
-      var p = a.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name !== 'AbortError' && onFail) onFail(); });
-    }
-    go();
-  }
-  function speakVoice(s, rate) {
-    speechSynthesis.cancel();
-    utt = new SpeechSynthesisUtterance(s); // giữ tham chiếu để Chrome không thu hồi giữa chừng
-    utt.lang = 'zh-CN'; if (voice) utt.voice = voice; utt.rate = rate || 0.8;
-    // Chrome đôi khi nuốt câu nếu gọi speak() ngay sau cancel()
-    setTimeout(function () { speechSynthesis.resume(); speechSynthesis.speak(utt); }, 60);
-  }
-  function stopAudio() { if (HAS_TTS) speechSynthesis.cancel(); var a = player(); if (a) { a.pause(); a.onended = null; } }
-  function speak(text, rate) {
-    var s = cleanSay(text); if (!s) return;
-    var e = engine();
-    if (e === 'voice' && HAS_TTS) {
-      if (!voice && !warned.v) { warned.v = 1; toast('Máy không có giọng tiếng Trung nên giọng máy có thể im lặng. Ở trang chủ, chọn “Giọng trực tuyến”.'); }
-      return speakVoice(s, rate);
-    }
+  function fileFor(s) { var h = Z.sayHash(s); return HAVE[h] ? 'audio/zh/' + h + '.mp3' : null; }
+  function stopAudio() { clearTimeout(dog); try { if (HAS_TTS) speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } try { au.pause(); } catch (e) { /* bỏ qua */ } }
+  function playFile(url, rate, s, auto) {
     stopAudio();
-    speakOnline(s, rate, function () {
-      if (!warned.o) { warned.o = 1; toast('Không phát được giọng trực tuyến (mất mạng hoặc dịch vụ chặn). ' + (voice ? 'Chuyển sang giọng của máy.' : 'Cách khác: dùng trình duyệt Edge hoặc cài giọng tiếng Trung (Windows: Cài đặt › Thời gian & ngôn ngữ › Giọng nói).'), 'bad'); }
-      if (voice && HAS_TTS) speakVoice(s, rate);
+    var pr = !rate || rate >= 0.8 ? 1 : Math.max(0.6, rate + 0.1);
+    lastAudio = { src: url, err: '' };
+    au.onerror = function () { lastAudio.err = 'tải file lỗi (' + (au.error ? au.error.code : '?') + ')'; toast('Không tải được file âm thanh cho “' + esc(s.slice(0, 12)) + '”. Kiểm tra mạng rồi bấm lại.', 'bad'); };
+    au.src = url;
+    au.defaultPlaybackRate = pr; au.playbackRate = pr; au.preservesPitch = true; au.webkitPreservesPitch = true;
+    var p = au.play();
+    if (p && p.catch) p.catch(function (e) {
+      if (!e || e.name === 'AbortError') return; // bị lượt bấm mới thay thế
+      if (e.name === 'NotSupportedError') return; // file lỗi: au.onerror đã báo
+      if (auto && e.name === 'NotAllowedError') return; // tự phát khi chưa bấm: không làm phiền
+      lastAudio.err = e.name;
+      toast(e.name === 'NotAllowedError' ? 'Trình duyệt đang chặn phát âm thanh trên trang này. Bấm lại nút ▶; nếu vẫn im, mở khóa âm thanh cho trang (biểu tượng loa/khóa trên thanh địa chỉ) và kiểm tra máy không tắt tiếng.' : 'Không phát được âm thanh (' + esc(e.name) + ').', 'bad');
     });
   }
-  player();
+  function speakVoice(s, rate) {
+    stopAudio();
+    if (!HAS_TTS) { toast('Chưa có file âm thanh cho “' + esc(s.slice(0, 12)) + '” và trình duyệt không có giọng đọc.', 'bad'); return; }
+    if (!pickVoice()) { toast('Chưa có file âm thanh cho “' + esc(s.slice(0, 12)) + '” và máy không có giọng tiếng Trung. Các chữ trong giáo trình đều có file; chữ tự gõ thì cần giọng tiếng Trung của máy.', 'bad'); return; }
+    utt = new SpeechSynthesisUtterance(s); // giữ tham chiếu để Chrome không thu hồi giữa chừng
+    utt.lang = 'zh-CN'; utt.voice = voice; utt.rate = rate || 0.8;
+    var started = false;
+    utt.onstart = function () { started = true; };
+    utt.onerror = function (e) { lastAudio.err = 'voice: ' + e.error; if (e.error !== 'interrupted' && e.error !== 'canceled') toast('Giọng “' + esc(voice.name) + '” của máy báo lỗi (' + esc(e.error) + ').', 'bad'); };
+    lastAudio = { src: 'giọng máy: ' + voice.name, err: '' };
+    speechSynthesis.speak(utt); // gọi đồng bộ trong lúc bấm
+    dog = setTimeout(function () { if (!started && !speechSynthesis.speaking) { lastAudio.err = 'giọng máy im lặng'; toast('Giọng “' + esc(voice.name) + '” của máy không phát. Ở trang chủ, chọn nguồn “File có sẵn”.', 'bad'); } }, 2500);
+  }
+  function speak(text, rate, auto) {
+    var s = Z.cleanSay(text); if (!s) return;
+    var f = fileFor(s);
+    if (f && (audioMode() !== 'voice' || !(HAS_TTS && pickVoice()))) return playFile(f, rate, s, auto);
+    if (!f && s.length > 1) { // chuỗi lạ nhưng chỉ gồm chữ đã có file: đọc chữ đầu tiên còn hơn im lặng
+      if (!(HAS_TTS && pickVoice())) { var first = fileFor(s.charAt(0)); if (first) return playFile(first, rate, s, auto); }
+    }
+    speakVoice(s, rate);
+  }
 
   // ---------- Thông báo, thưởng ----------
   function toast(msg, kind) {
@@ -189,7 +179,7 @@
       '<div class="zlv"><div class="pix big">' + lv.n + '</div><div><b>' + esc(lv.name) + '</b><div class="bar"><i style="width:' + Math.round(lv.pct * 100) + '%"></i></div><small>' + P.xp + (lv.to ? ' / ' + lv.to : '') + ' XP</small></div></div>' +
       '<div class="zrow"><div class="ring big" style="--p:' + Math.min(100, d / P.goal * 100) + '%"><b class="pix">' + d + '</b><small>/' + P.goal + ' XP</small></div>' +
       '<div><b class="pix big2">' + Z.streak(P) + '</b> ngày liên tiếp<br><small>Mục tiêu mỗi ngày: <select id="goal">' + [20, 30, 50, 80].map(function (g) { return '<option' + (g === P.goal ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select> XP</small></div></div>' +
-      '<div class="zaudio"><label>Âm thanh <select id="amode">' + [['auto', 'Tự động'], ['online', 'Giọng trực tuyến'], ['voice', 'Giọng của máy']].map(function (o) { return '<option value="' + o[0] + '"' + (audioMode() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><button class="btn small dark" id="atest">▶ Thử: 你好</button><small id="astat"></small></div>' +
+      '<div class="zaudio"><label>Âm thanh <select id="amode">' + [['file', 'File có sẵn (khuyên dùng)'], ['voice', 'Giọng tiếng Trung của máy']].map(function (o) { return '<option value="' + o[0] + '"' + (audioMode() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><button class="btn small dark" id="atest">▶ Thử: 你好</button><small id="astat"></small></div>' +
       '</div></section>';
 
     h += '<section class="zsec"><h2 class="sec-title">Lộ trình 8 cấp</h2><p class="muted">Người mới bắt đầu từ bài 01. Đã học tới gia đình và sở hữu (Duolingo “Phần 1, Cửa 5”) có thể vào thẳng <a href="#/c/6">chương 6</a>. Chương 1–20 là 80 bài nền tảng; bậc cầu C1–C6 (24 bài, soạn thêm) nối sang chương 21–44 là 96 bài mở rộng.</p>';
@@ -211,10 +201,13 @@
     h += '<section class="zsec"><div class="card mixz"><span class="chap">Kiểm tra giáo trình</span><h3>Đã sửa ' + BOOK.fixes.length + ' lỗi, còn ' + FINDINGS.length + ' điểm cần biết</h3><p>Mâu thuẫn chữ tập viết, chữ dùng trước khi dạy, độ vênh giữa chương 20 và 21, mục tiêu viết 600–900 chữ khi chỉ có 131 chữ được luyện…</p><div class="cardfoot"><a class="btn small" href="#/kiem-tra">Xem báo cáo</a> <button class="link" id="reset" style="color:var(--muted)">Xóa tiến độ</button></div></div></section>';
     shell(h);
     $('#goal').onchange = function () { P.goal = +this.value; save(); viewHub(); };
-    function astat() { var e = engine(); $('#astat').textContent = e === 'voice' ? (voice ? 'Đang dùng: ' + voice.name : 'Máy không có giọng tiếng Trung, nên chọn Giọng trực tuyến') : 'Đang dùng: giọng trực tuyến (cần mạng)' + (voice ? '' : ' · máy chưa có giọng tiếng Trung'); }
+    function astat() {
+      $('#astat').textContent = (audioMode() === 'voice' ? 'Nguồn: giọng của máy (' + (pickVoice() ? voice.name : 'máy KHÔNG có giọng tiếng Trung') + ')' : 'Nguồn: ' + Object.keys(HAVE).length + ' file âm thanh có sẵn trên site') +
+        ' · MP3: ' + (au.canPlayType('audio/mpeg') || 'không hỗ trợ') + ' · Lần phát cuối: ' + lastAudio.src.replace(/^audio\/zh\//, '') + (lastAudio.err ? ' · LỖI: ' + lastAudio.err : '');
+    }
     astat(); if (HAS_TTS) setTimeout(astat, 800);
-    $('#amode').onchange = function () { setAudioMode(this.value); warned = {}; astat(); speak('你好'); };
-    $('#atest').onclick = function () { speak('你好'); };
+    $('#amode').onchange = function () { setAudioMode(this.value); speak('你好'); setTimeout(astat, 1500); };
+    $('#atest').onclick = function () { speak('你好'); setTimeout(astat, 1500); };
     $('#reset').onclick = function () { if (confirm('Xóa toàn bộ XP, tem và tiến độ tập viết trên máy này?')) { P = Z.newProfile(); P.lessonReview = {}; save(); viewHub(); } };
     $$('.stampbox').forEach(function (s) { s.onclick = function () { speak(s.getAttribute('data-say')); }; });
   }
@@ -376,7 +369,7 @@
       var key = 'draft' + l.n, ta = $('.draft', box);
       try { ta.value = localStorage.getItem('zh.' + key) || ''; } catch (e) { /* bỏ qua */ }
       ta.oninput = function () { try { localStorage.setItem('zh.' + key, ta.value); } catch (e) { /* bỏ qua */ } };
-      $('details', box).addEventListener('toggle', function () { var a = $('.ans', box); if (!a.innerHTML) { a.innerHTML = answerHtml(l) + (zhOnly(l.model) ? '<button class="btn small dark" data-say="' + esc(zhOnly(l.model)) + '">▶ Nghe mẫu</button>' : ''); bindCommon(a); } });
+      $('details', box).addEventListener('toggle', function () { var a = $('.ans', box); if (!a.innerHTML) { a.innerHTML = answerHtml(l) + (HAN.test(zhOnly(l.model)) ? '<button class="btn small dark" data-say="' + esc(zhOnly(l.model)) + '">▶ Nghe mẫu</button>' : ''); bindCommon(a); } });
       $$('.rate button', box).forEach(function (b) { b.onclick = function (ev) { var r = +b.getAttribute('data-r'); if (r === 0) { toast('Lưu bản nháp, quay lại khi sẵn sàng.'); return; } finishLesson(l, r === 1 ? 1 : r === 2 ? 2 : 3, ev); $('.rate', box).innerHTML = '<span class="ok-l">Đã lưu mức ' + r + '.</span>'; }; });
     }
   }
@@ -461,7 +454,7 @@
       $('.skip', root).onclick = function () { streakN = 0; next(); };
       $('.showz', root).onclick = function () { this.outerHTML = '<span class="zh-l">' + esc(cur.zh) + '</span>'; };
       bindPinyin(root, cur.py, function (ok, ev) { if (ok) { streakN++; award(streakN >= 5 ? 3 : 2, 'pinyin ' + cur.py + (streakN >= 5 ? ' (chuỗi ' + streakN + ')' : ''), ev); setTimeout(next, 900); } else streakN = 0; });
-      speak(cur.zh);
+      speak(cur.zh, 0.8, true);
     }
     next();
   }
@@ -600,7 +593,7 @@
       opts = Z.shuffle(opts, Date.now() + 7);
       $('#go').innerHTML = opts.map(function (o) { return '<button class="opt-z zh" data-v="' + esc(o.zh) + '">' + esc(o.zh) + '</button>'; }).join('');
       $('#gvi').textContent = '';
-      speak(cur.zh);
+      speak(cur.zh, 0.8, true);
       $$('#go .opt-z').forEach(function (b) { b.onclick = function (ev) {
         if (over) return;
         if (b.getAttribute('data-v') === cur.zh) { combo++; score += mult(); b.classList.add('right'); burst(ev.clientX, ev.clientY); }
@@ -629,7 +622,7 @@
       var s = Z.syllables(cur.py)[0];
       $('#tsyl').textContent = s.base.replace('v', 'ü'); $('#tn').textContent = n + 1; $('#tfb').textContent = '';
       $('#to').innerHTML = [1, 2, 3, 4].map(function (t) { return '<button class="opt-z" data-t="' + t + '">' + Z.mark(s.base, t) + '<small>thanh ' + t + '</small></button>'; }).join('');
-      speak(cur.zh, 0.6);
+      speak(cur.zh, 0.6, true);
       $$('#to .opt-z').forEach(function (b) { b.onclick = function (ev) {
         var ok = +b.getAttribute('data-t') === s.tone; n++;
         if (ok) { hits++; P.games.toneHits = (P.games.toneHits || 0) + 1; b.classList.add('right'); award(1, 'thanh ' + s.tone, ev); }

@@ -120,6 +120,16 @@
     return a;
   }
 
+  // ---------- Âm thanh: chuẩn hóa chuỗi đọc + tên file ----------
+  // Trang và công cụ tạo MP3 (tools/build-audio.js) phải tính cùng một tên, nên đặt ở lõi dùng chung.
+  function cleanSay(t) { return String(t || '').replace(/[“”"「」（）()《》]/g, '').replace(/[A-Za-zÀ-ỹ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function zhOnly(s) { return (String(s).match(/[㐀-鿿0-9，。、；：！？“”%％]+/g) || []).join('，'); }
+  function sayHash(s) { // FNV-1a 32 bit
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
   // ---------- Ngày ----------
   function today(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function addDays(day, n) { var p = day.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return today(d); }
@@ -195,6 +205,7 @@
   return {
     mark: mark, numToMarks: numToMarks, syllables: syllables, checkPinyin: checkPinyin, segment: segment, TONE_NAME: TONE_NAME,
     tokenize: tokenize, stripPunct: stripPunct, shuffle: shuffle, rng: rng,
+    cleanSay: cleanSay, zhOnly: zhOnly, sayHash: sayHash,
     today: today, addDays: addDays, diffDays: diffDays,
     GAPS: GAPS, srsReview: srsReview, isDue: isDue,
     LEVELS: LEVELS, level: level, newProfile: newProfile, addXp: addXp, streak: streak, XP: XP, starsFor: starsFor,
