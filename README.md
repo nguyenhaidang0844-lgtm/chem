@@ -7,6 +7,8 @@ Website ôn tập gồm các môn:
 
 - **Công nghệ 10–12** (`cong-nghe.html`) — lý thuyết từng bài theo Chương trình GDPT 2018 (hai định hướng Công nghiệp và Nông nghiệp, 6 bộ sách bám khung Kết nối tri thức: 43 chương, 155 bài), câu tự kiểm tra trong bài, 6 mô phỏng tương tác, kiểm tra nhanh theo chương, đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai, 50 phút), 6 bộ đề tự luận kiểu HSG TP.HCM (tự soạn) và tìm kiếm toàn mục.
 - **Tiếng Trung nhập môn** (`tieng-trung.html`) — giáo trình 44 chương, 176 bài (từ hai bản PDF giáo trình + vở tập viết, đã kiểm tra và sửa), bài tương tác (nghe, xếp câu, viết pinyin), tập viết chữ Hán theo thứ tự nét, ôn ngắt quãng, XP/chuỗi ngày/tem/huy hiệu, trò chơi.
+- **Đề Sinh cuối kì I** (`sinh-de.html`) — 2 đề THPT chuyên Lê Quý Đôn 2026 – 2027. Xem mục "Đề Sinh cuối kì I và GDQP" bên dưới.
+- **GDQP–AN 12** (`gdqp.html`) — ôn học kì I Bài 4, 5: trắc nghiệm, liên hệ, điền cụm từ, đề thử.
 - **Vật lý 12** (`vat-ly.html`) — 20 đề ôn thi học kì I (Vật lí nhiệt, Khí lí tưởng), 18 + 4 + 6 câu, 45 phút, đề cố định (không đổi số), có lời giải và nút tải Word. Xem mục "Môn Vật lý 12" bên dưới.
 - **Từ vựng SAT** (`sat.html`) — toàn bộ bảng SAT Vocabulary (Google Sheets), chia theo sheet và theo buổi, học kiểu Quizlet.
 
@@ -136,3 +138,8 @@ Ký hiệu công thức: `C4H8O2` tự thành chỉ số dưới; dùng `C_{n}H_
 - `vat-ly.html` dùng chung `js/engine.js`, `js/render.js` và CSS với Hóa; giao diện riêng ở `js/ly/ly-app.js` (45 phút, lịch sử `ly12.history.v1`). **Không có bảng xếp hạng** (không gọi Firestore, `firestore.rules` chỉ nhận đề Hóa) và không có trang lý thuyết. Vẫn qua cổng đăng nhập `gate.js` như các trang khác.
 - Mỗi đề đúng 18/4/6 câu, giữ nguyên thứ tự câu; phương án trắc nghiệm được engine xáo mỗi lần làm (trừ phương án bắt đầu bằng chữ số hoặc có kiểu "Cả A và B").
 - `node tools/test-ly.js` dựng mọi đề bằng `Chem.build` với nhiều seed và kiểm tra đủ 28 câu, đáp án hợp lệ, chấm đúng hết ra 10 điểm.
+
+## Đề Sinh cuối kì I và GDQP
+- **Sinh:** dữ liệu `js/sinh/exams.js` (đề `si1`, `si2`), hình `img/sinh/`, trang `sinh-de.html` dùng chung `js/ly/ly-app.js` với Vật lý qua cấu hình `window.EXAM_PAGE`; `minutes` trong `E.define` đặt thời gian riêng từng đề. Câu hỏi có thể kèm bảng: `tables: [{ head, rows }]` (hiển thị ở `js/render.js`).
+- **GDQP:** dữ liệu `js/gdqp/data.js` (`bank` 40 câu đề cương, `lienhe` tự soạn, `cloze` đoạn điền từ với `[[cụm từ]]`, `notes`), giao diện `js/gdqp/gdqp-app.js`.
+- Cả hai không có bảng xếp hạng. Sau khi sửa chạy `node tools/test-sinh-gdqp.js`.

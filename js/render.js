@@ -30,6 +30,11 @@
     h += '</div><div class="qtext">' + chem(q.text) + '</div>';
     if (q.img) h += '<figure class="qimg"><img src="' + C.esc(q.img.src) + '" alt="' + C.esc(q.img.alt || '') + '"></figure>';
 
+    (q.tables || []).forEach(function (t) {
+      function row(tag, r) { return '<tr>' + r.map(function (c) { return '<' + tag + ' style="white-space:normal">' + chem(c) + '</' + tag + '>'; }).join('') + '</tr>'; }
+      h += '<div class="tablewrap" style="margin:0 0 14px;border:2px solid var(--burg-900);background:#fff"><table><thead>' + row('th', t.head) + '</thead><tbody>' + t.rows.map(function (r) { return row('td', r); }).join('') + '</tbody></table></div>';
+    });
+
     if (q.type === 'mcq') {
       h += '<div class="opts">';
       q.options.forEach(function (o, k) {

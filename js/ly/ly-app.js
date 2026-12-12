@@ -1,10 +1,16 @@
-/* Môn Vật lý 12 (Ôn thi HK1): bản rút gọn của js/app.js — không lý thuyết, không bảng xếp hạng (Firestore chỉ nhận đề Hóa) */
+/* Trang làm đề dùng chung cho Vật lý 12 (mặc định) và Sinh học 12 (sinh-de.html đặt window.EXAM_PAGE trước khi nạp file này).
+   Bản rút gọn của js/app.js — không lý thuyết, không bảng xếp hạng (Firestore chỉ nhận đề Hóa) */
 (function (g) {
   'use strict';
   var C = g.Chem, R = g.Render, $ = function (s, el) { return (el || document).querySelector(s); };
   var app = $('#app');
-  var DURATION = 45 * 60;
-  var HKEY = 'ly12.history.v1';
+  var P = g.EXAM_PAGE || {
+    key: 'ly12.history.v1', short: 'Lý 12', h1: 'Ôn thi<br>Vật lý 12', chip: 'Chương 1 · Vật lí nhiệt · Chương 2 · Khí lí tưởng',
+    lead: 'Các đề ôn luyện tự soạn theo cấu trúc đề kiểm tra học kì I: Vật lí nhiệt và Khí lí tưởng. Làm bài trực tuyến có lời giải chi tiết ngay sau khi nộp, hoặc tải bản Word để in.',
+    minutes: 45, mins: '45 phút', foot: 'Vật lí nhiệt · Khí lí tưởng · Ôn thi HK1'
+  };
+  var HKEY = P.key;
+  function duration(meta) { return (meta.minutes || P.minutes) * 60; }
   var S = null, timer = null;
 
   function loadHistory() { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) { return []; } }
@@ -43,7 +49,7 @@
     }
     return h + '</div>';
   }
-  function logo(extra) { return '<a class="logo" href="index.html" style="color:inherit;text-decoration:none">' + sakura() + '<span>Lý 12' + (extra ? '<small>' + extra + '</small>' : '') + '</span></a>'; }
+  function logo(extra) { return '<a class="logo" href="index.html" style="color:inherit;text-decoration:none">' + sakura() + '<span>' + P.short + (extra ? '<small>' + extra + '</small>' : '') + '</span></a>'; }
 
   // ---------- Trang chủ ----------
   var pickMode = 'thi';
@@ -51,15 +57,15 @@
     stopTimer(); S = null; window.scrollTo(0, 0);
     var exams = C.Exams.list(), hist = loadHistory();
         var h = '<header class="topbar"><div class="wrap topbar-in">' + logo('Ôn thi HK1') + '<div class="tb-right">' + '<a class="link" href="#modes" style="color:#fff">Bộ đề</a><a class="link" href="#scoring" style="color:#fff">Điểm</a>' + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
-    h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">Chương 1 · Vật lí nhiệt · Chương 2 · Khí lí tưởng</span>' +
-      '<h1>Ôn thi<br>Vật lý 12</h1>' +
-      '<p class="lead">Các đề ôn luyện tự soạn theo cấu trúc đề kiểm tra học kì I: Vật lí nhiệt và Khí lí tưởng. Làm bài trực tuyến có lời giải chi tiết ngay sau khi nộp, hoặc tải bản Word để in.</p>' +
+    h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">' + P.chip + '</span>' +
+      '<h1>' + P.h1 + '</h1>' +
+      '<p class="lead">' + P.lead + '</p>' +
       '<div class="hero-cta">' + '<a class="btn" href="#modes">Chọn đề</a><a class="btn ghost" href="#scoring">Cách tính điểm</a>' + '</div></div>' +
-      '<div class="pixcard"><div class="pixpanel">' + sakura() + '</div><div class="pixcap">Cấu trúc mỗi đề · 28 câu · 45 phút</div>' +
+      '<div class="pixcard"><div class="pixpanel">' + sakura() + '</div><div class="pixcap">Cấu trúc mỗi đề · 28 câu · ' + P.mins + '</div>' +
       '<div class="stats"><div class="stat"><b>18</b><span>Trắc nghiệm</span></div><div class="stat"><b>04</b><span>Đúng / Sai</span></div><div class="stat"><b>06</b><span>Trả lời ngắn</span></div></div></div></div></section>';
 
     h += '<section class="cream" id="modes"><div class="wrap"><h2 class="sec-title">Chọn chế độ</h2><p class="sec-sub">Thi thử để làm như thi thật, luyện tập để xem đáp án từng câu.</p>' +
-      '<div class="modes"><button class="mode' + (pickMode === 'thi' ? ' on' : '') + '" data-act="mode" data-v="thi"><b>Thi thử</b><small>45 phút, chấm điểm khi nộp bài</small></button>' +
+      '<div class="modes"><button class="mode' + (pickMode === 'thi' ? ' on' : '') + '" data-act="mode" data-v="thi"><b>Thi thử</b><small>' + P.mins + ', chấm điểm khi nộp bài</small></button>' +
       '<button class="mode' + (pickMode === 'luyen' ? ' on' : '') + '" data-act="mode" data-v="luyen"><b>Luyện tập</b><small>Không giới hạn giờ, xem đáp án ngay</small></button></div>' +
       '<h2 class="sec-title" style="margin-top:44px">Bộ đề</h2><p class="sec-sub">' + exams.length + ' đề · mỗi đề 10 điểm.</p>';
     var secs = C.Exams.sections();
@@ -93,20 +99,20 @@
       });
       h += '</tbody></table></div>';
     }
-    h += '</div></div></section><footer class="foot"><div class="wrap"><span><b>Lý 12</b> · Vật lí nhiệt · Khí lí tưởng · Ôn thi HK1</span><span>Đáp án và lời giải do hệ thống tự tính, hãy đối chiếu với giáo viên khi cần.</span></div></footer>';
+    h += '</div></div></section><footer class="foot"><div class="wrap"><span><b>' + P.short + '</b> · ' + P.foot + '</span><span>Đáp án và lời giải do hệ thống tự tính, hãy đối chiếu với giáo viên khi cần.</span></div></footer>';
     app.innerHTML = h;
   }
 
   // ---------- Bắt đầu / làm bài ----------
   function start(id, seed, mode) {
     var meta = C.Exams.list().filter(function (e) { return e.id === id; })[0];
-    S = { id: id, meta: meta, seed: seed, mode: mode, qs: C.build(id, seed), answers: {}, checked: {}, t0: Date.now(), left: DURATION, done: false };
+    S = { id: id, meta: meta, seed: seed, mode: mode, qs: C.build(id, seed), answers: {}, checked: {}, t0: Date.now(), left: duration(meta), done: false };
     exam();
     if (mode === 'thi') { timer = setInterval(tick, 1000); }
   }
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
   function tick() {
-    S.left = DURATION - Math.floor((Date.now() - S.t0) / 1000);
+    S.left = duration(S.meta) - Math.floor((Date.now() - S.t0) / 1000);
     var el = $('#clock'); if (el) { el.textContent = mmss(S.left); el.classList.toggle('warn', S.left <= 300); }
     if (S.left <= 0) submit(true);
   }
