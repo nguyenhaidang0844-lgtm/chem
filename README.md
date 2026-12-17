@@ -9,6 +9,7 @@ Website ôn tập gồm các môn:
 - **Tiếng Trung nhập môn** (`tieng-trung.html`) — giáo trình 44 chương, 176 bài (từ hai bản PDF giáo trình + vở tập viết, đã kiểm tra và sửa), bài tương tác (nghe, xếp câu, viết pinyin), tập viết chữ Hán theo thứ tự nét, ôn ngắt quãng, XP/chuỗi ngày/tem/huy hiệu, trò chơi.
 - **Đề Sinh cuối kì I** (`sinh-de.html`) — 2 đề THPT chuyên Lê Quý Đôn 2026 – 2027. Xem mục "Đề Sinh cuối kì I và GDQP" bên dưới.
 - **Lịch sử 12** (`lich-su.html`) — đề cương học kì I: 48 trắc nghiệm, 8 đúng/sai, đề thử.
+- **Quiz của Quỳnh Anh** (`quynh-anh.html`) — 62 câu trắc nghiệm Lịch sử 12 học kì I, dữ liệu ở `js/qa/data.js` (phương án đầu tiên luôn là đáp án đúng), kiểm thử bằng `node tools/test-qa.js`.
 - **GDQP–AN 12** (`gdqp.html`) — ôn học kì I Bài 4, 5: trắc nghiệm, liên hệ, điền cụm từ, đề thử.
 - **Vật lý 12** (`vat-ly.html`) — 20 đề ôn thi học kì I (Vật lí nhiệt, Khí lí tưởng), 18 + 4 + 6 câu, 45 phút, đề cố định (không đổi số), có lời giải và nút tải Word. Xem mục "Môn Vật lý 12" bên dưới.
 - **Từ vựng SAT** (`sat.html`) — toàn bộ bảng SAT Vocabulary (Google Sheets), chia theo sheet và theo buổi, học kiểu Quizlet.
