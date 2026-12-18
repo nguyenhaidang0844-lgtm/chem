@@ -41,7 +41,7 @@
   E.define({ id: 'de20', chapter: 'Tổng hợp · Đề 14 – 19', title: 'Đề 20 · Trộn giữa kì', desc: 'Mỗi mã đề là một đề khác: 28 câu bốc ngẫu nhiên từ Đề 14 – 19 (ester, carbohydrate, amine, amino acid, peptide).', blend: ['de14', 'de15', 'de16', 'de17', 'de18', 'de19'], mix: true });
 
   var chap4 = 'Ôn tập cuối kì I';
-  E.section({ id: 4, title: 'Phần 4 · Ôn tập cuối kì I', desc: 'Đề cuối học kì I của nhiều trường, đủ 5 chương: Ester – Lipid, Carbohydrate, Amine – Amino acid – Peptide – Protein, Polymer, Pin điện và điện phân · Đề 21 – 28, có hướng dẫn giải chi tiết từng câu.' });
+  E.section({ id: 4, title: 'Phần 4 · Ôn tập cuối kì I', desc: 'Đề cuối học kì I của nhiều trường, đủ 5 chương: Ester – Lipid, Carbohydrate, Amine – Amino acid – Peptide – Protein, Polymer, Pin điện và điện phân · Đề 21 – 29, có hướng dẫn giải chi tiết từng câu.' });
   E.define({ id: 'de21', chapter: chap4, title: 'Đề 21 · Đề tham khảo số 6 (mã 666)', desc: 'Polymer LDPE, PET, caprolactam; đồ thị hoạt tính enzyme; pin Galvani Zn – Cu, thế điện cực chuẩn, acquy; bài tripeptide C8H15N3O4.' });
   E.define({ id: 'de22', chapter: chap4, title: 'Đề 22 · Chuyên Lê Quý Đôn (mã 121)', desc: 'Thủy phân ester, amylopectin, glutamic acid và bột ngọt, lưu hóa cao su, composite, cơ chế giặt rửa, pin Zn – Cu và điện lượng.' });
   E.define({ id: 'de23', chapter: chap4, title: 'Đề 23 · Chuyên Lê Quý Đôn, TP.HCM (mã 1102)', desc: 'Thí nghiệm cellulose với nitric acid, kí hiệu tái chế PET, peptide, polymer, điện phân dung dịch NaCl, hiệu suất điều chế ethanol từ tinh bột.' });
@@ -49,6 +49,7 @@
   E.define({ id: 'de25', chapter: chap4, title: 'Đề 25 · Đề ôn cuối kì I', desc: 'Mạch vòng α-fructose, quang hợp, tái sử dụng nhựa, aspirin, alliin; điện phân NaCl, thứ tự kim loại, bài methyl salicylate.' });
   E.define({ id: 'de26', chapter: chap4, title: 'Đề 26 · Chương 5 – Pin điện và điện phân (số 1)', desc: 'Pin Galvani, thế điện cực chuẩn, thứ tự điện phân ở cathode và anode, sức điện động, tính theo định luật Faraday.' });
   E.define({ id: 'de27', chapter: chap4, title: 'Đề 27 · Chương 5 – Pin điện và điện phân (số 2)', desc: 'Dãy điện hóa, so sánh tính oxi hóa – khử, điện phân nóng chảy và điện phân dung dịch, sức điện động chuẩn của pin.' });
-  // Đề trộn cuối kì: mỗi mã đề bốc ngẫu nhiên 28 câu từ kho câu của Đề 21–27
-  E.define({ id: 'de28', chapter: 'Tổng hợp · Đề 21 – 27', title: 'Đề 28 · Trộn cuối kì', desc: 'Mỗi mã đề là một đề khác: 28 câu bốc ngẫu nhiên từ Đề 21 – 27 (đủ 5 chương: ester, carbohydrate, amine – peptide, polymer, pin điện – điện phân).', blend: ['de21', 'de22', 'de23', 'de24', 'de25', 'de26', 'de27'], mix: true });
+  // Đề trộn cuối kì: mỗi mã đề bốc ngẫu nhiên 28 câu từ kho câu của Đề 21–27 và Đề 29
+  E.define({ id: 'de28', chapter: 'Tổng hợp · Đề 21 – 27, 29', title: 'Đề 28 · Trộn cuối kì', desc: 'Mỗi mã đề là một đề khác: 28 câu bốc ngẫu nhiên từ Đề 21 – 27 và Đề 29 (đủ 5 chương: ester, carbohydrate, amine – peptide, polymer, pin điện – điện phân).', blend: ['de21', 'de22', 'de23', 'de24', 'de25', 'de26', 'de27', 'de29'], mix: true });
+  E.define({ id: 'de29', chapter: chap4, title: 'Đề 29 · Đề kiểm tra học kì I (45 phút)', desc: 'Cao su lưu hóa, biuret, trình tự nonapeptide, thứ tự điện phân ở cathode, thí nghiệm điện phân CuSO4, tổng hợp acetic acid từ khí than. Đề gốc không có đáp án, lời giải là tự giải.' });
 })(window);
