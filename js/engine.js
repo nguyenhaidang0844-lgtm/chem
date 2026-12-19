@@ -78,6 +78,31 @@
   // Dấu vết để tránh chọn hai câu cùng dạng trong một đề trộn (số liệu được che đi)
   function signature(o) { return String(o.text).replace(/[\d,.]+/g, '#').replace(/\s+/g, ' ').slice(0, 70); }
 
+  // Gắn loại câu và xáo phương án (trừ câu cần giữ thứ tự)
+  function finish(o, kind, r) {
+    o.type = kind;
+    if (kind === 'mcq') {
+      var idx = o.options.map(function (_, i) { return i; });
+      var fixed = o.fixed || o.options.every(function (t) { return /^[\d.,\s%]/.test(String(t)); });
+      if (!fixed) idx = r.shuffle(idx);
+      o.correct = idx.indexOf(o.answer);
+      o.options = idx.map(function (i) { return o.options[i]; });
+    }
+    return o;
+  }
+
+  // Bài luyện theo mục nhỏ: codes = ['22m5', '23t1', ...] (số đề + m/t/s + thứ tự câu), xáo câu trong từng loại
+  var CODE = { m: 'mcq', t: 'tf', s: 'short' };
+  function buildCodes(codes, seed) {
+    var r = makeRng(seed), out = { mcq: [], tf: [], short: [] };
+    codes.forEach(function (code, i) {
+      var c = /^(\d+)([mts])(\d+)$/.exec(code), kind = CODE[c[2]], q = registry.parts['de' + c[1]][kind][c[3] - 1];
+      q = typeof q === 'function' ? q(makeRng(seed * 131 + i * 7919 + 17)) : JSON.parse(JSON.stringify(q));
+      out[kind].push(finish(q, kind, r));
+    });
+    return r.shuffle(out.mcq).concat(r.shuffle(out.tf), r.shuffle(out.short));
+  }
+
   function build(id, seed) {
     var blend = !!(metaOf(id) && metaOf(id).blend);
     var r = makeRng(seed);
@@ -99,17 +124,7 @@
       } else {
         picked = list.map(function (q) { return inst(q, n++); });
       }
-      picked.forEach(function (o) {
-        o.type = kind;
-        if (kind === 'mcq') {
-          var idx = o.options.map(function (_, i) { return i; });
-          var fixed = o.fixed || o.options.every(function (t) { return /^[\d.,\s%]/.test(String(t)); });
-          if (!fixed) idx = r.shuffle(idx);
-          o.correct = idx.indexOf(o.answer);
-          o.options = idx.map(function (i) { return o.options[i]; });
-        }
-        out.push(o);
-      });
+      picked.forEach(function (o) { out.push(finish(o, kind, r)); });
     });
     return out;
   }
@@ -153,7 +168,7 @@
 
   g.Chem = {
     makeRng: makeRng, round: round, fmt: fmt, esc: esc, chem: chem,
-    Exams: Exams, build: build, scoreQuestion: scoreQuestion, scoreExam: scoreExam,
+    Exams: Exams, build: build, buildCodes: buildCodes, scoreQuestion: scoreQuestion, scoreExam: scoreExam,
     isAnswered: isAnswered, parseNum: parseNum, TF_SCORE: TF_SCORE
   };
 })(window);

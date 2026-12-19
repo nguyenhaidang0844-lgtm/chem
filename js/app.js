@@ -12,6 +12,8 @@
   function best(id) { var b = null; loadHistory().forEach(function (h) { if (h.id === id && h.mode === 'thi' && (b === null || h.total > b)) b = h.total; }); return b; }
   function mmss(s) { s = Math.max(0, s); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function newSeed() { return 100000 + Math.floor(Math.random() * 900000); }
+  // Nhảy thẳng, không dùng cuộn mượt của CSS (trang dài, trôi từ cuối lên đầu rất lâu)
+  function jump(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
   function two(n) { return (n < 10 ? '0' : '') + n; }
 
   // ---------- Đăng nhập & bảng xếp hạng ----------
@@ -97,12 +99,25 @@
   function logo(extra) { return '<a class="logo" href="index.html" style="color:inherit;text-decoration:none">' + sakura() + '<span>Hóa 12' + (extra ? '<small>' + extra + '</small>' : '') + '</span></a>'; }
 
   // ---------- Trang chủ ----------
-  var pickMode = 'thi';
+  var pickMode = 'thi', TP = C.Topics;
+  function topicFoot(t) {
+    var n = function (k) { return t.q.filter(function (c) { return c.indexOf(k) > 0; }).length; };
+    if (t.gom) return t.q.length + ' câu';
+    return [[n('m'), 'trắc nghiệm'], [n('t'), 'đúng/sai'], [n('s'), 'trả lời ngắn']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(' · ');
+  }
+  function topicsHTML() {
+    var h = '<h4 class="muc-title" id="muc-nho">Ôn theo mục nhỏ</h4><p class="sec-sub">Câu của Đề 21 – 29 xếp lại theo từng bài. Không giới hạn giờ, đáp án và lời giải hiện ngay; thứ tự câu và phương án xáo mỗi lần.</p><div class="grid">';
+    TP.list.forEach(function (t, i) {
+      h += '<div class="card"><div class="no">' + two(i + 1) + '</div><div class="chap">' + C.esc(t.chap) + '</div><h3>' + C.esc(t.name) + '</h3><p>' + C.esc(t.desc) + '</p>' +
+        '<div class="cardfoot"><span>' + topicFoot(t) + '</span><button class="btn" data-act="topic" data-id="' + t.id + '">Luyện</button></div></div>';
+    });
+    return h + '</div><h4 class="muc-title">Làm cả đề</h4><p class="sec-sub">Mỗi đề 28 câu, theo chế độ đã chọn ở trên.</p>';
+  }
   function home() {
-    stopTimer(); S = null; window.scrollTo(0, 0);
+    stopTimer(); S = null; jump(0);
     var exams = C.Exams.list(), hist = loadHistory();
     var theory = C.Exams.sections().filter(function (s) { return s.theory; });
-    var h = '<header class="topbar"><div class="wrap topbar-in">' + logo('Ôn thi THPT') + '<div class="tb-right">' + (theory.length ? '<a class="link" href="#theory" style="color:#fff">Lý thuyết</a>' : '') + '<a class="link" href="#modes" style="color:#fff">Bộ đề</a><a class="link" href="#scoring" style="color:#fff">Điểm</a>' + (B.enabled ? '<a class="link" href="#ranking" style="color:#fff">Xếp hạng</a>' : '') + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
+    var h = '<header class="topbar"><div class="wrap topbar-in">' + logo('Ôn thi THPT') + '<div class="tb-right">' + (theory.length ? '<a class="link" href="#theory" style="color:#fff">Lý thuyết</a>' : '') + '<a class="link" href="#modes" style="color:#fff">Bộ đề</a>' + (TP ? '<a class="link" href="#muc-nho" style="color:#fff">Cuối kì I</a>' : '') + '<a class="link" href="#scoring" style="color:#fff">Điểm</a>' + (B.enabled ? '<a class="link" href="#ranking" style="color:#fff">Xếp hạng</a>' : '') + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
     h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">Phần 1 · Ester – Lipid · Phần 2 · Carbohydrate · Phần 3 · Ôn tập giữa kì</span>' +
       '<h1>Ôn thi<br>Hóa học 12</h1>' +
       '<p class="lead">Lý thuyết đầy đủ từng chương kèm mô phỏng tương tác, cùng các đề thi thử theo cấu trúc THPT. Câu tính toán tự thay số mỗi lần làm, có lời giải chi tiết ngay sau khi nộp bài.</p>' +
@@ -131,6 +146,7 @@
       if (!list.length) return;
       if (s.title) h += '<div class="phan"><h3 class="phan-title">' + C.esc(s.title) + '</h3>' + (s.desc ? '<p class="sec-sub">' + C.esc(s.desc) + '</p>' : '') +
         (s.theory ? '<a class="link" href="' + s.theory.href + '" style="padding-left:0">Ôn lý thuyết ' + C.esc(s.theory.chap.toLowerCase()) + ' trước khi làm đề →</a>' : '') + '</div>';
+      if (TP && s.id === TP.section) h += topicsHTML();
       h += '<div class="grid">';
       list.forEach(function (e) {
       var b = best(e.id), no = (e.id.match(/\d+/) || ['0'])[0], name = e.title.split('·').pop().trim();
@@ -170,6 +186,14 @@
     exam();
     if (mode === 'thi') { timer = setInterval(tick, 1000); }
   }
+  // Luyện một mục nhỏ: không chấm điểm /10, không lưu lịch sử hay xếp hạng
+  function startTopic(id) {
+    var t = TP.list.filter(function (x) { return x.id === id; })[0];
+    pending = null;
+    S = { id: id, topic: t, meta: { title: t.name }, mode: 'luyen', qs: C.buildCodes(t.q, newSeed()), answers: {}, checked: {}, done: false };
+    exam();
+  }
+  function leaveTopic() { home(); var el = $('#muc-nho'); if (el) el.scrollIntoView({ behavior: 'instant' }); }
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
   function tick() {
     S.left = DURATION - Math.floor((Date.now() - S.t0) / 1000);
@@ -189,15 +213,17 @@
     return h;
   }
   function exam() {
-    window.scrollTo(0, 0);
+    jump(0);
     var h = '<header class="topbar"><div class="wrap topbar-in"><div>' + logo(C.esc(S.meta.title) + ' · ' + (S.mode === 'thi' ? 'Thi thử' : 'Luyện tập')) + '</div><div class="tb-right">' +
       (S.mode === 'thi' ? '<div class="clock" id="clock">' + mmss(S.left) + '</div>' : '') +
-      '<button class="link" data-act="home" style="color:#fff">Thoát</button><button class="btn" data-act="submit">Nộp bài</button></div></div></header>';
+      '<button class="link" data-act="home" style="color:#fff">Thoát</button>' + (S.topic ? '' : '<button class="btn" data-act="submit">Nộp bài</button>') + '</div></div></header>';
     h += '<div class="wrap layout"><main id="qs">';
     SECT.forEach(function (s) {
-      h += '<h2 class="sect">' + s[1] + '<small>' + s[2] + '</small></h2>';
+      if (!S.qs.some(function (q) { return q.type === s[0]; })) return;
+      h += '<h2 class="sect">' + (S.topic ? s[1].replace(/^Phần I+\. /, '') : s[1]) + '<small>' + (S.topic && s[0] !== 'tf' ? s[2].split(' · ')[0] : s[2]) + '</small></h2>';
       S.qs.forEach(function (q, i) { if (q.type === s[0]) h += qHTML(i); });
     });
+    if (S.topic) h += '<div class="rbtns" style="margin-top:24px"><button class="btn" data-act="topic" data-id="' + S.id + '">Luyện lại</button><button class="btn dark" data-act="home">Chọn mục khác</button></div>';
     h += '</main><aside class="palette"><h4>Danh sách câu</h4><div class="pgrid" id="pal">';
     S.qs.forEach(function (q, i) { h += '<a href="#q' + i + '" id="p' + i + '">' + (i + 1) + '</a>'; });
     h += '</div><div class="pcount" id="pcount"></div></aside></div>';
@@ -210,8 +236,12 @@
     p.className = C.isAnswered(S.qs[i], S.answers[i]) ? 'done' : '';
   }
   function counter() {
-    var n = 0; S.qs.forEach(function (q, i) { if (C.isAnswered(q, S.answers[i])) n++; });
-    var el = $('#pcount'); if (el) el.textContent = 'Đã làm ' + n + '/' + S.qs.length + ' câu';
+    var n = 0, chk = 0, ok = 0;
+    S.qs.forEach(function (q, i) {
+      if (C.isAnswered(q, S.answers[i])) n++;
+      if (S.topic && S.checked[i]) { chk++; if (C.scoreQuestion(q, S.answers[i]) === (q.type === 'tf' ? 1 : 0.25)) ok++; }
+    });
+    var el = $('#pcount'); if (el) el.textContent = 'Đã làm ' + n + '/' + S.qs.length + ' câu' + (chk ? ' · đúng ' + ok : '');
   }
   function redraw(i) {
     var el = $('#q' + i); if (!el) return;
@@ -236,7 +266,7 @@
     result(sc, used, auto);
   }
   function result(sc, used, auto) {
-    window.scrollTo(0, 0);
+    jump(0);
     var h = '<header class="topbar"><div class="wrap topbar-in"><div>' + logo('Kết quả · ' + C.esc(S.meta.title)) + '</div><div class="tb-right"><button class="link" data-act="home" style="color:#fff">Trang chủ</button></div></div></header>';
     h += '<section class="resultband"><div class="wrap"><div class="big">' + C.fmt(sc.total) + '<small>/10</small></div><div><p style="margin:0">' + (auto ? 'Hết giờ, hệ thống đã tự nộp bài. ' : '') + 'Thời gian làm bài: <b>' + mmss(used) + '</b></p>' +
       '<ul class="parts"><li>Phần I: <b>' + C.fmt(sc.parts.mcq) + '</b>/4,5</li><li>Phần II: <b>' + C.fmt(sc.parts.tf) + '</b>/4</li><li>Phần III: <b>' + C.fmt(sc.parts.short) + '</b>/1,5</li></ul>' +
@@ -257,11 +287,13 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]'); if (!t) return;
     var act = t.getAttribute('data-act'), i = qIndex(t);
-    if (act === 'mode') { pickMode = t.getAttribute('data-v'); var y = window.scrollY; home(); window.scrollTo(0, y); }
+    if (act === 'mode') { pickMode = t.getAttribute('data-v'); var y = window.scrollY; home(); jump(y); }
     else if (act === 'start') {
       start(t.getAttribute('data-id'), newSeed(), pickMode);
     }
     else if (act === 'clear') { if (confirm('Xóa toàn bộ lịch sử làm bài?')) { saveHistory([]); home(); } }
+    else if (act === 'topic') startTopic(t.getAttribute('data-id'));
+    else if (act === 'home' && S && S.topic) leaveTopic();
     else if (act === 'home') { if (!S || S.done || confirm('Thoát và bỏ bài đang làm?')) home(); }
     else if (act === 'submit') submit(false);
     else if (act === 'again') { var same = t.getAttribute('data-same') === '1'; start(S.id, same ? S.seed : newSeed(), S.mode); }
@@ -275,7 +307,7 @@
       a[parseInt(t.getAttribute('data-k'), 10)] = t.getAttribute('data-v') === '1';
       S.answers[i] = a; redraw(i); paint(i); counter();
     }
-    else if (act === 'check' && i >= 0) { S.checked[i] = true; redraw(i); }
+    else if (act === 'check' && i >= 0) { S.checked[i] = true; redraw(i); counter(); }
     else if (act === 'login') { B.signIn().catch(function (err) { var c = (err && err.code) || ''; if (c !== 'auth/popup-closed-by-user' && c !== 'auth/cancelled-popup-request') alert('Không đăng nhập được (' + (c || 'lỗi mạng') + '). Hãy thử lại.'); }); }
     else if (act === 'logout') { B.signOut(); }
     else if (act === 'editnick') { if (U) askNick(); }
