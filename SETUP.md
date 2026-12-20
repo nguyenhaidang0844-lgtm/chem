@@ -37,6 +37,7 @@ Các giá trị này không phải bí mật. Việc ai được đọc hoặc g
 - Đăng nhập Google, lần đầu chọn **biệt danh** (2 – 20 ký tự). Chỉ biệt danh và điểm hiện công khai, không lộ tên thật hay email.
 - Chỉ tính chế độ **Thi thử**. Mỗi người mỗi đề giữ **điểm cao nhất**; bằng điểm thì ai làm nhanh hơn xếp trên.
 - Bài làm dưới 1 phút không được tính.
+- **Top 5 chăm học** (trang chính): collection `study`, tổng giây học của mỗi người. Chỉ tính khi tab đang hiện và có thao tác trong 3 phút gần nhất, không tính trang chính (`js/gate.js`). Mục này tự ẩn khi chưa có dữ liệu hoặc rules chưa được Publish.
 - Tab **Tổng**: cộng điểm cao nhất của các đề đã làm. Mỗi bảng hiện top 20.
 
 ## Giới hạn cần biết

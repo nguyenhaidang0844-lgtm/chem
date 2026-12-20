@@ -49,6 +49,24 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Giờ học (bảng Chăm học): ai cũng xem được; mỗi lần ghi chỉ được cộng tối đa bằng thời gian thực đã trôi qua
+    function validStudy(uid) {
+      let d = request.resource.data;
+      return request.auth != null && request.auth.uid == uid
+        && d.keys().hasOnly(['name', 'sec', 'at'])
+        && validName(d.name)
+        && d.sec is int && d.sec >= 0
+        && d.at == request.time;
+    }
+    match /study/{uid} {
+      allow read: if true;
+      allow create: if validStudy(uid) && request.resource.data.sec <= 600;
+      allow update: if validStudy(uid)
+        && request.resource.data.sec >= resource.data.sec
+        && request.resource.data.sec - resource.data.sec <= (request.time - resource.data.at).seconds() + 5;
+      allow delete: if false;
+    }
+
     // Bảng xếp hạng: ai cũng xem được; chỉ ghi khi điểm mới tốt hơn (hoặc bằng điểm nhưng nhanh hơn)
     match /scores/{id} {
       allow read: if true;

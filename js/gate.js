@@ -131,3 +131,43 @@
   B.onChange(function (u) { ready = true; U = u; if (doc.body) render(); else doc.addEventListener('DOMContentLoaded', render); });
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })(window, document);
+
+/* Đếm giờ học cho bảng Chăm học: chỉ tính khi đã qua cổng, tab đang hiện và có thao tác trong 3 phút gần nhất.
+   Trang chính không tính. Giờ chưa gửi nằm trong localStorage, gửi lên mỗi 2 phút và khi mở trang. */
+(function (g, doc) {
+  'use strict';
+  var B = g.Backend;
+  if (!B || !B.enabled || !B.addStudy) return;
+  var TICK = 10, IDLE = 180, SEND = 120, MIN = 30;
+  var home = /(^|\/)(index\.html)?$/.test(location.pathname), last = Date.now(), prev = Date.now(), sent = Date.now(), sending = null;
+
+  function me() { var u = B.user(), i = u && u.info; return i && i.fullName && i.className && i.school && i.phone && u.name ? u : null; }
+  function key(u) { return 'chem.study.v1.' + u.uid; }
+  function get(u) { try { return Math.max(0, +localStorage.getItem(key(u)) || 0); } catch (e) { return 0; } }
+  function put(u, v) { try { localStorage.setItem(key(u), String(Math.max(0, v))); } catch (e) { /* bỏ qua */ } }
+
+  // Gửi giờ đang chờ; luôn trả về promise thành công
+  function flush() {
+    var u = me(), sec = u ? get(u) : 0;
+    if (sending) return sending;
+    if (sec < MIN) return Promise.resolve();
+    sent = Date.now();
+    sending = B.addStudy(sec).then(function () { put(u, get(u) - sec); }, function (e) {
+      // Máy chủ từ chối (học cùng lúc trên hai máy, lệch đồng hồ): giảm dần để lần sau ghi được. Mất mạng thì giữ nguyên.
+      if (e && e.code === 'permission-denied') put(u, Math.floor(get(u) / 2));
+    }).then(function () { sending = null; });
+    return sending;
+  }
+  ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(function (t) {
+    g.addEventListener(t, function () { last = Date.now(); }, { passive: true, capture: true });
+  });
+  if (!home) setInterval(function () {
+    var now = Date.now(), d = Math.round((now - prev) / 1000), u = me(); prev = now;
+    if (!u || doc.hidden || now - last > IDLE * 1000) return;
+    put(u, get(u) + Math.min(d, TICK * 2)); // máy ngủ dậy thì không cộng cả quãng ngủ
+    if (now - sent >= SEND * 1000) flush();
+  }, TICK * 1000);
+  var first = true;
+  B.onChange(function () { if (first && me()) { first = false; flush(); } });
+  g.ChemStudy = { flush: flush };
+})(window, document);

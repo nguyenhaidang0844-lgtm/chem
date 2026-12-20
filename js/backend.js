@@ -1,7 +1,8 @@
 /* Đăng nhập Google + bảng xếp hạng bằng Firebase (Auth + Firestore), nạp SDK từ CDN khi cần.
    Dữ liệu:  profiles/{uid} = { name }
              users/{uid} = { fullName, className, school, phone, email, at }  (thông tin bắt buộc, riêng tư)
-             scores/{uid}_{examId} = { uid, name, examId, score, time, at }  (điểm cao nhất mỗi người mỗi đề) */
+             scores/{uid}_{examId} = { uid, name, examId, score, time, at }  (điểm cao nhất mỗi người mỗi đề)
+             study/{uid} = { name, sec, at }  (tổng số giây học, cho bảng Chăm học) */
 (function (g) {
   'use strict';
   var cfg = g.CHEM_FIREBASE;
@@ -51,7 +52,7 @@
         return F.getDocs(F.query(F.collection(fb.db, 'scores'), F.where('uid', '==', uid)));
       }).then(function (snap) {
         return Promise.all(snap.docs.map(function (d) { var x = d.data(); x.name = name; x.at = F.serverTimestamp(); return F.setDoc(d.ref, x); }));
-      }).then(function () { user.name = name; cache = {}; emit(); });
+      }).then(function () { user.name = name; cache = {}; Backend.addStudy(0).catch(function () { /* lần ghi giờ sau sẽ cập nhật tên */ }); emit(); });
     },
     // Hồ sơ học sinh (bắt buộc trước khi dùng web), chỉ chủ tài khoản và quản trị viên xem được
     saveInfo: function (info) {
@@ -70,6 +71,23 @@
         if (old && !(score > old.score || (score === old.score && time < old.time))) return { saved: false, best: old.score };
         return F.setDoc(ref, { uid: user.uid, name: user.name, examId: examId, score: score, time: time, at: F.serverTimestamp() }).then(function () { cache = {}; return { saved: true, best: score, first: !old }; });
       });
+    },
+    // Cộng thêm số giây học. Không cộng quá thời gian thực đã trôi qua từ lần ghi trước (firestore.rules cũng chặn như vậy).
+    addStudy: function (sec) {
+      var F = fb.F, ref = F.doc(fb.db, 'study', user.uid), name = user.name;
+      return F.getDoc(ref).then(function (s) {
+        var old = s.exists() ? s.data() : null;
+        if (!old && !sec) return;
+        var max = old ? Math.max(0, Math.floor((Date.now() - old.at.toMillis()) / 1000)) : 600;
+        return F.setDoc(ref, { name: name, sec: (old ? old.sec : 0) + Math.min(Math.floor(sec), max), at: F.serverTimestamp() });
+      });
+    },
+    // Những người học lâu nhất: [{ uid, name, sec }]
+    studyBoard: function (n) {
+      return load().then(function () {
+        var F = fb.F;
+        return F.getDocs(F.query(F.collection(fb.db, 'study'), F.orderBy('sec', 'desc'), F.limit(n)));
+      }).then(function (snap) { return snap.docs.map(function (d) { var x = d.data(); return { uid: d.id, name: x.name, sec: x.sec }; }); });
     },
     // Bảng xếp hạng: examId hoặc 'total'. Sắp xếp phía trình duyệt để không cần tạo chỉ mục Firestore.
     board: function (examId) {
