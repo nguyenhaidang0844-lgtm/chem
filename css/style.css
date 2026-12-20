@@ -85,6 +85,14 @@ sub, sup { line-height: 0; }
 .phan .sec-sub { margin: 4px 0 14px; }
 .muc-title { margin: 22px 0 0; font-size: 1rem; font-weight: 900; color: var(--burg-700); scroll-margin-top: 80px; }
 .muc-title + .sec-sub { margin: 4px 0 14px; }
+.moi-choi { display: flex; align-items: center; gap: 22px; background: var(--pink-300); border: 2px solid var(--burg-900); box-shadow: 6px 6px 0 var(--burg-700); padding: 14px 20px; margin: 0 0 26px; color: var(--burg-900); text-decoration: none; }
+.moi-choi .hinh { display: flex; gap: 4px; flex: none; }
+.moi-choi .quai { width: 60px; height: 60px; }
+.moi-choi .chu { flex: 1; line-height: 1.5; font-size: .95rem; }
+.moi-choi .chu b { display: block; font-size: 1.2rem; font-weight: 900; line-height: 1.35; }
+.quai-nho { position: absolute; top: 14px; right: 16px; width: 72px; }
+.quai-nho .quai { display: block; width: 100%; height: auto; }
+.hai-nut { display: flex; gap: 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin: 8px 0 12px; }
 .card { position: relative; background: var(--card); border: 2px solid var(--burg-900); box-shadow: var(--hard); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
 .card .no { font: 400 2.6rem/1 var(--pixel); color: var(--pink-500); -webkit-text-stroke: 1.5px var(--burg-900); }
@@ -210,6 +218,9 @@ table.rank tr.me td { background: var(--pink-100); font-weight: 700; }
   .tfrow { flex-direction: column; align-items: stretch; }
   .tfbtns { justify-content: flex-end; }
   .grid { grid-template-columns: 1fr; }
+  .moi-choi { flex-wrap: wrap; gap: 12px; }
+  .moi-choi .chu { flex-basis: 100%; }
+  .moi-choi .quai { width: 52px; height: 52px; }
   .card.mix { display: flex; }
   .card.mix .no { flex-direction: row; align-items: center; }
   .card.mix .cardfoot { flex-direction: row; align-items: center; text-align: left; border-top: 2px dashed var(--burg-600); padding-top: 12px; margin-top: 10px; }

@@ -24,4 +24,14 @@ T.list.forEach(function (t) {
     });
   }
 });
+// Lời giải nhắc "A sai…" thì phương án phải giữ nguyên thứ tự (mọi đề)
+var giu = 0;
+C.Exams.list().filter(function (e) { return !e.blend; }).forEach(function (e) {
+  var goc = C.Exams.parts(e.id).mcq;
+  C.build(e.id, 7).filter(function (q) { return q.type === 'mcq'; }).forEach(function (q, i) {
+    if (typeof goc[i] === 'function' || !C.nhacChuCai(q.explain)) return;
+    giu++; assert.strictEqual(q.options.join('|'), goc[i].options.join('|'), e.id + ' câu ' + (i + 1));
+  });
+});
+assert(giu > 40);
 console.log('OK: ' + T.list.filter(function (t) { return !t.gom; }).map(function (t) { return t.id + ' ' + t.q.length; }).join(', ') + '; ' + T.list.filter(function (t) { return t.gom; }).map(function (t) { return t.id + ' ' + t.q.length; }).join(', '));

@@ -106,10 +106,12 @@
     return [[n('m'), 'trắc nghiệm'], [n('t'), 'đúng/sai'], [n('s'), 'trả lời ngắn']].filter(function (x) { return x[0]; }).map(function (x) { return x[0] + ' ' + x[1]; }).join(' · ');
   }
   function topicsHTML() {
-    var h = '<h4 class="muc-title" id="muc-nho">Ôn theo mục nhỏ</h4><p class="sec-sub">Câu của Đề 21 – 29 xếp lại theo từng bài. Không giới hạn giờ, đáp án và lời giải hiện ngay; thứ tự câu và phương án xáo mỗi lần.</p><div class="grid">';
+    var SQ = g.SanQuai, h = '<h4 class="muc-title" id="muc-nho">Ôn theo mục nhỏ</h4><p class="sec-sub">Câu của Đề 21 – 29 xếp lại theo từng bài. Không giới hạn giờ, đáp án và lời giải hiện ngay; thứ tự câu và phương án xáo mỗi lần.</p>';
+    if (SQ) h += '<a class="moi-choi" href="hoa-san-quai.html"><span class="hinh">' + ['ester', 'peptide', 'polymer', 'pin'].map(SQ.hinh).join('') + '</span><span class="chu"><b>Săn quái Hóa 12</b>Mỗi mục dưới đây là một con quái. Học mẹo nhớ, tập cách làm từng dạng, rồi đánh bằng chính những câu này.</span><span class="btn">Chơi</span></a>';
+    h += '<div class="grid">';
     TP.list.forEach(function (t, i) {
-      h += '<div class="card"><div class="no">' + two(i + 1) + '</div><div class="chap">' + C.esc(t.chap) + '</div><h3>' + C.esc(t.name) + '</h3><p>' + C.esc(t.desc) + '</p>' +
-        '<div class="cardfoot"><span>' + topicFoot(t) + '</span><button class="btn" data-act="topic" data-id="' + t.id + '">Luyện</button></div></div>';
+      h += '<div class="card">' + (SQ && !t.gom ? '<span class="quai-nho">' + SQ.hinh(t.id) + '</span>' : '') + '<div class="no">' + two(i + 1) + '</div><div class="chap">' + C.esc(t.chap) + '</div><h3>' + C.esc(t.name) + '</h3><p>' + C.esc(t.desc) + '</p>' +
+        '<div class="cardfoot"><span>' + topicFoot(t) + '</span><span class="hai-nut">' + (SQ && !t.gom ? '<a class="btn" href="hoa-san-quai.html#' + t.id + '">Săn quái</a>' : '') + '<button class="btn' + (SQ && !t.gom ? ' dark' : '') + '" data-act="topic" data-id="' + t.id + '">Luyện</button></span></div></div>';
     });
     return h + '</div><h4 class="muc-title">Làm cả đề</h4><p class="sec-sub">Mỗi đề 28 câu, theo chế độ đã chọn ở trên.</p>';
   }

@@ -78,12 +78,14 @@
   // Dấu vết để tránh chọn hai câu cùng dạng trong một đề trộn (số liệu được che đi)
   function signature(o) { return String(o.text).replace(/[\d,.]+/g, '#').replace(/\s+/g, ' ').slice(0, 70); }
 
+  // Lời giải có nhắc chữ cái phương án ("A sai: …", "B và C là …") thì không được xáo, kẻo chữ cái chỉ nhầm phương án khác
+  function nhacChuCai(t) { t = String(t || ''); return /(^|[\s(,;:])[ABD](?=[\s:,.;)–]|$)/m.test(t) || /(^|[\s(,;])C (đúng|sai|là)|^C:/m.test(t); }
   // Gắn loại câu và xáo phương án (trừ câu cần giữ thứ tự)
   function finish(o, kind, r) {
     o.type = kind;
     if (kind === 'mcq') {
       var idx = o.options.map(function (_, i) { return i; });
-      var fixed = o.fixed || o.options.every(function (t) { return /^[\d.,\s%]/.test(String(t)); });
+      var fixed = o.fixed || nhacChuCai(o.explain) || o.options.every(function (t) { return /^[\d.,\s%]/.test(String(t)); });
       if (!fixed) idx = r.shuffle(idx);
       o.correct = idx.indexOf(o.answer);
       o.options = idx.map(function (i) { return o.options[i]; });
@@ -168,7 +170,7 @@
 
   g.Chem = {
     makeRng: makeRng, round: round, fmt: fmt, esc: esc, chem: chem,
-    Exams: Exams, build: build, buildCodes: buildCodes, scoreQuestion: scoreQuestion, scoreExam: scoreExam,
+    Exams: Exams, nhacChuCai: nhacChuCai, build: build, buildCodes: buildCodes, scoreQuestion: scoreQuestion, scoreExam: scoreExam,
     isAnswered: isAnswered, parseNum: parseNum, TF_SCORE: TF_SCORE
   };
 })(window);
