@@ -72,8 +72,29 @@
       rankStatus(r.saved ? (r.first ? 'Đã lưu điểm của bạn lên bảng xếp hạng.' : 'Kỷ lục mới của bạn! Đã cập nhật bảng xếp hạng.') : 'Điểm cao nhất của bạn ở đề này vẫn là ' + C.fmt(r.best) + ', bảng xếp hạng giữ nguyên.');
     }).catch(function () { pending = p; rankStatus('Chưa lưu được điểm. <button class="btn small" data-act="retrysubmit">Thử lại</button>'); });
   }
+  // Gửi điểm tốt nhất mỗi đề trong lịch sử máy này (kể cả bài Luyện tập làm trước khi Luyện tập được tính), mỗi lần đăng nhập một lần
+  var synced = null;
+  function syncHistory() {
+    if (!U || !U.name || synced === U.uid) return;
+    synced = U.uid;
+    var ids = {}, bestBy = {};
+    C.Exams.list().forEach(function (e) { ids[e.id] = 1; });
+    loadHistory().forEach(function (h) {
+      if (!ids[h.id] || typeof h.total !== 'number' || !(h.used >= 60)) return;
+      var t = Math.min(Math.floor(h.used), 2400), b = bestBy[h.id];
+      if (!b || h.total > b.score || (h.total === b.score && t < b.time)) bestBy[h.id] = { score: h.total, time: t };
+    });
+    var keys = Object.keys(bestBy), changed = false;
+    (function next(i) {
+      if (i >= keys.length) { if (changed && $('#rankbox')) renderRanking(); return; }
+      B.submit(keys[i], bestBy[keys[i]].score, bestBy[keys[i]].time)
+        .then(function (r) { if (r.saved) changed = true; }, function () { /* bỏ qua, lần đăng nhập sau thử lại */ })
+        .then(function () { next(i + 1); });
+    })(0);
+  }
   function onAuth(u) {
     U = u;
+    syncHistory();
     var box = $('#authbox'); if (box) box.innerHTML = authHTML();
     if ($('#rankbox')) renderRanking();
     if (U && !U.name) { if (!$('#modal')) askNick(); } else { closeModal(); trySubmit(); }
