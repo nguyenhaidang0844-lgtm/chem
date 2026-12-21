@@ -102,11 +102,12 @@
         if (examId === 'total') {
           var by = {};
           snap.forEach(function (d) { var x = d.data(), r = by[x.uid] || (by[x.uid] = { uid: x.uid, name: x.name, score: 0, time: 0, n: 0 }); r.score += x.score; r.time += x.time; r.n++; r.name = x.name; });
-          rows = Object.keys(by).map(function (k) { by[k].score = Math.round(by[k].score * 100) / 100; return by[k]; });
+          // Điểm trung bình của các đề đã làm (mỗi đề lấy điểm cao nhất), không phải tổng
+          rows = Object.keys(by).map(function (k) { var r = by[k]; r.score = Math.round(r.score / r.n * 100) / 100; r.time = r.time / r.n; return r; });
         } else {
           snap.forEach(function (d) { rows.push(d.data()); });
         }
-        rows.sort(function (a, b) { return b.score - a.score || a.time - b.time; });
+        rows.sort(function (a, b) { return b.score - a.score || (b.n || 0) - (a.n || 0) || a.time - b.time; });
         rows = rows.slice(0, 20);
         cache[examId] = { t: Date.now(), rows: rows };
         return rows;

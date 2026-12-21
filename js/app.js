@@ -25,7 +25,7 @@
   }
   function rankTabs() {
     var h = '<div class="tabs">';
-    [['total', 'Tổng']].concat(C.Exams.list().map(function (e) { return [e.id, 'Đề ' + e.id.replace('de', '')]; })).forEach(function (t) {
+    [['total', 'Trung bình']].concat(C.Exams.list().map(function (e) { return [e.id, 'Đề ' + e.id.replace('de', '')]; })).forEach(function (t) {
       h += '<button class="tab' + (rankTab === t[0] ? ' on' : '') + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>';
     });
     return h + '</div>';
@@ -159,7 +159,7 @@
     });
     h += '</div></section>';
 
-    if (B.enabled) h += '<section class="cream" id="ranking"><div class="wrap"><h2 class="sec-title">Bảng xếp hạng</h2><p class="sec-sub">Điểm cao nhất của mỗi người, chỉ tính chế độ Thi thử. Bằng điểm thì ai làm nhanh hơn xếp trên.</p><div class="panel" id="rankbox"></div></div></section>';
+    if (B.enabled) h += '<section class="cream" id="ranking"><div class="wrap"><h2 class="sec-title">Bảng xếp hạng</h2><p class="sec-sub">Tính cả Thi thử lẫn Luyện tập. Mỗi đề lấy điểm cao nhất của mỗi người; bảng Trung bình lấy điểm trung bình các đề đã làm. Bằng điểm thì ai làm nhiều đề hơn, rồi ai nhanh hơn xếp trên.</p><div class="panel" id="rankbox"></div></div></section>';
 
     h += '<section class="pinkband" id="scoring"><div class="wrap"><h2 class="sec-title">Cách tính điểm</h2><p class="sec-sub">Thang điểm giống đề thi tốt nghiệp THPT.</p><div class="scoregrid">' +
       '<div class="score"><b>4,5</b><h4>Phần I · 18 câu</h4><p>Trắc nghiệm nhiều lựa chọn, 0,25 điểm mỗi câu.</p></div>' +
@@ -272,7 +272,7 @@
     var h = '<header class="topbar"><div class="wrap topbar-in"><div>' + logo('Kết quả · ' + C.esc(S.meta.title)) + '</div><div class="tb-right"><button class="link" data-act="home" style="color:#fff">Trang chủ</button></div></div></header>';
     h += '<section class="resultband"><div class="wrap"><div class="big">' + C.fmt(sc.total) + '<small>/10</small></div><div><p style="margin:0">' + (auto ? 'Hết giờ, hệ thống đã tự nộp bài. ' : '') + 'Thời gian làm bài: <b>' + mmss(used) + '</b></p>' +
       '<ul class="parts"><li>Phần I: <b>' + C.fmt(sc.parts.mcq) + '</b>/4,5</li><li>Phần II: <b>' + C.fmt(sc.parts.tf) + '</b>/4</li><li>Phần III: <b>' + C.fmt(sc.parts.short) + '</b>/1,5</li></ul>' +
-      (B.enabled ? '<p class="rankstatus" id="rankstatus">' + (S.mode !== 'thi' ? 'Chế độ luyện tập không tính vào bảng xếp hạng.' : (used < 60 ? 'Bài làm dưới 1 phút nên không tính vào bảng xếp hạng.' : '')) + '</p>' : '') +
+      (B.enabled ? '<p class="rankstatus" id="rankstatus">' + (used < 60 ? 'Bài làm dưới 1 phút nên không tính vào bảng xếp hạng.' : '') + '</p>' : '') +
       '<div class="rbtns"><button class="btn" data-act="again" data-same="0">Làm đề mới (đổi số)</button><button class="btn ghost" data-act="again" data-same="1">Làm lại đúng đề này</button></div></div></div></section>';
     h += '<div class="wrap" style="padding-bottom:40px"><main id="qs">';
     SECT.forEach(function (s) {
@@ -281,7 +281,7 @@
     });
     h += '</main></div>';
     app.innerHTML = h;
-    if (B.enabled && S.mode === 'thi' && used >= 60) { pending = { examId: S.id, score: sc.total, time: Math.min(used, 2400) }; trySubmit(); }
+    if (B.enabled && used >= 60) { pending = { examId: S.id, score: sc.total, time: Math.min(used, 2400) }; trySubmit(); }
   }
 
   // ---------- Sự kiện ----------
