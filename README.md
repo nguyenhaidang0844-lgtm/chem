@@ -9,6 +9,7 @@ Website ôn tập gồm các môn:
 - **Tiếng Trung nhập môn** (`tieng-trung.html`) — giáo trình 44 chương, 176 bài (từ hai bản PDF giáo trình + vở tập viết, đã kiểm tra và sửa), bài tương tác (nghe, xếp câu, viết pinyin), tập viết chữ Hán theo thứ tự nét, ôn ngắt quãng, XP/chuỗi ngày/tem/huy hiệu, trò chơi.
 - **Đề Sinh cuối kì I** (`sinh-de.html`) — 2 đề THPT chuyên Lê Quý Đôn 2026 – 2027. Xem mục "Đề Sinh cuối kì I và GDQP" bên dưới.
 - **Lịch sử 12** (`lich-su.html`) — đề cương học kì I: 48 trắc nghiệm, 8 đúng/sai, đề thử.
+- **Địa lí 12** (`dia-li.html`) — đề cương cuối học kì I: 54 trắc nghiệm, 9 đúng/sai, 18 trả lời ngắn, đề thử.
 - **Ngữ văn 12** (`ngu-van.html`) — 7 thẻ ôn nhanh: cách trả lời đọc hiểu, lưu ý, khung bài viết so sánh, mẫu mở bài và kết bài. Trang tĩnh, bản in ở `files/ngu-van/`.
 - **Quiz của Quỳnh Anh** (`quynh-anh.html`) — 62 câu trắc nghiệm Lịch sử 12 học kì I, dữ liệu ở `js/qa/data.js` (phương án đầu tiên luôn là đáp án đúng), kiểm thử bằng `node tools/test-qa.js`.
 - **GDQP–AN 12** (`gdqp.html`) — ôn học kì I Bài 4, 5: trắc nghiệm, liên hệ, điền cụm từ, đề thử.
@@ -147,6 +148,9 @@ Ký hiệu công thức: `C4H8O2` tự thành chỉ số dưới; dùng `C_{n}H_
 - **Sinh:** dữ liệu `js/sinh/exams.js` (đề `si1`, `si2`), hình `img/sinh/`, trang `sinh-de.html` dùng chung `js/ly/ly-app.js` với Vật lý qua cấu hình `window.EXAM_PAGE`; `minutes` trong `E.define` đặt thời gian riêng từng đề. Câu hỏi có thể kèm bảng: `tables: [{ head, rows }]` (hiển thị ở `js/render.js`).
 - **GDQP:** dữ liệu `js/gdqp/data.js` (`bank` 40 câu đề cương, `lienhe` tự soạn, `cloze` đoạn điền từ với `[[cụm từ]]`, `notes`), giao diện `js/gdqp/gdqp-app.js`.
 - Cả hai không có bảng xếp hạng. Sau khi sửa chạy `node tools/test-sinh-gdqp.js`.
+
+## Môn Địa lí 12
+- Dữ liệu `js/dia/data.js` (`mcq`, `tf`, `short`, `notes`; đề và đáp án theo đề cương của trường, giải thích soạn thêm), giao diện `js/dia/dia-app.js`. Không có bảng xếp hạng. Đề thử dựa vào thứ tự câu (3 đề song song) nên đừng đổi thứ tự. Sau khi sửa chạy `node tools/test-dia.js`.
 
 ## Môn Lịch sử 12
 - Dữ liệu `js/su/data.js` (`bank`, `tf`, `notes`; đáp án theo đề cương của trường, giải thích soạn thêm), giao diện `js/su/su-app.js`. Không có bảng xếp hạng. Sau khi sửa chạy `node tools/test-su.js`.
