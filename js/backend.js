@@ -115,4 +115,16 @@
     }
   };
   g.Backend = Backend;
+
+  // Google Analytics: đếm lượt truy cập, không gửi tên/email/điện thoại. Bỏ qua khi chạy thử trên máy (localhost).
+  if (cfg && cfg.measurementId && !/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) {
+    g.dataLayer = g.dataLayer || [];
+    g.gtag = function () { g.dataLayer.push(arguments); };
+    g.gtag('js', new Date());
+    g.gtag('config', cfg.measurementId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.measurementId;
+    document.head.appendChild(ga);
+  }
 })(window);
