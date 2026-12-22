@@ -1,9 +1,9 @@
-/* Lịch sử 12 (lich-su.html): luyện theo chuyên đề, câu đúng/sai, đề thử 24 trắc nghiệm + 4 đúng/sai. Dữ liệu ở js/su/data.js.
+/* Lịch sử 12 (lich-su.html): luyện theo chuyên đề, câu đúng/sai, đề thử 24 trắc nghiệm + 4 đúng/sai, đề hardcore (toàn bộ câu, xáo hết). Dữ liệu ở js/su/data.js.
    Dùng js/engine.js (xáo, chấm) và js/render.js (hiển thị câu hỏi). Không có bảng xếp hạng. */
 (function (g) {
   'use strict';
   var C = g.Chem, R = g.Render, D = g.SU12, $ = function (s, el) { return (el || document).querySelector(s); };
-  var app = $('#app'), HKEY = 'su12.history.v1', EXAM_MIN = 50;
+  var app = $('#app'), HKEY = 'su12.history.v1', EXAM_MIN = 50, HARD_MIN = 60;
   var S = null, timer = null;
 
   var SETS = {
@@ -29,6 +29,7 @@
     return { type: 'mcq', text: q.text, options: idx.map(function (i) { return q.options[i]; }), correct: idx.indexOf(q.answer), explain: q.explain };
   }
   function tf(q) { return { type: 'tf', text: q.text, items: q.items, tables: q.tables }; }
+  function tfMix(q, r) { var t = tf(q); t.items = r.shuffle(q.items); return t; }
   function right(q, a) { return C.scoreQuestion(q, a) === (q.type === 'tf' ? 1 : 0.25); }
   function answered(q, a) { return C.isAnswered(q, a); }
 
@@ -52,7 +53,7 @@
     var h = top('Ôn thi HK1', navlink('#luyen', 'Luyện tập') + navlink('#ghinho', 'Ghi nhớ') + navlink('index.html', 'Trang chủ'));
     h += '<section class="hero"><div class="wrap"><div><span class="chip">Chuyên Lê Quý Đôn · 2026 – 2027</span><h1>Ôn thi<br>Lịch sử 12</h1>' +
       '<p class="lead">Toàn bộ đề cương kiểm tra học kì I khối 12: 48 câu trắc nghiệm và 8 câu đúng/sai, đáp án theo đề cương của trường, kèm giải thích ngắn. Luyện từng chuyên đề, rồi làm đề thử.</p>' +
-      '<div class="hero-cta"><button class="btn" data-act="exam">Làm đề thử</button><a class="btn ghost" href="#luyen">Luyện theo chuyên đề</a></div></div>' +
+      '<div class="hero-cta"><button class="btn" data-act="exam">Làm đề thử</button><button class="btn dark" data-act="hard">Đề hardcore</button><a class="btn ghost" href="#luyen">Luyện theo chuyên đề</a></div></div>' +
       '<div class="pixcard"><div class="pixpanel">' + sakura() + '</div><div class="pixcap">Đề thử · 28 câu · ' + EXAM_MIN + ' phút</div>' +
       '<div class="stats"><div class="stat"><b>48</b><span>Trắc nghiệm</span></div><div class="stat"><b>08</b><span>Đúng / Sai</span></div><div class="stat"><b>05</b><span>Phần ôn</span></div></div></div></div></section>';
 
@@ -62,6 +63,7 @@
       h += '<div class="card"><div class="no">' + two(i + 1) + '</div><div class="chap">' + s.title + '</div><h3>' + s.name + '</h3><p>' + s.desc + '</p><div class="cardfoot"><span>' + s.foot + '</span><button class="btn" data-act="set" data-id="' + k + '">Luyện</button></div></div>';
     });
     h += '<div class="card mix"><div class="no"><span class="tag">Trộn ngẫu nhiên</span>07</div><div class="chap">Tổng hợp cả đề cương</div><h3>Đề thử học kì I</h3><p>24 câu trắc nghiệm (6 điểm) và 4 câu đúng/sai (4 điểm), bốc từ đề cương theo tỉ lệ từng chuyên đề; mỗi lần làm là một đề khác. Đề cương chỉ ghi Phần II 4 điểm, 4 câu; số câu Phần I và thời gian là phỏng theo đề THPT.</p><div class="cardfoot"><span>' + EXAM_MIN + ' phút · 10 điểm</span><button class="btn" data-act="exam">Làm bài</button></div></div>';
+    h += '<div class="card mix"><div class="no"><span class="tag">Xáo hết</span>08</div><div class="chap">Không chừa câu nào</div><h3>Đề hardcore</h3><p>Đủ ' + D.bank.length + ' câu trắc nghiệm và ' + D.tf.length + ' câu đúng/sai của đề cương trong một đề. Hai dạng nằm lẫn vào nhau, đảo thứ tự câu, đảo đáp án A B C D và đảo cả các ý đúng/sai. Nộp bài mới biết đáp án; tổng 20 điểm, quy về thang 10.</p><div class="cardfoot"><span>' + HARD_MIN + ' phút · ' + (D.bank.length + D.tf.length) + ' câu</span><button class="btn" data-act="hard">Làm bài</button></div></div>';
     h += '</div></div></section>';
 
     h += '<section class="cream" id="ghinho"><div class="wrap"><h2 class="sec-title">Mốc cần nhớ</h2><p class="sec-sub">Tóm tắt soạn thêm theo nội dung đề cương, dùng để ôn nhanh trước khi làm bài.</p><div class="grid">';
@@ -70,16 +72,16 @@
 
     h += '<section class="cream"><div class="wrap"><div class="panel"><div class="histhead"><h2 class="sec-title" style="font-size:1.2rem">Lịch sử đề thử</h2>' + (hist.length ? '<button class="link" data-act="clear">Xóa lịch sử</button>' : '') + '</div>';
     if (!hist.length) h += '<p class="muted" style="margin:0">Chưa làm đề thử nào.</p>';
-    else h += '<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Trắc nghiệm</th><th>Đúng/sai</th><th>Điểm</th></tr></thead><tbody>' + hist.slice(0, 15).map(function (x) {
-      return '<tr><td>' + C.esc(x.date) + '</td><td>' + x.mc + '/24 câu</td><td>' + C.fmt(x.ds) + '/4 đ</td><td><b>' + C.fmt(x.total) + '</b>/10</td></tr>';
+    else h += '<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Đề</th><th>Trắc nghiệm</th><th>Đúng/sai</th><th>Điểm</th></tr></thead><tbody>' + hist.slice(0, 15).map(function (x) {
+      return '<tr><td>' + C.esc(x.date) + '</td><td>' + (x.hard ? 'Hardcore' : 'Đề thử') + '</td><td>' + x.mc + '/' + (x.hard ? D.bank.length : 24) + ' câu</td><td>' + C.fmt(x.ds) + '/' + (x.hard ? D.tf.length : 4) + ' đ</td><td><b>' + C.fmt(x.total) + '</b>/10</td></tr>';
     }).join('') + '</tbody></table></div>';
     h += '</div></div></section><footer class="foot"><div class="wrap"><span><b>Lịch sử 12</b> · Ôn tập học kì I</span><span>Đáp án theo đề cương của trường; phần giải thích được soạn thêm, hãy đối chiếu với SGK khi cần.</span></div></footer>';
     app.innerHTML = h;
   }
 
   // ---------- Làm bài ----------
-  function begin(title, qs, exam) {
-    S = { title: title, qs: qs, exam: exam, ans: {}, checked: {}, t0: Date.now(), done: false };
+  function begin(title, qs, exam, hard) {
+    S = { title: title, qs: qs, exam: exam, hard: !!hard, min: hard ? HARD_MIN : EXAM_MIN, ans: {}, checked: {}, t0: Date.now(), done: false };
     stop(); draw();
     if (exam) timer = setInterval(tick, 1000);
   }
@@ -96,8 +98,13 @@
     var qs = pick.map(function (q) { return mcq(q, r); }).concat(ds.map(tf));
     begin('Đề thử', qs, true);
   }
+  // Hardcore: mọi câu trong đề cương, trộn lẫn hai dạng, xáo câu + phương án + ý đúng/sai
+  function startHard() {
+    var r = rng();
+    begin('Đề hardcore', r.shuffle(D.bank.map(function (q) { return mcq(q, r); }).concat(D.tf.map(function (q) { return tfMix(q, r); }))), true, true);
+  }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function left() { return EXAM_MIN * 60 - Math.floor((Date.now() - S.t0) / 1000); }
+  function left() { return S.min * 60 - Math.floor((Date.now() - S.t0) / 1000); }
   function tick() { var el = $('#clock'), l = left(); if (el) { el.textContent = mmss(l); el.classList.toggle('warn', l <= 300); } if (l <= 0) submit(true); }
 
   function qHTML(i) {
@@ -108,8 +115,9 @@
   function list() {
     var h = '', k = S.qs.filter(function (q) { return q.type === 'mcq'; }).length;
     S.qs.forEach(function (q, i) {
-      if (S.exam && i === 0) h += '<h2 class="sect">Phần I. Trắc nghiệm<small>24 câu · 0,25 điểm/câu</small></h2>';
-      if (S.exam && i === k) h += '<h2 class="sect">Phần II. Trắc nghiệm đúng/sai<small>Đúng 1 ý: 0,1 · 2 ý: 0,25 · 3 ý: 0,5 · 4 ý: 1,0 điểm</small></h2>';
+      if (S.hard && i === 0) h += '<h2 class="sect">Toàn bộ đề cương, xáo trộn<small>Trắc nghiệm 0,25 điểm/câu · Đúng/sai: 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1,0 điểm · tổng 20, quy về 10</small></h2>';
+      if (S.exam && !S.hard && i === 0) h += '<h2 class="sect">Phần I. Trắc nghiệm<small>24 câu · 0,25 điểm/câu</small></h2>';
+      if (S.exam && !S.hard && i === k) h += '<h2 class="sect">Phần II. Trắc nghiệm đúng/sai<small>Đúng 1 ý: 0,1 · 2 ý: 0,25 · 3 ý: 0,5 · 4 ý: 1,0 điểm</small></h2>';
       h += qHTML(i);
     });
     return h;
@@ -139,14 +147,14 @@
       if (!confirm(l ? 'Bạn còn ' + l + ' câu chưa làm. Vẫn nộp bài?' : 'Nộp bài ngay bây giờ?')) return;
     }
     stop(); S.done = true;
-    var mc = 0, ds = 0, used = Math.min(EXAM_MIN * 60, Math.floor((Date.now() - S.t0) / 1000));
+    var mc = 0, ds = 0, used = Math.min(S.min * 60, Math.floor((Date.now() - S.t0) / 1000));
     S.qs.forEach(function (q, i) { if (q.type === 'tf') ds += C.scoreQuestion(q, S.ans[i]); else if (right(q, S.ans[i])) mc++; });
-    var total = Math.round((mc * 0.25 + ds) * 100) / 100, d = new Date(), hist = load();
-    hist.unshift({ date: two(d.getDate()) + '/' + two(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()), mc: mc, ds: ds, total: total });
+    var total = Math.round((mc * 0.25 + ds) / (S.hard ? 2 : 1) * 100) / 100, d = new Date(), hist = load();
+    hist.unshift({ date: two(d.getDate()) + '/' + two(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + two(d.getHours()) + ':' + two(d.getMinutes()), mc: mc, ds: ds, total: total, hard: S.hard });
     save(hist); window.scrollTo(0, 0);
     app.innerHTML = top('Kết quả', '<button class="link" data-act="home" style="color:#fff">Về trang Lịch sử</button>') +
       '<section class="resultband"><div class="wrap"><div class="big">' + C.fmt(total) + '<small>/10</small></div><div><p style="margin:0">' + (auto ? 'Hết giờ, hệ thống đã tự nộp bài. ' : '') + 'Thời gian làm bài: <b>' + mmss(used) + '</b></p>' +
-      '<ul class="parts"><li>Trắc nghiệm: <b>' + mc + '</b>/24 câu</li><li>Đúng/sai: <b>' + C.fmt(ds) + '</b>/4 điểm</li></ul><div class="rbtns"><button class="btn" data-act="exam">Làm đề khác</button></div></div></div></section>' +
+      '<ul class="parts"><li>Trắc nghiệm: <b>' + mc + '</b>/' + (S.hard ? D.bank.length : 24) + ' câu</li><li>Đúng/sai: <b>' + C.fmt(ds) + '</b>/' + (S.hard ? D.tf.length : 4) + ' điểm</li></ul><div class="rbtns"><button class="btn" data-act="' + (S.hard ? 'hard' : 'exam') + '">' + (S.hard ? 'Xáo lại, làm tiếp' : 'Làm đề khác') + '</button></div></div></div></section>' +
       '<div class="wrap" style="padding-bottom:40px"><main id="qs">' + list() + '</main></div>';
   }
 
@@ -159,6 +167,7 @@
     if (act === 'set') startSet(t.getAttribute('data-id'));
     else if (act === 'again') startSet(S.set);
     else if (act === 'exam') startExam();
+    else if (act === 'hard') startHard();
     else if (act === 'home') { if (!busy() || confirm('Thoát và bỏ bài đang làm?')) home(); }
     else if (act === 'submit') submit(false);
     else if (act === 'clear') { if (confirm('Xóa toàn bộ lịch sử đề thử?')) { save([]); home(); } }
