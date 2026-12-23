@@ -6,7 +6,7 @@
   var app = $('#app');
   var P = g.EXAM_PAGE || {
     key: 'ly12.history.v1', short: 'Lý 12', h1: 'Ôn thi<br>Vật lý 12', chip: 'Chương 1 · Vật lí nhiệt · Chương 2 · Khí lí tưởng',
-    lead: 'Các đề ôn luyện tự soạn theo cấu trúc đề kiểm tra học kì I: Vật lí nhiệt và Khí lí tưởng. Làm bài trực tuyến có lời giải chi tiết ngay sau khi nộp, hoặc tải bản Word để in. <a href="vat-ly-de-cuong.html" style="color:inherit;font-weight:700">Xem đề cương ôn tập cuối kì I của trường →</a>',
+    lead: 'Các đề ôn luyện tự soạn theo cấu trúc đề kiểm tra học kì I: Vật lí nhiệt và Khí lí tưởng. Làm bài trực tuyến có lời giải chi tiết ngay sau khi nộp, hoặc tải bản Word để in. <a href="vat-ly-de-cuong.html" style="color:inherit;font-weight:700">Xem đề cương ôn tập cuối kì I của trường →</a> <a href="vat-ly-de-on.html" style="color:inherit;font-weight:700">Làm 2 đề ôn thầy cô phát&nbsp;→</a>',
     minutes: 45, mins: '45 phút', foot: 'Vật lí nhiệt · Khí lí tưởng · Ôn thi HK1'
   };
   var HKEY = P.key;
