@@ -19,13 +19,13 @@ load('js/render.js');
 var C = ctx.Chem, R = ctx.Render, list = C.Exams.list();
 assert(list.length > 0, 'không có đề nào');
 assert.strictEqual(list.length, files.length, 'số define (' + list.length + ') khác số file lyN.js (' + files.length + ')');
-var html = fs.readFileSync(path.join(ROOT, 'vat-ly.html'), 'utf8');
+var w = {}; w.window = w; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/chung/ds.js'), 'utf8'), w); var nap = w.MON.lay('ly').file;
 var bad = 0;
 function fail(m) { bad++; console.log('  - ' + m); }
 
 list.forEach(function (m) {
   var n = parseInt(m.id.replace('ly', ''), 10), msg0 = bad;
-  if (html.indexOf('js/ly/exams/' + m.id + '.js') < 0) fail('vat-ly.html chưa nạp ' + m.id + '.js');
+  if (nap.indexOf('js/ly/exams/' + m.id + '.js') < 0) fail('js/chung/ds.js chưa nạp ' + m.id + '.js');
   if (m.docx && !fs.existsSync(path.join(ROOT, m.docx))) fail('thiếu file Word ' + m.docx);
   [1, 7, 123456].forEach(function (seed) {
     var qs = C.build(m.id, seed), cnt = { mcq: 0, tf: 0, short: 0 };

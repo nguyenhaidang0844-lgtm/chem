@@ -3,7 +3,7 @@
 var fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 var ROOT = path.join(__dirname, '..'), ctx = {};
 ctx.window = ctx; vm.createContext(ctx);
-fs.readFileSync(path.join(ROOT, 'hoa-san-quai.html'), 'utf8').match(/js\/[\w\/-]+\.js/g).filter(function (f) { return !/firebase|backend|gate|choi|quai\.js/.test(f); })
+fs.readFileSync(path.join(ROOT, 'hoa-san-quai.html'), 'utf8').match(/js\/[\w\/-]+\.js/g).filter(function (f) { return !/firebase|backend|gate|den\.js|hinh|choi|quai\.js/.test(f); })
   .forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); });
 var C = ctx.Chem, SQ = ctx.SanQuai, KIND = { m: 'mcq', t: 'tf', s: 'short' }, loi = [];
 function cau(ma) { var c = /^(\d+)([mts])(\d+)$/.exec(ma); assert(c, 'mã câu ' + ma); var q = C.Exams.parts('de' + c[1])[KIND[c[2]]][c[3] - 1]; assert(q, 'không có câu ' + ma); return q; }

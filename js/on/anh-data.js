@@ -1,4 +1,4 @@
-/* Câu tự kiểm tra của trang ôn nhanh Tiếng Anh 12 (tieng-anh.html). Câu tự soạn, không lấy từ sách hay đề.
+/* Câu tự kiểm tra của trang ôn nhanh Tiếng Anh 12 (tieng-anh-on-nhanh.html) và trang môn tieng-anh.html. Câu tự soạn, không lấy từ sách hay đề.
    Mỗi khóa ứng với một ô data-quiz trong trang. correct = vị trí phương án đúng (0–3).
    [[...]] là phần gạch chân. Đừng viết chữ liền số (kiểu V3): js/engine.js sẽ biến thành chỉ số dưới. */
 window.ONNHANH = {

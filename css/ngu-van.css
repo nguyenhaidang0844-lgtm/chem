@@ -1,23 +1,23 @@
 /* Ngữ văn 12 (ngu-van.html). Dùng chung biến màu, nút với css/style.css */
-.nv-hero .wrap { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 44px; }
-.nv-hero h1 { margin-top: 0; line-height: 1.18; }
+.nv-hero .wrap { align-items: center; padding-top: 22px; padding-bottom: 0 }
+.nv-hero h1 { margin-top: 0 }
 .nv-phan { margin-top: 56px; }
 .nv-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-.nv-nav a { border: 2px solid var(--burg-900); background: #fff; color: var(--burg-800); padding: 8px 12px; font-size: .86rem; font-weight: 700; text-decoration: none; }
-.nv-nav a:hover { background: var(--pink-300); }
-.nv-the { background: var(--card); border: 2px solid var(--burg-900); box-shadow: var(--hard); margin-bottom: 28px; }
-.nv-the > h2 { display: flex; align-items: center; gap: 12px; background: var(--burg-700); color: #fff; font-size: 1.15rem; font-weight: 800; line-height: 1.3; letter-spacing: 0; padding: 10px 18px; }
-.nv-the > h2 span { font: 400 1.3rem/1 var(--pixel); color: var(--pink-500); }
-.nv-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; padding: 20px 18px 6px; }
+.nv-nav a { display: flex; align-items: center; min-height: 44px; border-bottom: 3px solid var(--hong2); color: var(--do); padding: 6px 12px; font-size: 16px; font-weight: 600; text-decoration: none }
+.nv-nav a:hover { background: var(--hong); }
+.nv-the { margin-bottom: 40px }
+.nv-the > h2 { display: flex; align-items: baseline; gap: 12px; padding: 0 0 8px; border-bottom: 3px solid var(--ke); font-size: 38px; line-height: 1.05 }
+.nv-the > h2 span { font: 700 38px/1 var(--to); color: var(--in) }
+.nv-cot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; padding: 18px 0 0 }
 .nv-cot > div { min-width: 0; }
 .nv-o { margin-bottom: 20px; }
-.nv-o h3 { font-size: .95rem; font-weight: 800; line-height: 1.35; letter-spacing: 0; color: var(--burg-700); margin-bottom: 6px; }
+.nv-o h3 { font-size: 1.47rem; font-weight: 700; line-height: 1.1; color: var(--do); margin-bottom: 6px; }
 .nv-o p { margin: 0 0 6px; }
-.nv-o .nv-ct { background: var(--pink-100); padding: 8px 12px; margin-bottom: 8px; }
+.nv-o .nv-ct { background: var(--hong2); padding: 8px 12px; margin-bottom: 8px; }
 .nv-o ul { margin: 0 0 6px; padding: 0; list-style: none; }
 .nv-o li { position: relative; padding-left: 20px; margin-bottom: 6px; }
-.nv-o li::before { position: absolute; left: 4px; font-weight: 900; }
-.nv-nhac li::before { content: "!"; color: var(--bad); }
+.nv-o li::before { position: absolute; left: 4px; font-weight: 600; }
+.nv-nhac li::before { content: "!"; color: var(--sai); }
 .nv-cham li::before { content: "•"; }
-@media (max-width: 760px) { .nv-cot { grid-template-columns: 1fr; padding: 16px 14px 2px; } }
-@media print { .topbar, .hero, .nv-nav, .foot { display: none; } .nv-the { box-shadow: none; break-inside: avoid; } }
+@media (max-width: 760px) { .nv-cot { grid-template-columns: 1fr; padding: 14px 0 0; } }
+@media print { .topbar, .hero, .nv-nav, .foot { display: none; } .nv-the { break-inside: avoid; } }

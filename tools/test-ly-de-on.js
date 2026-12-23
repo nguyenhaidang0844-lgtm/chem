@@ -48,7 +48,7 @@ near(1.2 / (1 + 200 / 80e-4 / 1e5), parseFloat(opt('do3', 18).replace(',', '.'))
 near(300 * 60 / 48 - 273, 102, 1e-9, 'đề 3 đúng/sai 3c'); near((60 - 45 - 12) * 9.8, 29.4, 1e-9, 'đề 3 đúng/sai 3d');
 // Không đưa thông tin riêng trong file gốc lên web
 ['vat-ly.html', 'js/ly/de-on.js'].forEach(function (f) { assert(!/0\d{9}|SĐT/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' có số điện thoại'); });
-assert(fs.readFileSync(path.join(ROOT, 'vat-ly.html'), 'utf8').indexOf('js/ly/de-on.js') > 0, 'vat-ly.html chưa nạp de-on.js');
+assert(fs.readFileSync(path.join(ROOT, 'js/chung/ds.js'), 'utf8').indexOf('js/ly/de-on.js') > 0, 'js/chung/ds.js chưa nạp de-on.js');
 // Mục Làm theo phần: câu nào cũng phải biết thuộc chương nào
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/ly/exams/meta.js'), 'utf8'), ctx);
 for (var no = 1; no <= 20; no++) vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/ly/exams/ly' + no + '.js'), 'utf8'), ctx);

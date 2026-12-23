@@ -2,7 +2,7 @@
 /* Sinh dữ liệu đề Vật lý 12 (Ôn thi HK1) từ JSON soạn sẵn.
    Chạy: node tools/build-ly.js [thư_mục_json] [thư_mục_word]
    Mặc định: ../../vat-ly-hk1/json và ../../vat-ly-hk1/word (so với thư mục tools/).
-   Ghi: js/ly/exams/meta.js, js/ly/exams/lyN.js, cập nhật khối <script> trong vat-ly.html,
+   Ghi: js/ly/exams/meta.js, js/ly/exams/lyN.js, nhắc nếu số đề khác js/chung/ds.js,
         chép De_NN_On_thi_HK1_Vat_ly_12.docx (nếu có) vào files/vat-ly/. */
 var fs = require('fs');
 var path = require('path');
@@ -12,7 +12,6 @@ var JSON_DIR = path.resolve(process.argv[2] || path.join(SITE, '..', 'vat-ly-hk1
 var WORD_DIR = path.resolve(process.argv[3] || path.join(SITE, '..', 'vat-ly-hk1', 'word'));
 var OUT_DIR = path.join(SITE, 'js', 'ly', 'exams');
 var FILES_DIR = path.join(SITE, 'files', 'vat-ly');
-var HTML = path.join(SITE, 'vat-ly.html');
 
 // Giống chem() trong js/engine.js, dùng cho đơn vị (render.js chèn q.unit nguyên văn vào HTML)
 function chem(s) {
@@ -95,13 +94,7 @@ var meta = '/* Danh sách đề Vật lý 12 — file sinh tự động bởi to
   }).join('\n') + '\n})(window);\n';
 fs.writeFileSync(path.join(OUT_DIR, 'meta.js'), meta);
 
-// Cập nhật khối script trong vat-ly.html
-if (fs.existsSync(HTML)) {
-  var h = fs.readFileSync(HTML, 'utf8');
-  var block = '<!-- ly-exams:begin -->\n  <script src="js/ly/exams/meta.js"></script>\n' +
-    ids.map(function (i) { return '  <script src="js/ly/exams/' + i + '.js"></script>\n'; }).join('') + '  <!-- ly-exams:end -->';
-  var re = /<!-- ly-exams:begin -->[\s\S]*?<!-- ly-exams:end -->/;
-  if (re.test(h)) { fs.writeFileSync(HTML, h.replace(re, function () { return block; })); }
-  else console.warn('vat-ly.html thiếu khối <!-- ly-exams:begin/end -->, chưa cập nhật script.');
-}
+// Trang nạp đề theo danh sách trong js/chung/ds.js: day(1, N, 'js/ly/exams/ly')
+var so = /day\(1, (\d+), 'js\/ly\/exams\/ly'\)/.exec(fs.readFileSync(path.join(SITE, 'js/chung/ds.js'), 'utf8'));
+if (!so || +so[1] !== ids.length) console.warn('Nhớ sửa js/chung/ds.js: hiện ghi ' + (so ? so[1] : '?') + ' đề, vừa sinh ' + ids.length + ' đề.');
 console.log('OK: ' + ids.length + ' đề (' + ids.join(', ') + '), ' + nDocx + ' file Word chép vào files/vat-ly/');

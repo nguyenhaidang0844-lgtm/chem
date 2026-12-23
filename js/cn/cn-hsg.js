@@ -38,7 +38,7 @@
 
   // ---------- Danh sách bộ đề ----------
   function topbar() {
-    return UI.topbar('Luyện đề · Tự luận HSG', UI.link('cong-nghe.html', 'Lý thuyết') + UI.link('cong-nghe-de.html', 'Trắc nghiệm') + UI.link('cong-nghe.html#hsg', 'Về kỳ thi') + UI.link('index.html', 'Trang chủ'));
+    return UI.topbar('Luyện đề · Tự luận HSG', UI.link('cong-nghe.html#on', 'Lý thuyết') + UI.link('cong-nghe.html#full-de', 'Trắc nghiệm') + UI.link('index.html', 'Trang chủ'));
   }
   function setCard(e, n) {
     var sc = lastScore(e);
@@ -52,7 +52,7 @@
     var h = topbar(), n = MAN.hsg.length;
     h += '<section class="hero nochem">' + UI.petals() + '<div class="wrap"><div><span class="chip">Công nghệ · Kiểu HSG TP.HCM</span><h1>Đề tự luận<br>HSG</h1>' +
       '<p class="lead">Đề luyện theo hình thức kỳ thi HSG lớp 12 TP.HCM: tự luận, 120 phút, thang 20. Làm trên giấy hoặc gõ nháp ngay trên trang, rồi xem đáp án mẫu và tự chấm theo biểu điểm dạng ô tích.</p>' +
-      '<div class="hero-cta"><a class="btn" href="#bode">Chọn bộ đề</a><a class="btn ghost" href="cong-nghe.html#hsg">Thông tin kỳ thi</a></div></div>' +
+      '<div class="hero-cta"><a class="btn" href="#bode">Chọn bộ đề</a></div></div>' +
       '<div class="pixcard"><div class="pixpanel">' + UI.gear() + '</div><div class="pixcap">Tự soạn · không phải đề chính thức</div>' +
       '<div class="stats"><div class="stat"><b>120</b><span>Phút</span></div><div class="stat"><b>20</b><span>Điểm</span></div><div class="stat"><b>' + UI.two(n) + '</b><span>Bộ đề</span></div></div></div></div></section>';
     h += '<section class="cream" id="bode"><div class="wrap"><div class="cn-notice"><b>' + LABEL + '</b> Công nghệ chỉ có trong kỳ HSG lớp 12 TP.HCM từ năm học 2025–2026 và đề chính thức chưa được công bố công khai, nên các bộ đề ở đây bám hình thức đã biết (tự luận, 120 phút) chứ không phải đề thật.</div>' +
@@ -69,7 +69,7 @@
   function setHTML(set) {
     var h = '<div class="wrap es-wrap"><div class="cn-notice"><b>' + LABEL + '</b> Tự luận · ' + set.time + ' phút · thang ' + set.total + ' điểm. Làm trên giấy hoặc gõ nháp dưới mỗi ý (lưu tạm trong trình duyệt), rồi bấm "Xem đáp án mẫu" để đối chiếu và tự chấm theo biểu điểm.</div>' +
       '<div class="es-bar"><button class="btn small" data-act="timer" id="timerBtn">Tính giờ ' + set.time + ' phút</button><span class="clock" id="esClock" style="display:none">' + CN.mmss(DURATION) + '</span>' +
-      '<button class="btn small dark" data-act="reveal" id="revealBtn">Xem đáp án mẫu &amp; chấm điểm</button><button class="link" data-act="reset" style="color:var(--burg-700)">Làm lại từ đầu</button></div><div id="esMsg"></div>' +
+      '<button class="btn small dark" data-act="reveal" id="revealBtn">Xem đáp án mẫu &amp; chấm điểm</button><button class="link" data-act="reset" style="color:var(--do)">Làm lại từ đầu</button></div><div id="esMsg"></div>' +
       '<main id="hsg-root" class="es-root">';
     set.qs.forEach(function (q, qi) {
       h += '<article class="q es" id="eq' + q.no + '"><div class="qhead"><span class="qnum">Câu ' + q.no + '</span><span class="es-scope">' + esc(q.scope) + '</span><span class="es-pts">' + pts(qMax(q)) + '</span></div><div class="qtext">' + q.text + '</div>';

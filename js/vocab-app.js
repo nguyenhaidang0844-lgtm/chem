@@ -469,7 +469,7 @@
       if (type === 'mc') {
         h += '<div class="opts">' + q.opts.map(function (o, i) { return '<button class="opt" data-act="lpick" data-i="' + i + '"><b>' + (i + 1) + '</b><span>' + rich(o) + '</span></button>'; }).join('') + '</div>';
       } else {
-        h += '<form class="write" data-act="lwrite"><input id="lin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…"><button class="btn" type="submit">Kiểm tra</button><button class="link" type="button" data-act="lskip" style="color:var(--burg-700)">Không biết</button></form>';
+        h += '<form class="write" data-act="lwrite"><input id="lin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…"><button class="btn" type="submit">Kiểm tra</button><button class="link" type="button" data-act="lskip" style="color:var(--do)">Không biết</button></form>';
       }
       box.innerHTML = h + '<div id="lfb"></div></div><p class="keys">' + (type === 'mc' ? '<kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · ' : '') + '<kbd>Enter</kbd> tiếp tục</p>';
       var inp = $('#lin'); if (inp) inp.focus();
@@ -484,7 +484,7 @@
       $$('#study .write button').forEach(function (b) { b.disabled = true; });
       var fb = $('#lfb'), ansText = q.type === 'wr' || q.ansF === 't' ? esc(c.t) : rich(c[q.ansF]);
       fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><div><b>' + (ok ? 'Chính xác!' : 'Chưa đúng.') + '</b>' + (ok ? '' : ' <span class="ans">Đáp án: ' + ansText + '</span>') + '</div><div class="rowbtns" style="margin:0">' +
-        (!ok && q.type === 'wr' && inp && inp.value.trim() ? '<button class="link" data-act="loverride" style="color:var(--burg-700)">Tôi đã đúng</button>' : '') +
+        (!ok && q.type === 'wr' && inp && inp.value.trim() ? '<button class="link" data-act="loverride" style="color:var(--do)">Tôi đã đúng</button>' : '') +
         '<button class="btn" data-act="lnext" id="lnext">Tiếp tục</button></div></div>';
       this.lastOk = ok;
       if (ok) { it.stage++; } else { it.stage = 0; }
@@ -844,7 +844,7 @@
           if (act === 'rflash' || act === 'rlearn') { CUSTOM = reviewCtx(r); go('#/custom/' + (act === 'rflash' ? 'flash' : 'learn')); return; }
           var RT = buildTest(r.cards, r.pool, testConfig()); RT.pool = r.pool;
           if (act === 'rprint') { t.disabled = false; return printTest(RT, 'Kiểm tra từ cũ'); }
-          view.test = RT; renderTest($('#study'), RT); $('#study').scrollIntoView({ behavior: 'smooth' }); t.disabled = false;
+          view.test = RT; renderTest($('#study'), RT); $('#study').scrollIntoView({ behavior: 'instant' }); t.disabled = false;
         }).catch(function () { t.disabled = false; g.alert('Không tải được dữ liệu, kiểm tra mạng rồi thử lại.'); });
         break;
     }

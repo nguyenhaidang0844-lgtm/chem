@@ -215,7 +215,7 @@
     var body = $('.sim-body', root), st = { s: 'glu', r: 'ag' };
     body.innerHTML = '<div class="ctl"><span>① Chọn chất</span><div id="sl-s"></div></div><div class="ctl"><span>② Chọn thuốc thử / thao tác</span><div id="sl-r"></div></div>' +
       '<div class="tube-wrap"><div class="stage" id="sl-tube"></div><div class="out" id="sl-out" style="margin-top:0" aria-live="polite"></div></div>' +
-      '<h5 style="margin:18px 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--burg-600)">Bảng tổng hợp (bấm vào ô để xem)</h5><div class="tbl" id="sl-mx"></div>';
+      '<h5 style="margin:18px 0 6px;font-size:.78rem;color:var(--in)">Bảng tổng hợp (bấm vào ô để xem)</h5><div class="tbl" id="sl-mx"></div>';
     LT.picks($('#sl-s', body), SUBS.map(function (x) { return { id: x.id, label: x.name }; }), st.s, function (v) { st.s = v; draw(); });
     LT.picks($('#sl-r', body), RG.map(function (x) { return { id: x.id, label: C(x.name) }; }), st.r, function (v) { st.r = v; draw(); });
     function tube(look) {

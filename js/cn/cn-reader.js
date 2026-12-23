@@ -31,7 +31,7 @@
 
   function missing(title, msg, book) {
     doc.title = title + ' · Công nghệ';
-    app.innerHTML = '<div class="wrap"><div class="cn-missing"><h2>' + esc(title) + '</h2><p>' + esc(msg) + '</p><a class="btn" href="cong-nghe.html' + (book ? '#' + book.id : '') + '">Về mục lục Công nghệ</a></div></div>' + footer(book, null);
+    app.innerHTML = '<div class="wrap"><div class="cn-missing"><h2>' + esc(title) + '</h2><p>' + esc(msg) + '</p><a class="btn" href="cong-nghe.html#on">Về mục lục Công nghệ</a></div></div>' + footer(book, null);
     loadLt();
   }
 
@@ -70,7 +70,7 @@
     }
     return h + quizHTML(ls, book, meta) + '</section>';
   }
-  function quickURL(book, meta) { return 'cong-nghe-de.html?quick=' + book.id + ':' + meta.ch; }
+  function quickURL(book, meta) { return 'cong-nghe.html#theo-phan/b:' + book.id + ':' + meta.ch; }
   // Khối cuối chương: lối vào bài kiểm tra nhanh của chương
   function quickHTML(book, meta) {
     var e = CN.quickEntry(book, meta.ch, MAN);
@@ -82,10 +82,10 @@
     function soon(n) { return MAN.chapters[book.id + ':' + n] ? '' : ' · sắp ra mắt'; }
     var a = next
       ? '<a class="go" href="' + base + next.ch + '"><small>Chương tiếp theo' + soon(next.ch) + '</small><b>Chương ' + next.ch + ' · ' + esc(next.title) + ' →</b></a>'
-      : '<a class="go" href="cong-nghe-de.html?b=' + book.id + '"><small>Đã hết sách này</small><b>Luyện đề ' + esc(book.short) + ' →</b></a>';
+      : '<a class="go" href="cong-nghe.html#full-de/' + book.id + '"><small>Đã hết sách này</small><b>Luyện đề ' + esc(book.short) + ' →</b></a>';
     var b = prev
       ? '<a href="' + base + prev.ch + '"><small>Chương trước</small><b>← Chương ' + prev.ch + ' · ' + esc(prev.title) + '</b></a>'
-      : '<a href="cong-nghe.html#' + book.id + '"><small>Mục lục</small><b>← Các chương của sách</b></a>';
+      : '<a href="cong-nghe.html#on"><small>Mục lục</small><b>← Các chương của sách</b></a>';
     return '<nav class="chapnav">' + a + b + '</nav>';
   }
   function heroHTML(book, meta, def) {
@@ -95,7 +95,7 @@
     return '<section class="hero nochem"><div class="petals" aria-hidden="true"></div><div class="wrap"><div>' +
       '<span class="chip">' + esc(book.title) + ' · Chương ' + meta.ch + '</span>' +
       '<h1' + (def.title.length > 22 ? ' class="cn-long"' : '') + '>' + esc(def.title) + '</h1><p class="lead">' + CN.text(def.lead) + '</p>' +
-      '<div class="hero-cta"><a class="btn" href="#' + first + '">Bắt đầu học</a>' + (quickHTML(book, meta) ? '<a class="btn ghost" href="' + quickURL(book, meta) + '">Kiểm tra nhanh</a>' : '') + '<a class="btn ghost" href="cong-nghe-de.html?b=' + book.id + '">Làm đề sách này</a></div></div>' +
+      '<div class="hero-cta"><a class="btn" href="#' + first + '">Bắt đầu học</a>' + (quickHTML(book, meta) ? '<a class="btn ghost" href="' + quickURL(book, meta) + '">Kiểm tra nhanh</a>' : '') + '<a class="btn ghost" href="cong-nghe.html#full-de/' + book.id + '">Làm đề sách này</a></div></div>' +
       '<div class="pixcard"><div class="pixpanel">' + UI.gear() + '</div><div class="pixcap">Chương ' + meta.ch + ' · ' + esc(book.short) + '</div>' +
       '<div class="stats"><div class="stat"><b>' + UI.two(def.lessons.length) + '</b><span>Bài học</span></div><div class="stat"><b>' + UI.two(q) + '</b><span>Câu hỏi</span></div><div class="stat"><b>' + UI.two(keys) + '</b><span>Ghi nhớ</span></div></div></div></div></section>';
   }
@@ -104,8 +104,8 @@
     doc.title = def.title + ' · ' + book.title;
     var sub = $('#tb-sub'), bk = $('#tb-book'), ex = $('#tb-exam');
     if (sub) sub.textContent = 'Lý thuyết · Chương ' + meta.ch;
-    if (bk) bk.setAttribute('href', 'cong-nghe.html#' + book.id);
-    if (ex) ex.setAttribute('href', 'cong-nghe-de.html?b=' + book.id);
+    if (bk) bk.setAttribute('href', 'cong-nghe.html#on');
+    if (ex) ex.setAttribute('href', 'cong-nghe.html#full-de/' + book.id);
     app.innerHTML = heroHTML(book, meta, def) +
       '<div class="wrap lt-wrap"><nav class="toc" aria-label="Mục lục"><p class="toc-h">Mục lục</p><ol id="toc"></ol></nav>' +
       '<main class="lt nochem"><details class="toc-m"><summary>Mục lục</summary><ol id="toc-m"></ol></details>' +

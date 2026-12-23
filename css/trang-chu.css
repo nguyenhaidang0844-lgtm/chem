@@ -1,0 +1,37 @@
+/* Trang chủ (index.html): một bông đào thật to, bên dưới mỗi môn một dòng kẻ có hoa mọc. Nạp sau css/style.css và css/chung.css. */
+.nha-trang .topbar { position: absolute; left: 0; right: 0; background: none; }
+.nha .to .wrap { position: relative; display: block; padding-top: 64px; padding-bottom: 22px; }
+.nha .to h1 { position: relative; z-index: 1; font-size: clamp(74px, 20.5vw, 88px); line-height: .84; }
+.nha .to .hoa-to { position: absolute; right: -112px; top: -28px; width: 360px; height: 360px; }
+.nha > .wrap { padding-top: 6px; }
+.mons { display: block; }
+.mon-o { position: relative; display: flex; align-items: flex-end; min-height: 62px; border-bottom: 3px solid var(--ke); color: var(--do); text-decoration: none; }
+.mon-o > b { font: 600 38px/1 var(--to); padding-bottom: 6px; white-space: nowrap; }
+.mon-o > small { padding: 0 6px 9px 9px; font-size: 15px; line-height: 1; color: var(--muc2); white-space: nowrap; }
+.mon-o > small.sai { color: var(--in); font-weight: 600; }
+.mon-o .quai { width: 48px; height: 48px; flex: none; }
+.mon-o .zz { right: -7px; top: auto; bottom: 44px; font-size: 20px; }
+.nha h2 { margin: 44px 0 0; }
+.nha .do { margin: 14px 0 6px; }
+.nha .do h2 { margin: 0; }
+.nha-choi { position: relative; display: block; margin: 46px 0 0; padding: 20px 20px 74px; background: var(--nut); color: var(--nutmuc); text-decoration: none; overflow: hidden; }
+[data-den="tat"] .nha-choi { background: #5e1a38; color: #ffe0ea; }
+.nha-choi b { display: block; font: 700 64px/.9 var(--to); }
+.nha-choi span { display: block; margin-top: 8px; max-width: 46ch; line-height: 1.5; }
+/* Quái ở phòng chơi không con nào ngủ: thò đầu lên từ mép dưới */
+.nha-quai { position: absolute; left: 14px; right: 0; bottom: -15px; display: flex; gap: 10px; }
+.nha-quai .quai { width: 64px; height: 64px; flex: none; }
+.nha .hop-xh { margin-top: 0; }
+@media (hover: hover) { .mon-o:hover { background: var(--nen2); } .nha-choi:hover { background: var(--nut2); } [data-den="tat"] .nha-choi:hover { background: #742449; } }
+@media (min-width: 960px) {
+  .nha-trang .topbar { position: sticky; }
+  .nha > .to .wrap { padding-top: 22px; }
+  .nha > .to h1 { font-size: 134px; }
+  .nha > .to .hoa-to { right: -170px; top: auto; bottom: -150px; width: 600px; height: 600px; }
+  .mon-o { min-height: 74px; }
+  .mon-o > b { font-size: 46px; padding-bottom: 7px; }
+  .mon-o > small { font-size: 16px; padding-bottom: 12px; }
+  .mon-o .quai { width: 64px; height: 64px; }
+  .mon-o .zz { bottom: 56px; right: -12px; font-size: 27px; }
+}
+@media (max-width: 620px) { .mon-o[data-mon="qa"] small { display: none; } } /* tên dài, hết chỗ */

@@ -60,9 +60,9 @@
   function nutAm() { return '<button class="link" data-act="am" aria-pressed="' + !!P.am + '">Tiếng: ' + (P.am ? 'bật' : 'tắt') + '</button>'; }
   function dau(phu, thoat) {
     var on = thoat ? 0 : SQ.canOn(P.d, hom()).length;
-    return '<header class="topbar"><div class="wrap topbar-in"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">' + hoa() + '<span>Săn quái<small>' + C.esc(phu) + '</small></span></a><div class="tb-right">' +
+    return '<header class="topbar"><div class="wrap topbar-in"><a class="logo" href="index.html">' + hoa() + '<span>Săn quái<small>' + C.esc(phu) + '</small></span></a><div class="tb-right">' +
       (thoat ? nutAm() + '<a class="link" href="' + thoat + '">Thoát</a>' :
-        '<a class="link" href="#">Quái</a>' + (on ? '<a class="link" href="#on">Ôn lại (' + on + ')</a>' : '') + '<a class="link" href="#so-meo">Sổ mẹo</a><a class="link" href="hoa.html">Hóa 12</a>' + nutAm()) + '</div></div></header>';
+        '<a class="link" href="#">Quái</a>' + (on ? '<a class="link" href="#on">Ôn lại (' + on + ')</a>' : '') + '<a class="link" href="#so-meo">Sổ mẹo</a><a class="link" href="hoa.html">Hóa 12</a>' + nutAm()) + '' + (g.Den ? g.Den.nut() : '') + '</div></div></header>';
   }
   function chan() { return '<footer class="foot"><div class="wrap"><span><b>Săn quái Hóa 12</b> · Ôn cuối kì I</span><span>Câu hỏi lấy từ Đề 21 – 29 của trang Hóa. Mẹo nhớ và cách làm được soạn thêm, chỗ nào khác SGK thì theo SGK. Tiến độ lưu trên trình duyệt này.</span></div></footer>'; }
   function len() { window.scrollTo({ top: 0, behavior: 'instant' }); }
@@ -335,7 +335,7 @@
     }
     function danh() { if (chot) return; chot = true; duoi.innerHTML = ''; ve(); xong(SQ.dungCau(q, tl), q); keoMeo(); }
     // Sai mà mẹo nằm khuất dưới đáy thì kéo lên cho thấy
-    function keoMeo() { var n = $('.sq-nho', khung); if (n && SQ.dungCau(q, tl) < 4 && n.getBoundingClientRect().top > innerHeight - 220) n.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    function keoMeo() { var n = $('.sq-nho', khung); if (n && SQ.dungCau(q, tl) < 4 && n.getBoundingClientRect().top > innerHeight - 220) n.scrollIntoView({ block: 'center', behavior: 'instant' }); }
     ve();
     if (q.type !== 'mcq') { duoi.innerHTML = '<button class="btn chinh" id="chot" disabled>' + nut + '</button>'; $('#chot').onclick = danh; }
     if (q.type === 'short' && matchMedia('(hover: hover)').matches) $('input', khung).focus({ preventScroll: true });

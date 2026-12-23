@@ -17,20 +17,21 @@
   var css = doc.createElement('style');
   css.textContent =
     'html.gate-lock body > :not(#gate){display:none!important}' +
-    '#gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:auto;padding:16px;background:#3b0a1a;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2a0a14}' +
-    '#gate .g-in{background:#fff8fa;border:3px solid #2a0a14;box-shadow:8px 8px 0 #ff8fb3;padding:24px;width:min(100%,440px);margin:auto}' +
-    '#gate h2{font-size:1.35rem;font-weight:900;text-transform:uppercase;color:#7a1633;margin:0 0 14px}' +
-    '#gate p{margin:0 0 14px;color:#6d4a57;font-size:.92rem;line-height:1.5}' +
-    '#gate label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}' +
-    '#gate label small{font-weight:500;color:#6d4a57}' +
-    '#gate input{width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #2a0a14;background:#fff;font:inherit;font-size:1rem}' +
-    '#gate .g-err{color:#c8301a;font-weight:600;min-height:1.4em;margin:10px 0 0}' +
-    '#gate .g-btn{display:inline-block;background:#ff8fb3;color:#2a0a14;border:2px solid #2a0a14;padding:12px 20px;font:inherit;font-weight:800;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;box-shadow:4px 4px 0 #2a0a14;cursor:pointer}' +
-    '#gate .g-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #2a0a14}' +
+    '#gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:auto;padding:16px;background:var(--hong,#ffc2d6) url(img/hoa.svg) right -110px bottom -90px/420px no-repeat;image-rendering:pixelated;font-family:var(--doc,"IBM Plex Sans",system-ui,sans-serif);color:var(--muc,#2a0a14)}' +
+    '#gate .g-in{background:var(--nen,#fff);border-bottom:3px solid var(--ke,#6b2436);padding:26px 24px 28px;width:min(100%,440px);margin:auto}' +
+    '#gate h2{font:700 52px/.95 var(--to,"Handjet",monospace);color:var(--do,#7a1633);margin:0 0 14px}' +
+    '#gate p{margin:0 0 14px;color:var(--muc2,#7b4c5c);font-size:16px;line-height:1.5}' +
+    '#gate label{display:block;font-weight:600;font-size:14.5px;color:var(--in,#b03a62);margin:12px 0 0}' +
+    '#gate label small{font-weight:400;color:var(--muc2,#7b4c5c)}' +
+    '#gate input{width:100%;box-sizing:border-box;min-height:46px;padding:6px 2px;border:0;border-bottom:3px solid var(--canh,#ff8fb3);border-radius:0;background:none;color:inherit;font:inherit;font-size:18px;outline:0}' +
+    '#gate input:focus{border-bottom-color:var(--ke,#6b2436);background:var(--nen2,#fff3f7)}' +
+    '#gate .g-err{color:var(--sai,#b92c14);font-weight:600;min-height:1.4em;margin:10px 0 0}' +
+    '#gate .g-btn{display:inline-block;min-height:52px;padding:8px 26px 10px;background:var(--nut,#7a1633);color:var(--nutmuc,#fff);border:0;border-radius:0;font:600 30px/1.05 var(--to,"Handjet",monospace);cursor:pointer}' +
     '#gate .g-btn[disabled]{opacity:.6;cursor:wait}' +
-    '#gate .g-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}' +
-    '#gate .g-link{background:none;border:0;padding:0;font:inherit;color:#7a1633;text-decoration:underline;cursor:pointer}' +
-    '#gate .g-who{font-size:.85rem;color:#6d4a57;margin-top:16px}';
+    '#gate .g-btn:focus-visible,#gate .g-link:focus-visible{outline:3px solid var(--canh,#ff8fb3);outline-offset:2px}' +
+    '#gate .g-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}' +
+    '#gate .g-link{background:none;border:0;padding:10px 0;font:inherit;font-weight:600;color:var(--do,#7a1633);text-decoration:underline;text-underline-offset:4px;cursor:pointer}' +
+    '#gate .g-who{font-size:14.5px;margin:14px 0 0}';
   doc.head.appendChild(css);
   if (!hasHint()) root.classList.add('gate-lock');
 
@@ -102,7 +103,7 @@
     var bar = doc.querySelector('.topbar .tb-right');
     if (!bar || bar.querySelector('[data-g="acct"]')) return;
     var a = doc.createElement('button'); a.className = 'link'; a.type = 'button'; a.setAttribute('data-g', 'acct');
-    a.style.cssText = 'color:#fff;background:none;border:0;cursor:pointer;font:inherit'; a.textContent = 'Tài khoản';
+    a.textContent = 'Tài khoản';
     bar.insertBefore(a, bar.firstChild);
   }
 

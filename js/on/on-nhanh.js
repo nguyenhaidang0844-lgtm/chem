@@ -1,4 +1,4 @@
-/* Trang ôn nhanh (tieng-anh.html, vat-ly-on-nhanh.html): nút "Che nghĩa" ở danh sách từ và các ô tự kiểm tra.
+/* Trang ôn nhanh (tieng-anh-on-nhanh.html, vat-ly-on-nhanh.html): nút "Che nghĩa" ở danh sách từ và các ô tự kiểm tra.
    Nội dung thẻ nằm thẳng trong HTML; câu hỏi ở js/on/*-data.js (window.ONNHANH), hiển thị bằng js/render.js. */
 (function (g, doc) {
   'use strict';

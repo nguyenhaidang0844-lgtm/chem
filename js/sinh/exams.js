@@ -1,4 +1,4 @@
-/* Đề ôn cuối học kì I môn Sinh học 12 (sinh-de.html). Nguồn: 2 file Word của THPT chuyên Lê Quý Đôn, năm học 2026 – 2027.
+/* Đề ôn cuối học kì I môn Sinh học 12 (sinh.html). Nguồn: 2 file Word của THPT chuyên Lê Quý Đôn, năm học 2026 – 2027.
    Đáp án theo 2 file “Đề MH_KTHK1_Sinh 12_Đề 1/Đề 2” của trường (gửi 2026-12-18, đáp án tô màu); si1 = Đề 2 (bản sửa của đề kiểm tra cuối HK1), si2 = Đề 1 (đề minh họa). Lời giải tự viết.
    Lưu ý: engine tự hạ chữ số đứng ngay sau chữ cái (F1 -> F₁); muốn giữ nguyên thì chèn \u2060 ở giữa. */
 (function (g) {

@@ -3,8 +3,8 @@
 var fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 var ROOT = path.join(__dirname, '..'), ctx = {};
 ctx.window = ctx; vm.createContext(ctx);
-var html = fs.readFileSync(path.join(ROOT, 'hoa.html'), 'utf8');
-(html.match(/js\/[\w\/-]+\.js/g) || []).filter(function (f) { return /engine|calc|exams|render/.test(f); }).forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); });
+['js/engine.js', 'js/render.js', 'js/chung/ds.js'].forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); });
+ctx.MON.lay('hoa').file.forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }); });
 var C = ctx.Chem, T = C.Topics, DES = C.Exams.list().filter(function (e) { return e.section === T.section && !e.blend; }), K = { m: 'mcq', t: 'tf', s: 'short' };
 // Mỗi câu của Phần 4 thuộc đúng một mục (hoặc nằm trong danh sách câu trùng)
 var want = [], src = {};

@@ -176,8 +176,8 @@
     LT.picks($('#se-r', body), ALCS.map(function (r) { return { id: r.id, label: r.name }; }), st.r, function (id) { st.r = id; draw(); });
     function draw() {
       var e = ester(st.a, st.r), h = '';
-      h += '<h5>Ester tạo thành</h5><div class="big-f"><span style="color:var(--burg-700)">' + C(e.acid.rcoo) + '</span><span style="color:#c2185b">' + C(e.alc.r) + '</span></div>';
-      h += '<p style="margin:2px 0 6px"><b>' + LT.esc(e.name) + '</b> <span class="muted">· đọc tên gốc R\' (<span style="color:#c2185b">' + e.alc.name + '</span>) trước, tên gốc acid (<span style="color:var(--burg-700)">' + e.acid.an + '</span>) sau</span></p>';
+      h += '<h5>Ester tạo thành</h5><div class="big-f"><span style="color:var(--do)">' + C(e.acid.rcoo) + '</span><span style="color:#c2185b">' + C(e.alc.r) + '</span></div>';
+      h += '<p style="margin:2px 0 6px"><b>' + LT.esc(e.name) + '</b> <span class="muted">· đọc tên gốc R\' (<span style="color:#c2185b">' + e.alc.name + '</span>) trước, tên gốc acid (<span style="color:var(--do)">' + e.acid.an + '</span>) sau</span></p>';
       h += '<div class="facts">' + fact(C(e.mf), 'Công thức phân tử') + fact(e.M, 'Phân tử khối M') + fact(F(e.O * 16 / e.M * 100, 2) + '%', '%O theo khối lượng') + fact('1 : ' + e.naoh, 'Tỉ lệ mol ester : NaOH') + '</div>';
       h += '<div>' + e.flags.map(flag).join('') + '</div>';
       if (e.use) h += '<p style="margin:8px 0 0">🌼 ' + C(e.use) + '</p>';
@@ -316,7 +316,7 @@
       drops + mols + '</svg></div>' +
       '<div class="stepbar"><button type="button" class="btn sm ghost" data-ss="prev">◀ Trước</button><button type="button" class="btn sm" data-ss="next">Tiếp ▶</button><button type="button" class="btn sm ghost" data-ss="play">Tự chạy</button><div class="dots"><i></i><i></i><i></i><i></i></div></div>' +
       '<p class="capt" id="ss-cap" aria-live="polite"></p>' +
-      '<h5 style="margin:22px 0 6px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--burg-600)">Thử với các loại nước</h5>' +
+      '<h5 style="margin:22px 0 6px;font-size:.8rem;color:var(--in)">Thử với các loại nước</h5>' +
       '<div id="ss-w"></div><div class="stage" id="ss-beaker"></div><div class="out" id="ss-wout" aria-live="polite"></div>';
     var gm = body.querySelectorAll('.mol'), gd = body.querySelectorAll('.drop'), dots = body.querySelectorAll('.dots i');
     function show(s) {

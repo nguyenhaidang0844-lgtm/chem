@@ -44,15 +44,15 @@
     return h + '</div>';
   }
   function two(n) { return (n < 10 ? '0' : '') + n; }
-  function link(href, label) { return '<a class="link" href="' + href + '" style="color:#fff">' + label + '</a>'; }
+  function link(href, label) { return '<a class="link" href="' + href + '">' + label + '</a>'; }
   // Nút "Tài khoản" do gate.js xử lý (data-g="acct"); gate.js chỉ chèn một lần nên trang vẽ lại thanh trên phải tự kèm
   function acct() {
-    return g.Backend && g.Backend.enabled ? '<button class="link" type="button" data-g="acct" style="color:#fff;background:none;border:0;cursor:pointer;font:inherit">Tài khoản</button>' : '';
+    return g.Backend && g.Backend.enabled ? '<button class="link" type="button" data-g="acct">Tài khoản</button>' : '';
   }
   // sub: chữ nhỏ cạnh tên; right: HTML các liên kết/nút bên phải; noAcct: bỏ nút Tài khoản (màn làm bài cần chỗ cho đồng hồ và nút nộp)
   function topbar(sub, right, noAcct) {
-    return '<header class="topbar"><div class="wrap topbar-in"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">' + sakura() + '<span>Công nghệ' +
-      (sub ? '<small>' + g.CN.esc(sub) + '</small>' : '') + '</span></a><div class="tb-right">' + (noAcct ? '' : acct()) + (right || '') + '</div></div></header>';
+    return '<header class="topbar"><div class="wrap topbar-in"><a class="logo" href="index.html">' + sakura() + '<span>Công nghệ' +
+      (sub ? '<small>' + g.CN.esc(sub) + '</small>' : '') + '</span></a><div class="tb-right">' + (right || '') + (noAcct ? '' : acct()) + (g.Den ? g.Den.nut() : '') + '</div></div></header>';
   }
   function footer(left, right) {
     return '<footer class="foot"><div class="wrap"><span>' + left + '</span><span>' + (right || 'Nội dung soạn theo Chương trình GDPT 2018 (bám sách Kết nối tri thức), hãy đối chiếu SGK và giáo viên khi cần.') + '</span></div></footer>';

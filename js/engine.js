@@ -48,6 +48,13 @@
     t = t.replace(/\n/g, '<br>');
     return t;
   }
+  // Chữ thường (Sử, Địa, Anh, Công nghệ…): không tự hạ chỉ số; giữ thẻ b, i, sub, sup; _{x}, ^{x} như trên; [[x]] là gạch chân
+  function text(s) {
+    var t = esc(s === undefined || s === null ? '' : s);
+    t = t.replace(/&lt;(\/?)(b|i|sub|sup)&gt;/g, '<$1$2>').replace(/&lt;br\s*\/?&gt;/g, '<br>');
+    t = t.replace(/\[\[(.+?)\]\]/g, '<u>$1</u>').replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+    return t.replace(/\n/g, '<br>');
+  }
 
   // ---------- Đăng ký đề ----------
   var registry = { meta: [], parts: {}, sections: [] };
@@ -55,7 +62,7 @@
     // Mở một phần mới; các define() sau đó thuộc phần này
     section: function (s) { registry.sections.push(s); },
     sections: function () { return registry.sections; },
-    define: function (meta) { var s = registry.sections[registry.sections.length - 1]; if (s && meta.section === undefined) meta.section = s.id; registry.meta.push(meta); registry.parts[meta.id] = { mcq: [], tf: [], short: [] }; },
+    define: function (meta) { var s = registry.sections[registry.sections.length - 1]; if (s && meta.section === undefined) meta.section = s.id; if (s) meta.nhom = s; registry.meta.push(meta); registry.parts[meta.id] = { mcq: [], tf: [], short: [] }; },
     part: function (id, kind, list) {
       var p = registry.parts[id];
       if (!p) throw new Error('Chưa khai báo đề ' + id);
@@ -140,13 +147,16 @@
     if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
     return parseFloat(t);
   }
-  function scoreQuestion(q, ans) {
-    if (q.type === 'mcq') return ans === q.correct ? 0.25 : 0;
+  // Điểm tối đa một câu; đề có cách chia điểm riêng thì đặt q.max
+  function fullScore(q) { return q.max || (q.type === 'tf' ? 1 : 0.25); }
+  // Phần đúng của một câu, từ 0 tới 1
+  function rightPart(q, ans) {
+    if (q.type === 'mcq') return ans === q.correct ? 1 : 0;
     if (q.type === 'short') {
       var v = parseNum(ans);
       if (isNaN(v)) return 0;
       var tol = q.tol !== undefined ? q.tol : 0.0051;
-      return Math.abs(v - q.answer) <= tol ? 0.25 : 0;
+      return Math.abs(v - q.answer) <= tol ? 1 : 0;
     }
     if (q.type === 'tf') {
       if (!ans) return 0;
@@ -154,9 +164,20 @@
       q.items.forEach(function (it, i) { if (ans[i] === it.a) ok++; });
       return TF_SCORE[ok];
     }
+    if (q.type === 'cloze') return q.keys.filter(function (k, i) { return ans && sameWords(ans[i], k); }).length / q.keys.length;
     return 0;
   }
+  function scoreQuestion(q, ans) { return rightPart(q, ans) * fullScore(q); }
+  // Điền cụm từ: bỏ qua hoa/thường, dấu câu, khoảng trắng và kiểu đặt dấu (hoà = hòa)
+  function plainWords(s) {
+    return String(s || '').toLowerCase().replace(/[“”"'.,;:()]/g, ' ').trim().split(/\s+/).map(function (w) {
+      var tone = '', base = w.normalize('NFD').replace(/[\u0323\u0300\u0301\u0303\u0309]/g, function (m) { tone += m; return ''; });
+      return base + tone;
+    }).join(' ');
+  }
+  function sameWords(a, b) { return plainWords(a) === plainWords(b); }
   function isAnswered(q, ans) {
+    if (q.type === 'cloze') return !!ans && ans.some(function (x) { return x && x.trim(); });
     if (q.type === 'tf') return !!ans && ans.some(function (x) { return x === true || x === false; });
     if (q.type === 'short') return ans !== undefined && String(ans).trim() !== '';
     return ans !== undefined && ans !== null;
@@ -169,8 +190,8 @@
   }
 
   g.Chem = {
-    makeRng: makeRng, round: round, fmt: fmt, esc: esc, chem: chem,
+    makeRng: makeRng, round: round, fmt: fmt, esc: esc, chem: chem, text: text,
     Exams: Exams, nhacChuCai: nhacChuCai, build: build, buildCodes: buildCodes, scoreQuestion: scoreQuestion, scoreExam: scoreExam,
-    isAnswered: isAnswered, parseNum: parseNum, TF_SCORE: TF_SCORE
+    isAnswered: isAnswered, parseNum: parseNum, TF_SCORE: TF_SCORE, fullScore: fullScore, rightPart: rightPart, sameWords: sameWords
   };
 })(window);

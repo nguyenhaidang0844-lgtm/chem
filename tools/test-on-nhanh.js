@@ -1,5 +1,5 @@
 'use strict';
-/* Kiểm thử hai trang ôn nhanh (tieng-anh.html, vat-ly-on-nhanh.html). Chạy: node tools/test-on-nhanh.js -> "OK", mã thoát 0.
+/* Kiểm thử hai trang ôn nhanh (tieng-anh-on-nhanh.html, vat-ly-on-nhanh.html). Chạy: node tools/test-on-nhanh.js -> "OK", mã thoát 0.
    Phần Vật lý tính lại từng đáp số trả lời ngắn và ví dụ trong thẻ từ số liệu của đề. */
 var fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 var ROOT = path.join(__dirname, '..');
@@ -33,13 +33,13 @@ function check(page, data) {
   });
   // Liên kết trong trang và file đi kèm
   (html.match(/href="#[^"]+"/g) || []).forEach(function (h) { var k = h.slice(7, -1); assert(html.indexOf('id="' + k + '"') > 0, page + ' thiếu #' + k); });
-  (html.match(/(?:href|src)="(?!https?:|#)[^"]+"/g) || []).forEach(function (h) { var f = h.replace(/^\w+="|"$/g, ''); assert(fs.existsSync(path.join(ROOT, (f).split('#')[0])), page + ' thiếu file ' + f); });
+  (html.match(/(?:href|src)="(?!https?:|#)[^"]+"/g) || []).forEach(function (h) { var f = h.replace(/^\w+="|"$/g, '').split('?')[0]; assert(fs.existsSync(path.join(ROOT, (f).split('#')[0])), page + ' thiếu file ' + f); });
   assert(!/⟦|⟧|~\{|\^\{|undefined/.test(html), page + ': còn sót kí hiệu soạn thảo');
   assert(Math.max.apply(null, pos) - Math.min.apply(null, pos) <= 2, page + ': vị trí đáp án lệch ' + pos);
   return { D: D, n: n, pos: pos, html: html };
 }
 
-var anh = check('tieng-anh.html', 'js/on/anh-data.js');
+var anh = check('tieng-anh-on-nhanh.html', 'js/on/anh-data.js');
 Object.keys(anh.D).forEach(function (k) { anh.D[k].forEach(function (q) {
   var h = load('js/on/anh-data.js').Render.questionHTML(q, 0, 0, 'checked');
   assert(!/<sub>/.test(h), 'Tiếng Anh ' + k + ': chữ liền số bị đổi thành chỉ số dưới: ' + q.text);
@@ -85,5 +85,5 @@ while ((m = re.exec(bang))) { tong += +m[2]; assert(ly.html.indexOf('<h2><span>'
 assert.strictEqual(tong, 40);
 
 var home = read('index.html');
-assert(home.indexOf('href="tieng-anh.html"') > 0 && read('js/ly/ly-app.js').indexOf('href="vat-ly-on-nhanh.html"') > 0, 'trang chủ hoặc trang Vật lý chưa dẫn vào trang ôn nhanh');
+assert(home.indexOf('href="tieng-anh.html"') > 0 && read('js/mon/ly.js').indexOf("link: 'vat-ly-on-nhanh.html'") > 0 && read('js/mon/anh.js').indexOf("link: 'tieng-anh-on-nhanh.html'") > 0, 'trang chủ hoặc trang Vật lý chưa dẫn vào trang ôn nhanh');
 console.log('OK: Tiếng Anh ' + anh.n + ' câu (A–D: ' + anh.pos.join(', ') + '), Vật lý ' + ly.n + ' câu (A–D: ' + ly.pos.join(', ') + '), đáp số tính lại khớp.');

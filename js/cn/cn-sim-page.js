@@ -23,7 +23,7 @@
       return '<div class="card" id="' + m.id + '"><div class="no">' + UI.two(i + 1) + '</div><div class="chap">Lớp ' + w.book.grade + ' · ' + esc(w.book.short) + ' · Bài ' + w.no + '</div><h3>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p>' +
         '<div class="cardfoot"><a class="link" href="' + w.href + '">Đọc bài ' + w.no + '</a><a class="btn" href="' + pageURL(m) + '">Mở mô phỏng</a></div></div>';
     }).join('');
-    var h = UI.topbar('Mô phỏng', UI.link('cong-nghe.html', 'Mục lục') + UI.link('cong-nghe-de.html', 'Luyện đề') + UI.link('index.html', 'Trang chủ'));
+    var h = UI.topbar('Mô phỏng', UI.link('cong-nghe.html#on', 'Mục lục') + UI.link('cong-nghe.html#full-de', 'Luyện đề') + UI.link('index.html', 'Trang chủ'));
     h += '<section class="hero nochem">' + UI.petals() + '<div class="wrap"><div><span class="chip">Công nghệ 10 · 11 · 12</span><h1>Mô phỏng<br>tương tác</h1>' +
       '<p class="lead">Những phần khó hình dung trên giấy: <b>hình chiếu</b>, <b>động cơ 4 kì</b>, <b>vạch màu điện trở</b>, <b>cổng logic</b> và hai dạng bài tính <b>phân bón</b>, <b>thức ăn theo FCR</b>.</p>' +
       '<div class="hero-cta"><a class="btn" href="#ds">Chọn mô phỏng</a><a class="btn ghost" href="cong-nghe.html">Mục lục sách</a></div></div>' +

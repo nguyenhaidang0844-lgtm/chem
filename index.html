@@ -3,141 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ôn tập THPT · Hóa, Sinh, Công nghệ & SAT</title>
-  <meta name="description" content="Ôn thi THPT 12: Hóa học, Sinh học, Vật lý, Tiếng Anh, Lịch sử, GDQP–AN, Công nghệ 10–12 và từ vựng SAT. Lý thuyết đầy đủ từng chương kèm mô phỏng tương tác, đề luyện theo cấu trúc thi, câu tính toán tự đổi số, đề tự luận kiểu HSG TP.HCM.">
-
-  <meta name="theme-color" content="#7a1633">
+  <title>Ôn tập THPT</title>
+  <meta name="description" content="Ôn thi lớp 12: Hóa, Lý, Sinh, Sử, Địa, Tiếng Anh, Ngữ văn, GDQP – AN, Công nghệ 10 – 12, từ vựng SAT và tiếng Trung. Ôn nhanh, luyện theo phần, làm full đề có lời giải và học bằng trò chơi.">
+  <meta name="theme-color" content="#ffc2d6">
+  <link rel="icon" href="img/hoa.svg" type="image/svg+xml">
+  <script src="js/den.js?v=261223t1826"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Silkscreen&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/firebase-config.js"></script>
-  <script src="js/backend.js"></script>
-  <script src="js/gate.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..700&amp;family=IBM+Plex+Sans:ital,wght@0,400..700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css?v=261223t1826">
+  <link rel="stylesheet" href="css/chung.css?v=261223t1826">
+  <link rel="stylesheet" href="css/trang-chu.css?v=261223t1826">
+  <script src="js/firebase-config.js?v=261223t1826"></script>
+  <script src="js/backend.js?v=261223t1826"></script>
+  <script src="js/gate.js?v=261223t1826"></script>
 </head>
-<body>
-<header class="topbar"><div class="wrap topbar-in">
-  <div class="logo"><svg viewBox="0 0 15 15" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="5" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="10" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="3" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="3" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="4" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="4" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="12" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="6" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="6" width="1" height="1" fill="#ffd166"/><rect x="8" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="6" width="1" height="1" fill="#ff8fb3"/><rect x="0" y="7" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="2" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="7" width="1" height="1" fill="#ffd166"/><rect x="7" y="7" width="1" height="1" fill="#9b1c40"/><rect x="8" y="7" width="1" height="1" fill="#ffd166"/><rect x="9" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="14" y="7" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="8" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="8" width="1" height="1" fill="#ffd166"/><rect x="8" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="8" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="12" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="10" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="10" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="11" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="11" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="5" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="10" y="14" width="1" height="1" fill="#ff8fb3"/></svg><span>Ôn tập THPT</span></div>
-  <div class="tb-right"><a class="link" href="#subjects" style="color:#fff">Môn học</a></div>
-</div></header>
+<body class="nha-trang">
+<header class="topbar"><div class="wrap topbar-in"><a class="logo" href="index.html"><span>Ôn tập THPT</span></a><div class="tb-right"></div></div></header>
 
-<section class="hero">
-  <div class="petals" aria-hidden="true"><i style="--x:3%;--s:6px;--d:9s;--l:-0s;--dx:-30px"></i><i style="--x:40%;--s:11px;--d:16s;--l:-3s;--dx:41px"></i><i style="--x:77%;--s:7px;--d:15s;--l:-6s;--dx:-52px"></i><i style="--x:20%;--s:12px;--d:14s;--l:-9s;--dx:63px"></i><i style="--x:57%;--s:8px;--d:13s;--l:-0s;--dx:-74px"></i><i style="--x:94%;--s:13px;--d:12s;--l:-3s;--dx:85px"></i><i style="--x:37%;--s:9px;--d:11s;--l:-6s;--dx:-36px"></i><i style="--x:74%;--s:14px;--d:10s;--l:-9s;--dx:47px"></i><i style="--x:17%;--s:10px;--d:9s;--l:-0s;--dx:-58px"></i><i style="--x:54%;--s:6px;--d:16s;--l:-3s;--dx:69px"></i><i style="--x:91%;--s:11px;--d:15s;--l:-6s;--dx:-80px"></i><i style="--x:34%;--s:7px;--d:14s;--l:-9s;--dx:31px"></i><i style="--x:71%;--s:12px;--d:13s;--l:-0s;--dx:-42px"></i><i style="--x:14%;--s:8px;--d:12s;--l:-3s;--dx:53px"></i><i style="--x:51%;--s:13px;--d:11s;--l:-6s;--dx:-64px"></i><i style="--x:88%;--s:9px;--d:10s;--l:-9s;--dx:75px"></i></div>
-  <div class="wrap">
-    <div><span class="chip">THPT 12</span>
-      <h1 style="font-size:clamp(2.1rem,4.8vw,3.6rem)">Ôn tập<br>Hóa, Sinh,<br>Công nghệ &amp; SAT</h1>
-      <p class="lead">Chọn môn học để bắt đầu. Hóa và Sinh có lý thuyết kèm mô phỏng tương tác và đề luyện theo cấu trúc THPT (18 trắc nghiệm · 4 đúng/sai · 6 trả lời ngắn), câu tính toán tự đổi số mỗi lần làm. Công nghệ 10–12 có lý thuyết từng bài kèm mô phỏng, kiểm tra nhanh theo chương, đề trắc nghiệm kiểu THPT, đề tự luận kiểu HSG TP.HCM và ô tìm kiếm toàn mục. Thêm bộ từ vựng SAT học bằng thẻ ghi nhớ kiểu Quizlet.</p>
-      <div class="hero-cta"><a class="btn" href="#subjects">Chọn môn học</a></div>
-    </div>
-    <div class="pixcard"><div class="pixpanel"><svg viewBox="0 0 15 15" aria-hidden="true" style="width:min(58%,210px)"><rect x="4" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="5" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="10" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="3" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="3" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="4" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="4" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="12" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="6" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="6" width="1" height="1" fill="#ffd166"/><rect x="8" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="6" width="1" height="1" fill="#ff8fb3"/><rect x="0" y="7" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="2" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="7" width="1" height="1" fill="#ffd166"/><rect x="7" y="7" width="1" height="1" fill="#9b1c40"/><rect x="8" y="7" width="1" height="1" fill="#ffd166"/><rect x="9" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="14" y="7" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="8" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="8" width="1" height="1" fill="#ffd166"/><rect x="8" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="8" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="12" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="10" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="10" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="11" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="11" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="5" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="10" y="14" width="1" height="1" fill="#ff8fb3"/></svg></div>
-      <div class="pixcap">4 môn + từ vựng SAT</div>
-      <div class="stats"><div class="stat"><b>10</b><span>Chuyên mục</span></div><div class="stat"><b id="st-exams" data-base="55">55</b><span>Đề luyện</span></div><div class="stat"><b>5.3k</b><span>Thẻ SAT</span></div></div>
-    </div>
+<main class="nha chia mon">
+  <section class="to"><div class="wrap"><h1>Hôm nay<br>ôn môn<br>gì?</h1></div></section>
+  <div class="wrap mon-than">
+    <section class="do" id="lam-do" hidden></section>
+    <nav class="mons" aria-label="Các môn thi học kì">
+      <a class="mon-o" data-mon="hoa" href="hoa.html"><b>Hóa học</b><small>29 đề</small></a>
+      <a class="mon-o" data-mon="ly" href="vat-ly.html"><b>Vật lý</b><small>23 đề</small></a>
+      <a class="mon-o" data-mon="sinh" href="sinh.html"><b>Sinh học</b><small>5 đề</small></a>
+      <a class="mon-o" data-mon="su" href="lich-su.html"><b>Lịch sử</b><small>56 câu</small></a>
+      <a class="mon-o" data-mon="dia" href="dia-li.html"><b>Địa lí</b><small>81 câu</small></a>
+      <a class="mon-o" data-mon="anh" href="tieng-anh.html"><b>Tiếng Anh</b><small>Unit 1 – 5</small></a>
+      <a class="mon-o" data-mon="van" href="ngu-van.html"><b>Ngữ văn</b><small>7 thẻ</small></a>
+      <a class="mon-o" data-mon="gdqp" href="gdqp.html"><b>GDQP – AN</b><small>59 câu</small></a>
+      <a class="mon-o" data-mon="cn" href="cong-nghe.html"><b>Công nghệ</b><small>26 đề</small></a>
+    </nav>
+
+    <a class="nha-choi" href="choi.html"><b>Phòng chơi</b><span>Leo tháp, bắt bài, phá két, ghép đôi, đúng chỗ, đấu đôi, săn quái. Câu trong trò là câu thật của từng môn.</span><i class="nha-quai" aria-hidden="true"></i></a>
+
+    <h2>Học thêm</h2>
+    <nav class="mons" aria-label="Học thêm">
+      <a class="mon-o" data-mon="sat" href="sat.html"><b>Từ vựng SAT</b><small>5.300 thẻ</small></a>
+      <a class="mon-o" data-mon="zh" href="tieng-trung.html"><b>Tiếng Trung</b><small>176 bài</small></a>
+      <a class="mon-o" data-mon="qa" href="quynh-anh.html"><b>Quiz của Quỳnh Anh</b><small>Sử, Địa</small></a>
+    </nav>
+
+    <section id="cham-hoc" class="hop-xh" hidden>
+      <h2>Top 5 chăm học</h2>
+      <p class="nhat">Tổng thời gian học và làm bài, chỉ tính lúc đang mở trang và có thao tác.</p>
+      <div id="cham-hoc-box"></div>
+    </section>
   </div>
-</section>
+</main>
 
-<section class="cream" id="cham-hoc" hidden><div class="wrap">
-  <h2 class="sec-title">Top 5 chăm học</h2>
-  <p class="sec-sub">Tổng thời gian học và làm bài trên web. Chỉ tính lúc đang mở trang và có thao tác.</p>
-  <div id="cham-hoc-box"></div>
-</div></section>
-
-<section class="cream" id="subjects"><div class="wrap">
-  <h2 class="sec-title">Chọn môn học</h2>
-  <p class="sec-sub">Hóa và Sinh có lý thuyết kèm mô phỏng và bộ đề luyện theo cấu trúc thi tốt nghiệp THPT (18 trắc nghiệm · 4 đúng/sai · 6 trả lời ngắn). Công nghệ 10–12 có lý thuyết từng bài kèm mô phỏng, đề trắc nghiệm, kiểm tra nhanh theo chương và đề tự luận kiểu HSG. Từ vựng SAT học bằng thẻ ghi nhớ, có chuỗi ngày học và ôn từ cũ.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))">
-    <div class="card">
-      <div class="no">01</div>
-      <div class="chap">Môn học</div>
-      <h3>Hóa học 12</h3>
-      <p>Chương 1: Ester – Lipid – Xà phòng và chất giặt rửa · Chương 2: Carbohydrate · Chương 3: Amine · Chương 4: Polymer · Chương 5: Pin điện và điện phân. Lý thuyết đầy đủ từng chương với 11 mô phỏng tương tác và 121 câu tự kiểm tra; 29 đề luyện (gồm đề ôn tập giữa kì I, cuối kì I và 4 đề trộn ngẫu nhiên từ kho câu hỏi), lời giải chi tiết từng câu.</p>
-      <div class="cardfoot"><span>29 đề · 11 mô phỏng</span><a class="btn" href="hoa.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">02</div>
-      <div class="chap">Môn học</div>
-      <h3>Sinh học 12</h3>
-      <p>Chương 1: Di truyền phân tử — DNA, gene, phiên mã, dịch mã, mã di truyền. Lý thuyết đầy đủ, 6 mô phỏng tương tác và 3 đề luyện thi; thêm 2 đề ôn cuối học kì I của THPT chuyên Lê Quý Đôn có lời giải từng câu.</p>
-      <div class="cardfoot"><span>5 đề · 6 mô phỏng</span><a class="btn" href="sinh.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">03</div>
-      <div class="chap">Môn học · GDPT 2018</div>
-      <h3>Công nghệ 10 – 12</h3>
-      <p>Lớp 10, 11, 12 theo hai định hướng Công nghiệp và Nông nghiệp. Lý thuyết từng bài kèm ghi nhớ, bẫy hay gặp, bảng so sánh, mô phỏng tương tác và câu hỏi tự kiểm tra chấm ngay; đề trắc nghiệm kiểu THPT (24 trắc nghiệm + 4 đúng/sai), kiểm tra nhanh từng chương, đề tự luận kiểu HSG TP.HCM có biểu điểm tự chấm và tìm kiếm toàn mục.</p>
-      <div class="cardfoot"><span id="cn-foot">Công nghệ 10 – 12</span><a class="btn" href="cong-nghe.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">04</div>
-      <div class="chap">Tiếng Anh · Digital SAT</div>
-      <h3>Từ vựng SAT</h3>
-      <p>Toàn bộ bảng SAT Vocabulary chia theo sheet và theo buổi: SAT Vocab v3.0, v2.1, tiền tố – hậu tố – gốc từ, từ cổ, từ vựng Toán SAT và kho mở rộng. Học kiểu Quizlet: thẻ ghi nhớ, chế độ Học, kiểm tra, ghép thẻ; có chuỗi ngày học, đếm số từ đã biết và tạo bài kiểm tra từ cũ.</p>
-      <div class="cardfoot"><span>5.300+ thẻ · 4 cách học</span><a class="btn" href="sat.html">Vào học</a></div>
-    </div>
-    <div class="card">
-      <div class="no">05</div>
-      <div class="chap">Ngoại ngữ · Tiếng Trung</div>
-      <h3>Tiếng Trung nhập môn</h3>
-      <p>Giáo trình 44 chương, 176 bài cho người Việt, đã kiểm tra và sửa lỗi. Nghe, xếp câu, viết pinyin có dấu; tập viết chữ Hán theo thứ tự nét (xem mẫu, đồ, che mẫu); ôn sau 1–3–7–14 ngày; XP, chuỗi ngày, tem và trò chơi.</p>
-      <div class="cardfoot"><span>176 bài · 131 chữ tập viết</span><a class="btn" href="tieng-trung.html">Vào học</a></div>
-    </div>
-    <div class="card">
-      <div class="no">06</div>
-      <div class="chap">Môn học · Học kì I</div>
-      <h3>Vật lý 12</h3>
-      <p>Chương 1: Vật lí nhiệt · Chương 2: Khí lí tưởng. Có 3 phần: ôn nhanh (công thức, cách làm, chỗ hay sai), làm theo phần (trắc nghiệm, đúng/sai, trả lời ngắn) và làm full đề (đề ôn thầy cô phát, đề cương của trường, 20 đề tự soạn). Có lời giải từng câu.</p>
-      <div class="cardfoot"><span>Ôn nhanh · Theo phần · Full đề</span><a class="btn" href="vat-ly.html">Vào học</a></div>
-    </div>
-    <div class="card">
-      <div class="no">07</div>
-      <div class="chap">Môn học · Học kì I</div>
-      <h3>GDQP – AN 12</h3>
-      <p>Bài 4: Chiến lược “diễn biến hòa bình”, bạo loạn lật đổ · Bài 5: Lực lượng vũ trang địa phương. 40 câu trắc nghiệm theo đề cương học kì I, câu hỏi liên hệ, luyện điền cụm từ và đề thử chấm ngay.</p>
-      <div class="cardfoot"><span>2 bài · Ôn thi HK1</span><a class="btn" href="gdqp.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">08</div>
-      <div class="chap">Môn học · Học kì I</div>
-      <h3>Lịch sử 12</h3>
-      <p>Đề cương học kì I của THPT chuyên Lê Quý Đôn: Liên hợp quốc, trật tự Ianta, ASEAN, Cách mạng tháng Tám, kháng chiến chống Pháp và chống Mỹ, bảo vệ Tổ quốc, Đổi mới. Có đáp án, giải thích, mốc cần nhớ và đề thử.</p>
-      <div class="cardfoot"><span>48 trắc nghiệm · 8 đúng/sai</span><a class="btn" href="lich-su.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">09</div>
-      <div class="chap">Quiz riêng · Lịch sử 12</div>
-      <h3>Quiz của Quỳnh Anh</h3>
-      <p>Trắc nghiệm kiểm tra kiến thức Lịch sử học kì I: ASEAN, Cách mạng tháng Tám, kháng chiến chống Pháp và chống Mỹ. Chấm ngay từng câu, có giải thích và nhớ lại các câu làm sai.</p>
-      <div class="cardfoot"><span>62 câu · 4 phần</span><a class="btn" href="quynh-anh.html">Vào làm</a></div>
-    </div>
-    <div class="card">
-      <div class="no">10</div>
-      <div class="chap">Môn học · Thẻ ôn nhanh</div>
-      <h3>Ngữ văn 12</h3>
-      <p>Cách trả lời từng dạng câu đọc hiểu (nhận biết, thông hiểu, vận dụng), lưu ý để không mất điểm, khung bài viết so sánh hai tác phẩm thơ, truyện, nhân vật và mẫu mở bài, kết bài.</p>
-      <div class="cardfoot"><span>7 thẻ · có bản PDF</span><a class="btn" href="ngu-van.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">11</div>
-      <div class="chap">Môn học · Học kì I</div>
-      <h3>Địa lí 12</h3>
-      <p>Đề cương cuối học kì I của THPT chuyên Lê Quý Đôn: vị trí địa lí, thiên nhiên, môi trường, dân cư, đô thị hóa, nông – lâm – thủy sản. Có đáp án, giải thích, cách tính từng bài trả lời ngắn, phần cần nhớ và đề thử.</p>
-      <div class="cardfoot"><span>54 trắc nghiệm · 9 đúng/sai · 18 trả lời ngắn</span><a class="btn" href="dia-li.html">Vào ôn tập</a></div>
-    </div>
-    <div class="card">
-      <div class="no">12</div>
-      <div class="chap">Môn học · Thẻ ôn nhanh</div>
-      <h3>Tiếng Anh 12</h3>
-      <p>Học kì I, Unit 1 – 5 sách Global Success: 81 từ và cụm từ hay gặp (có nút che nghĩa để tự dò), ngữ pháp từng unit viết thành công thức, cách làm từng dạng câu trong đề và 34 câu tự kiểm tra có giải thích.</p>
-      <div class="cardfoot"><span>10 thẻ · có bản PDF</span><a class="btn" href="tieng-anh.html">Vào ôn tập</a></div>
-    </div>
-  </div>
-</div></section>
-
-<footer class="foot"><div class="wrap"><span><b>Ôn tập THPT</b> · Hóa 12, Sinh 12, Công nghệ 10–12 &amp; Từ vựng SAT</span><span>Đáp án và lời giải do hệ thống tự tính, hãy đối chiếu với giáo viên khi cần.</span></div></footer>
-<script src="js/cham-hoc.js"></script>
-<script src="js/cn/books.js"></script>
-<script src="js/cn/manifest.js"></script>
-<script src="js/cn/cn-core.js"></script>
-<script src="js/cn/cn-index.js"></script>
+<footer class="foot"><div class="wrap"><span><b>Ôn tập THPT</b></span><span>Lời giải có phần do người soạn viết, chỗ nào khác thầy cô thì theo thầy cô.</span></div></footer>
+<script src="js/chung/ds.js?v=261223t1826"></script>
+<script src="js/chung/luu.js?v=261223t1826"></script>
+<script src="js/chung/hinh.js?v=261223t1826"></script>
+<script src="js/chung/khung.js?v=261223t1826"></script>
+<script>document.querySelector('.topbar .logo').insertAdjacentHTML('afterbegin', Khung.hoa());</script>
+<script src="js/trang-chu.js?v=261223t1826"></script>
+<script src="js/cham-hoc.js?v=261223t1826"></script>
 </body>
 </html>

@@ -197,7 +197,7 @@
       $('#sb-bars', body).innerHTML = s.map(function (x) {
         var w = 12 + x.r * 11, col = x.r < 3 ? '#c8301a' : x.r === 3 ? '#8a6d78' : x.r === 8 ? '#3b0a1a' : '#2e6fb5';
         return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="min-width:112px;font-weight:800">' + C(x.f) + '</span><span style="flex:1"><span style="display:block;height:16px;width:' + w + '%;background:' + col + ';border:2px solid #3b0a1a"></span></span></div>';
-      }).join('') + '<p style="margin:8px 0 0;font-size:.8rem;color:var(--muted)">Thanh càng dài, tính base càng mạnh (chỉ so sánh thứ tự, không theo tỉ lệ).</p>';
+      }).join('') + '<p style="margin:8px 0 0;font-size:.8rem;color:var(--muc2)">Thanh càng dài, tính base càng mạnh (chỉ so sánh thứ tự, không theo tỉ lệ).</p>';
       $('#sb-out', body).innerHTML = '<h5>Thứ tự lực base tăng dần</h5><p class="big-f" style="font-size:1.15rem">' + s.map(function (x) { return C(x.f); }).join(' &lt; ') + '</p><h5>Vì sao</h5><ul>' +
         s.map(function (x) { return '<li><b>' + C(x.f) + '</b> (' + x.name + '): ' + C(x.why) + '</li>'; }).join('') + '</ul>';
     }
@@ -210,7 +210,7 @@
     var body = $('.sim-body', root), st = { s: 'ma', r: 'qt' };
     body.innerHTML = '<div class="ctl"><span>① Chọn amine</span><div id="sl-s"></div></div><div class="ctl"><span>② Chọn thuốc thử</span><div id="sl-r"></div></div>' +
       '<div class="tube-wrap"><div class="stage" id="sl-tube"></div><div class="out" id="sl-out" style="margin-top:0" aria-live="polite"></div></div>' +
-      '<h5 style="margin:18px 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--burg-600)">Bảng tổng hợp (bấm vào ô để xem)</h5><div class="tbl" id="sl-mx"></div>';
+      '<h5 style="margin:18px 0 6px;font-size:.78rem;color:var(--in)">Bảng tổng hợp (bấm vào ô để xem)</h5><div class="tbl" id="sl-mx"></div>';
     LT.picks($('#sl-s', body), SUBS.map(function (x) { return { id: x.id, label: x.name }; }), st.s, function (v) { st.s = v; draw(); });
     LT.picks($('#sl-r', body), RG.map(function (x) { return { id: x.id, label: C(x.name) }; }), st.r, function (v) { st.r = v; draw(); });
     function tube(k) {

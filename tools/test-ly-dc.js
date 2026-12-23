@@ -36,6 +36,5 @@ D.short.forEach(function (q, i) {
 // Ma trận: đủ câu cho đề thử 8/10 TN, 3/1 Đ-S, 2/4 TLN
 function n(l, c) { return l.filter(function (q) { return q.ch === c; }).length; }
 assert(n(D.mcq, 1) >= 8 && n(D.mcq, 2) >= 10 && n(D.tf, 1) >= 3 && n(D.tf, 2) >= 1 && n(D.short, 1) >= 2 && n(D.short, 2) >= 4);
-var html = fs.readFileSync(path.join(ROOT, 'vat-ly-de-cuong.html'), 'utf8');
-assert(html.indexOf('js/ly/dc-data.js') > 0 && html.indexOf('js/ly/dc-app.js') > 0);
+assert(fs.readFileSync(path.join(ROOT, 'js/chung/ds.js'), 'utf8').indexOf('js/ly/dc-data.js') > 0, 'js/chung/ds.js chưa nạp dc-data.js');
 console.log('OK: ' + D.mcq.length + ' trắc nghiệm, ' + D.tf.length + ' đúng/sai, ' + D.short.length + ' trả lời ngắn, khớp đáp án của trường.');

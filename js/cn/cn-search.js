@@ -48,7 +48,7 @@
 
   // ---------- Giao diện ----------
   function shell() {
-    var h = UI.topbar('Tìm kiếm', UI.link('cong-nghe.html', 'Mục lục') + UI.link('cong-nghe-de.html', 'Luyện đề') + UI.link('cong-nghe-mo-phong.html', 'Mô phỏng') + UI.link('index.html', 'Trang chủ'));
+    var h = UI.topbar('Tìm kiếm', UI.link('cong-nghe.html#on', 'Mục lục') + UI.link('cong-nghe.html#full-de', 'Luyện đề') + UI.link('cong-nghe-mo-phong.html', 'Mô phỏng') + UI.link('index.html', 'Trang chủ'));
     h += '<section class="cream cn-find"><div class="wrap"><h1 class="sec-title">Tìm trong Công nghệ</h1>' +
       '<p class="sec-sub" id="cn-lead">Gõ từ khóa, có dấu hay không dấu đều được.</p>' +
       '<form class="cn-find-form" role="search" id="cn-form"><input type="search" id="cn-q" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ: động cơ 4 kì, vạch màu điện trở, bón phân…" aria-label="Từ khóa tìm kiếm"><button class="btn" type="submit">Tìm</button></form>' +

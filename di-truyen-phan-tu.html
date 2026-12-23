@@ -5,161 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Di truyền phân tử – Ôn thi</title>
 <meta name="description" content="Sinh học 12 – Di truyền phân tử: lý thuyết, mô phỏng tương tác và đề luyện theo cấu trúc THPT.">
-<meta name="theme-color" content="#7a1633">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#ffc2d6">
+  <link rel="icon" href="img/hoa.svg" type="image/svg+xml">
+  <script src="js/den.js?v=261223t1826"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..700&amp;family=IBM+Plex+Sans:ital,wght@0,400..700;1,400&amp;display=swap">
+<link rel="stylesheet" href="css/style.css?v=261223t1826">
 <style>
-:root{
---burg-900:#3b0a1a;--burg-800:#5a1028;--burg-700:#7a1633;--burg-600:#9b1c40;
---pink-500:#ff8fb3;--pink-300:#ffc2d6;--pink-100:#ffe6ee;--pink-50:#fff3f7;
---cream:#fff8fa;--ink:#2a0a14;--muted:#6d4a57;--card:#ffffff;
---ok:#17703f;--ok-soft:#dff5e8;--bad:#c8301a;--bad-soft:#ffe3dc;
---hard:5px 5px 0 var(--burg-900);
---font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
---pixel:"Silkscreen","Courier New",monospace;
---A:#e0533d;--T:#2e8bd6;--G:#2f9e5a;--C:#e0a526;--U:#9b59d0;--old:#26307a;--new:#f08a3c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--font)}
-.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
-.topbar .wrap{padding:0 16px}
-h1{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;color:var(--burg-800);margin:.3em 0 .2em}
-h2{font-size:1.25rem;font-weight:900;text-transform:uppercase;letter-spacing:.01em;color:var(--burg-700);margin:1.8em 0 .6em;padding-bottom:.3em;border-bottom:3px solid var(--burg-700)}
-h3{font-size:1.02rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:1.2em 0 .4em;color:var(--burg-700)}
-.sub{color:var(--muted);margin:0}
-.topbar{position:sticky;top:0;z-index:40;background:var(--burg-700);color:#fff;border-bottom:2px solid var(--pink-500)}
-.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;flex-wrap:nowrap;padding:3px 0}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;font-size:.82rem;color:inherit;text-decoration:none;flex-shrink:0;white-space:nowrap}
-.logo svg{width:20px;height:20px;flex:none}
-.logo small{font-weight:500;opacity:.75;text-transform:none;letter-spacing:0;margin-left:4px}
-.tb-right{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
-.tb-right .link{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:4px 6px}
-.tabs{display:flex;gap:8px;margin:16px 0}
-.tab{flex:1;padding:10px;border:2px solid var(--burg-900);background:#fff;color:var(--ink);font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;box-shadow:3px 3px 0 var(--burg-900);transition:transform .08s,box-shadow .08s}
-.tab:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--burg-900)}
-.tab.on{background:var(--burg-700);color:#fff;box-shadow:3px 3px 0 var(--pink-500)}
-.card{background:#fff;border:2px solid var(--burg-900);box-shadow:var(--hard);padding:16px 18px;margin:14px 0}
-.sim{border:2px solid var(--burg-700);background:var(--pink-50);box-shadow:6px 6px 0 var(--pink-500);padding:16px 18px;margin:18px 0}
-.sim>.lbl{display:inline-block;background:var(--burg-700);color:var(--pink-500);font-size:.7rem;font-weight:800;padding:4px 10px;margin-bottom:8px;letter-spacing:.08em;text-transform:uppercase}
-ul{padding-left:1.2em;margin:.3em 0}li{margin:.2em 0}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{border:1px solid var(--pink-300);padding:8px;text-align:left;vertical-align:top}
-th{background:var(--pink-50);color:var(--burg-700);text-transform:uppercase;font-size:.76rem;letter-spacing:.03em}
-.tbl{overflow-x:auto}
-.key{background:var(--pink-50);border:2px solid var(--burg-900);border-left:6px solid var(--pink-500);padding:10px 14px;margin:10px 0}
-.trap{background:var(--bad-soft);border:2px solid var(--bad);padding:10px 14px;margin:10px 0}
-.analogy{background:var(--ok-soft);border:2px solid var(--ok);padding:10px 14px;margin:10px 0}
-input[type=text],select{font:inherit;padding:9px 11px;border:2px solid var(--burg-900);border-radius:0;background:#fff;color:var(--ink);width:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.btn{padding:9px 16px;border:2px solid var(--burg-900);border-radius:0;background:var(--pink-500);color:var(--burg-900);font:inherit;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;box-shadow:4px 4px 0 var(--burg-900);transition:transform .08s,box-shadow .08s}
-.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--burg-900)}
-.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--burg-900)}
-.btn.ghost{background:transparent;color:var(--burg-900);box-shadow:none}
-.btn.ghost:hover{background:var(--pink-50);transform:none;box-shadow:none}
-.btn.sm{padding:6px 12px;font-size:.72rem;box-shadow:3px 3px 0 var(--burg-900)}
-.seq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;letter-spacing:.5px;overflow-x:auto;white-space:nowrap;padding:4px 0}
-.nt{display:inline-block;width:20px;text-align:center;font-weight:800;color:#fff;border-radius:0;margin:1px 0}
-.nA{background:var(--A)}.nT{background:var(--T)}.nG{background:var(--G)}.nC{background:var(--C)}.nU{background:var(--U)}
-.bond{display:inline-block;width:20px;text-align:center;color:var(--muted);font-size:11px;line-height:1}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
-.stat{background:var(--pink-50);border:2px solid var(--burg-900);padding:8px 10px}
-.stat b{display:block;font:400 1.2rem/1.3 var(--pixel);color:var(--burg-700)}
-.stat span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.meter{height:10px;background:var(--pink-100);border:1px solid var(--burg-900);overflow:hidden;margin-top:6px}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pink-500),var(--burg-700))}
-.mols{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.mol{display:flex;flex-direction:column;gap:3px;padding:6px;border:2px solid var(--burg-900)}
-.mol i{display:block;width:46px;height:7px}
-.mol .o{background:var(--old)}.mol .n{background:var(--new)}
-.legend{display:flex;gap:14px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
-.legend i{display:inline-block;width:18px;height:8px;margin-right:4px;vertical-align:middle}
-.codons{display:flex;flex-wrap:wrap;gap:4px;margin-top:22px}
-.cd{position:relative;font-family:ui-monospace,Menlo,monospace;font-weight:800;padding:6px 6px;border:2px solid var(--burg-900);background:#fff;min-width:52px;text-align:center}
-.cd small{display:block;font-weight:600;font-size:.72rem;color:var(--muted)}
-.cd.stop{border-color:var(--bad);color:var(--bad)}
-.cd.start{border-color:var(--ok);color:var(--ok)}
-.cd.pre{opacity:.35}
-.cd .site{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:800;background:var(--burg-700);color:var(--pink-500);padding:0 6px;letter-spacing:.04em;text-transform:uppercase}
-.chain{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;min-height:34px}
-.aa{background:var(--ok);color:#fff;border:2px solid var(--burg-900);padding:4px 10px;font-weight:700;font-size:.85rem}
-.aa.f{background:var(--burg-600)}
-.ctab{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
-.cc{padding:4px;border:1px solid var(--pink-300);text-align:center;background:#fff}
-.cc.hl{background:var(--burg-700);color:var(--pink-500);border-color:var(--burg-700)}
-.cc.st{color:var(--bad)}
-.aabtns{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
-.exbar{display:flex;height:34px;overflow:hidden;margin:6px 0;font-size:.75rem;font-weight:800;color:#fff;border:2px solid var(--burg-900)}
-.exbar div{display:flex;align-items:center;justify-content:center;min-width:24px}
-.ex{background:var(--burg-700)}.in{background:var(--muted)}
-svg text{fill:var(--ink);font-family:var(--font)}
-.step-cap{min-height:3.2em;margin-top:6px}
-/* exam (đồng bộ với môn Hóa: opts dạng nút, tf dạng nút Đúng/Sai, có palette câu) */
-.exsel{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.tag{display:inline-block;background:var(--burg-700);color:var(--pink-500);font:800 .68rem/1 var(--font);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;margin-left:6px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
-.mode{text-align:left;background:#fff;border:2px solid var(--burg-900);padding:14px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--hard);cursor:pointer;font:inherit}
-.mode b{font-weight:900;text-transform:uppercase;font-size:1rem}
-.mode small{color:var(--muted);font-size:.85rem}
-.mode.on{background:var(--burg-700);color:#fff;box-shadow:5px 5px 0 var(--pink-500)}
-.mode.on small{color:var(--pink-300)}
-@media (max-width:600px){.modes{grid-template-columns:1fr}}
-.exambar{position:sticky;top:44px;z-index:6;background:var(--cream);border-bottom:2px solid var(--burg-900);padding:10px 0;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.timer{font:400 1.2rem/1 var(--pixel);color:var(--burg-700)}
-.layout{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:start}
-.palette{position:sticky;top:132px;background:#fff;border:2px solid var(--burg-900);box-shadow:var(--hard);padding:14px}
-.palette h4{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;color:var(--burg-700)}
-.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.pgrid a{display:block;text-align:center;font:400 .8rem/1 var(--pixel);padding:7px 0;border:2px solid var(--burg-900);color:var(--burg-900);text-decoration:none;background:#fff}
-.pgrid a:hover{background:var(--pink-100)}
-.pgrid a.done{background:var(--burg-700);color:var(--pink-500)}
-.q{background:#fff;border:2px solid var(--burg-900);box-shadow:5px 5px 0 var(--pink-300);padding:16px 18px;margin:20px 0;scroll-margin-top:140px}
-.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-.qnum{font:400 .8rem/1 var(--pixel);background:var(--burg-700);color:var(--pink-500);padding:6px 10px;text-transform:uppercase}
-.qtext{margin-bottom:12px}
-.badge{font-size:.68rem;padding:3px 9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:2px solid currentColor}
-.badge.ok{background:var(--ok-soft);color:var(--ok)}
-.badge.bad{background:var(--bad-soft);color:var(--bad)}
-.badge.part{background:#fff0c9;color:#8a5a00}
-.badge.skip{background:#eee;color:#555}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{text-align:left;display:flex;gap:10px;background:#fff;border:2px solid var(--burg-900);padding:10px 12px;font:inherit;cursor:pointer;width:100%}
-.opt b{font:400 .85rem/1.6 var(--pixel);color:var(--burg-600)}
-.opt:hover:not(:disabled){background:var(--pink-50);box-shadow:3px 3px 0 var(--burg-900);transform:translate(-1px,-1px)}
-.opt.sel{background:var(--burg-700);color:#fff}
-.opt.sel b{color:var(--pink-500)}
-.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink);box-shadow:3px 3px 0 var(--ok)}
-.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink);box-shadow:3px 3px 0 var(--bad)}
-.opt.right b::after{content:" ✓"}
-.opt.wrong b::after{content:" ✗"}
-.opt:disabled{cursor:default}
-.tfrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--burg-900);margin-bottom:10px;background:#fff}
-.tfrow.right{border-color:var(--ok);background:var(--ok-soft)}
-.tfrow.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.tftext{flex:1}
-.tfbtns{display:flex;gap:6px;flex-shrink:0}
-.tfb{border:2px solid var(--burg-900);background:#fff;padding:6px 14px;font:800 .78rem/1.4 var(--font);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
-.tfb:hover:not(:disabled){background:var(--pink-100)}
-.tfb.sel{background:var(--burg-700);color:var(--pink-500)}
-.tfb:disabled{cursor:default}
-.short{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
-.short input{width:min(100%,220px);padding:9px 11px;border:2px solid var(--burg-900);border-radius:0;background:#fff;color:var(--ink);font:inherit}
-.keyline{flex-basis:100%;color:var(--ok);font-weight:700}
-.explain{margin-top:14px;padding:12px 16px;background:var(--pink-50);border:2px dashed var(--burg-600);font-size:.95rem}
-.explain b{display:block;margin-bottom:4px;text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;color:var(--burg-600)}
-.resultband{background:var(--burg-700);color:#fff;border:2px solid var(--burg-900);box-shadow:var(--hard);padding:24px 20px;margin:16px 0 24px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-.big{font:400 clamp(2.6rem,8vw,3.6rem)/1 var(--pixel);color:var(--pink-500)}
-.big small{font-size:1.3rem;color:#fff;opacity:.8}
-.parts{list-style:none;display:flex;gap:12px;padding:0;margin:12px 0 16px;flex-wrap:wrap}
-.parts li{border:2px solid var(--pink-500);padding:6px 12px;font-size:.85rem}
-.parts b{font-family:var(--pixel);font-weight:400;color:var(--pink-500)}
-.rbtns{display:flex;gap:14px;flex-wrap:wrap}
-.hide{display:none!important}
-.note{color:var(--muted);font-size:.9rem}
-.mini{width:100%;font-size:.9rem;margin:8px 0}
-.mini td,.mini th{padding:5px 8px;text-align:center;border:1px solid var(--pink-300)}
-@media (max-width:700px){.layout{grid-template-columns:1fr}.palette{display:none}.opts{grid-template-columns:1fr}.tfrow{flex-direction:column;align-items:stretch}.tfbtns{justify-content:flex-end}}
-@media (max-width:600px){.logo small{display:none}}
-@media (max-width:520px){.logo span{display:none}.tb-right .link{font-size:.66rem;padding:4px}}
+:root{ --A: #e0533d; --T: #2e8bd6; --G: #2f9e5a; --C: #e0a526; --U: #9b59d0; --old: #26307a; --new: #f08a3c; }
+
+
+.wrap{ max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+.topbar .wrap{ padding: 0 16px; }
+
+h2{ font-size: 1.94rem; font-weight: 700; color: var(--do); margin: 1.8em 0 .6em; padding-bottom: .3em; border-bottom: 3px solid var(--ke); }
+h3{ font-size: 1.58rem; font-weight: 700; margin: 1.2em 0 .4em; color: var(--do); }
+.sub{ color: var(--muc2); margin: 0; }
+
+
+
+
+
+
+
+.tabs{ display: flex; gap: 8px; margin: 16px 0; }
+.tab{ flex: 1; padding: 10px; border: 0; border-bottom: 3px solid var(--ke); background: var(--nen); color: var(--muc); font: inherit; font-weight: 600; cursor: pointer; }
+.tab:hover{ transform: translate(1px,1px); }
+.tab.on{ background: var(--nut); color: var(--nutmuc); }
+.card{ background: var(--nen); border: 0; border-bottom: 3px solid var(--ke); padding: 16px 18px; margin: 14px 0; }
+.sim{ border: 0; border-bottom: 3px solid var(--ke); background: var(--nen2); padding: 16px 18px; margin: 18px 0; }
+.sim>.lbl{ display: inline-block; background: var(--nut); color: var(--nutmuc); font-size: .86rem; font-weight: 600; padding: 4px 10px; margin-bottom: 8px; }
+ul{ padding-left: 1.2em; margin: .3em 0; }li{ margin: .2em 0; }
+
+
+
+.tbl{ overflow-x: auto; }
+.key{ background: var(--nen2); border: 0; border-bottom: 3px solid var(--ke); border-left: 0; padding: 10px 14px; margin: 10px 0; }
+.trap{ background: var(--sainen); border: 0; border-bottom: 2px solid var(--sai); padding: 10px 14px; margin: 10px 0; }
+.analogy{ background: var(--oknen); border: 0; border-bottom: 2px solid var(--ok); padding: 10px 14px; margin: 10px 0; }
+input[type=text],select{ font: inherit; padding: 9px 11px; border: 0; border-bottom: 3px solid var(--ke); border-radius: 0; background: var(--nen); color: var(--muc); width: 100%; }
+.row{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+
+
+
+
+
+.luyen{ display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
+
+
+.seq{ font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 15px; overflow-x: auto; white-space: nowrap; padding: 4px 0; }
+.nt{ display: inline-block; width: 20px; text-align: center; font-weight: 600; color: inherit; border-radius: 0; margin: 1px 0; }
+.nA{ background: var(--A); }.nT{ background: var(--T); }.nG{ background: var(--G); }.nC{ background: var(--C); }.nU{ background: var(--U); }
+.bond{ display: inline-block; width: 20px; text-align: center; color: var(--muc2); font-size: 11px; line-height: 1; }
+.stats{ display: grid; grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); gap: 8px; margin-top: 10px; }
+.stat{ background: var(--nen2); border: 0; border-bottom: 3px solid var(--ke); padding: 8px 10px; }
+.stat b{ display: block; font: 700 2.1rem/1 var(--to); color: var(--do); }
+.stat span{ font-size: .86rem; color: var(--muc2); }
+.meter{ height: 10px; background: var(--hong2); border: 0; border-bottom: 3px solid var(--ke); overflow: hidden; margin-top: 6px; }
+.meter i{ display: block; height: 100%; background: linear-gradient(90deg,var(--canh),var(--nut)); }
+.mols{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mol{ display: flex; flex-direction: column; gap: 3px; padding: 6px; border: 0; border-bottom: 3px solid var(--ke); }
+.mol i{ display: block; width: 46px; height: 7px; }
+.mol .o{ background: var(--old); }.mol .n{ background: var(--new); }
+.legend{ display: flex; gap: 14px; font-size: .85rem; color: var(--muc2); flex-wrap: wrap; }
+.legend i{ display: inline-block; width: 18px; height: 8px; margin-right: 4px; vertical-align: middle; }
+.codons{ display: flex; flex-wrap: wrap; gap: 4px; margin-top: 22px; }
+.cd{ position: relative; font-family: ui-monospace,Menlo,monospace; font-weight: 600; padding: 6px 6px; border: 0; border-bottom: 3px solid var(--ke); background: var(--nen); min-width: 52px; text-align: center; }
+.cd small{ display: block; font-weight: 600; font-size: .86rem; color: var(--muc2); }
+.cd.stop{ border-color: var(--sai); color: var(--sai); }
+.cd.start{ border-color: var(--ok); color: var(--ok); }
+.cd.pre{ opacity: .35; }
+.cd .site{ position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: .86rem; font-weight: 600; background: var(--nut); color: var(--nutmuc); padding: 0 6px; }
+.chain{ display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; min-height: 34px; }
+.aa{ background: var(--ok); color: inherit; border: 0; border-bottom: 3px solid var(--ke); padding: 4px 10px; font-weight: 700; font-size: .85rem; }
+.aa.f{ background: var(--nut); color: var(--nutmuc); }
+.ctab{ display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; font-family: ui-monospace,Menlo,monospace; font-size: .86rem; }
+.cc{ padding: 4px; border: 0; border-bottom: 3px solid var(--hong2); text-align: center; background: var(--nen); }
+.cc.hl{ background: var(--nut); color: var(--nutmuc); border-color: var(--ke); }
+.cc.st{ color: var(--sai); }
+.aabtns{ display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.exbar{ display: flex; height: 34px; overflow: hidden; margin: 6px 0; font-size: .86rem; font-weight: 600; color: inherit; border: 0; border-bottom: 3px solid var(--ke); }
+.exbar div{ display: flex; align-items: center; justify-content: center; min-width: 24px; }
+.ex{ background: var(--nut); color: var(--nutmuc); }.in{ background: var(--muc2); }
+svg text{ fill: var(--muc); font-family: var(--doc); }
+.step-cap{ min-height: 3.2em; margin-top: 6px; }
+.note{ color: var(--muc2); font-size: .9rem; }
+@media (max-width:600px){.logo small{ display: none; }}
+@media (max-width:520px){.logo span{ display: none; }}
 </style>
   <script src="js/firebase-config.js"></script>
   <script src="js/backend.js"></script>
@@ -170,14 +103,8 @@ svg text{fill:var(--ink);font-family:var(--font)}
 <a class="logo" href="sinh.html"><svg viewBox="0 0 15 15" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="5" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="10" y="0" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="1" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="1" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="2" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="2" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="3" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="3" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="3" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="4" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="4" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="4" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="5" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="12" y="5" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="6" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="6" width="1" height="1" fill="#ffd166"/><rect x="8" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="6" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="6" width="1" height="1" fill="#ff8fb3"/><rect x="0" y="7" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="2" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="7" width="1" height="1" fill="#ffd166"/><rect x="7" y="7" width="1" height="1" fill="#9b1c40"/><rect x="8" y="7" width="1" height="1" fill="#ffd166"/><rect x="9" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="7" width="1" height="1" fill="#ffd3e2"/><rect x="14" y="7" width="1" height="1" fill="#ff8fb3"/><rect x="1" y="8" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="3" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="8" width="1" height="1" fill="#ffd166"/><rect x="8" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="8" width="1" height="1" fill="#ffd3e2"/><rect x="13" y="8" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="9" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="12" y="9" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="10" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="10" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="10" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="11" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="8" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="11" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="11" width="1" height="1" fill="#ff8fb3"/><rect x="2" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="4" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="7" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="9" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="12" width="1" height="1" fill="#ffd3e2"/><rect x="12" y="12" width="1" height="1" fill="#ff8fb3"/><rect x="3" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="5" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="6" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="8" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="10" y="13" width="1" height="1" fill="#ffd3e2"/><rect x="11" y="13" width="1" height="1" fill="#ff8fb3"/><rect x="4" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="5" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="9" y="14" width="1" height="1" fill="#ff8fb3"/><rect x="10" y="14" width="1" height="1" fill="#ff8fb3"/></svg><span>Sinh 12<small>Di truyền phân tử</small></span></a>
 <div class="tb-right"><a class="link" href="hoa.html">Hóa 12</a><a class="link" href="sinh.html">Sinh 12</a><a class="link" href="index.html">Trang chủ</a></div>
 </div></header>
+<section class="hero" data-quai="sinh"><div class="wrap"><div><h1>Di truyền phân tử</h1><p class="lead">Sinh học 12 – Chương 1 · Bài 1: DNA và tái bản DNA · Bài 2: Gene, hệ gene và quá trình truyền đạt thông tin di truyền</p><div class="hero-cta"><a class="btn" href="sinh.html#full-de/dt">Làm 3 đề của chương này</a> <a class="btn ghost" href="sinh.html#theo-phan/c:pt">Luyện theo từng bài</a></div></div></div></section>
 <div class="wrap">
-<h1>Di truyền phân tử</h1>
-<p class="sub">Sinh học 12 – Chương 1 · Bài 1: DNA và tái bản DNA · Bài 2: Gene, hệ gene và quá trình truyền đạt thông tin di truyền</p>
-
-<div class="tabs">
-<button class="tab on" data-t="kt">📘 Kiến thức + mô phỏng</button>
-<button class="tab" data-t="de">📝 Luyện đề</button>
-</div>
 
 <!-- ================= KIẾN THỨC ================= -->
 <section id="kt">
@@ -429,29 +356,9 @@ svg text{fill:var(--ink);font-family:var(--font)}
 </div>
 </section>
 
-<!-- ================= ĐỀ ================= -->
-<section id="de" class="hide">
-<div class="card">
-<b>Bộ 3 đề luyện – Di truyền phân tử</b> <span class="tag">Cấu trúc thi TN THPT</span>
-<p class="note" style="margin:.4em 0 0">Mỗi đề gồm 28 câu, làm trong 50 phút.
-<br>• Phần I: 18 câu × 0,25đ.
-<br>• Phần II: 4 câu đúng/sai. Đúng 1 ý được 0,1đ; 2 ý 0,25đ; 3 ý 0,5đ; cả 4 ý 1đ.
-<br>• Phần III: 6 câu trả lời ngắn × 0,25đ, đáp án tối đa 4 kí tự.
-<br>Đề 1 tập trung vào DNA và tái bản; Đề 2 vào gene, phiên mã, RNA; Đề 3 vào mã di truyền, dịch mã và câu tổng hợp.</p>
-</div>
-<div class="modes" id="modeSel">
-<button type="button" class="mode on" data-mode="thi"><b>Thi thử</b><small>50 phút, chấm điểm khi nộp bài</small></button>
-<button type="button" class="mode" data-mode="luyen"><b>Luyện tập</b><small>Không giới hạn giờ, xem đáp án ngay từng câu</small></button>
-</div>
-<div class="exsel" id="exSel"></div>
-<div id="exArea"></div>
-</section>
 </div>
 
 <script>
-/* ---------- tabs ---------- */
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.getElementById('kt').classList.toggle('hide',t.dataset.t!=='kt');document.getElementById('de').classList.toggle('hide',t.dataset.t!=='de');if(t.dataset.t==='de')startTimer();window.scrollTo(0,0)});
-
 const nt=c=>`<span class="nt n${c}">${c}</span>`;
 const COMP={A:'T',T:'A',G:'C',C:'G'};
 
@@ -577,277 +484,7 @@ document.getElementById('seqIn').oninput=buildTL;document.getElementById('seqTyp
 document.querySelectorAll('[data-seq]').forEach(b=>b.onclick=()=>{const [s,t]=b.dataset.seq.split('|');document.getElementById('seqIn').value=s;document.getElementById('seqType').value=t;buildTL()});
 buildTL();
 
-/* ================= EXAMS ================= */
-const EXAMS=[
-{name:"Đề 1 · DNA & tái bản",
-p1:[
-["Các nucleotide trên cùng một mạch DNA liên kết với nhau bằng",["liên kết hydrogen giữa các base","liên kết cộng hoá trị giữa đường của nucleotide này với nhóm phosphate của nucleotide kế tiếp","liên kết peptide","liên kết ion giữa các base"],1,"Trong một mạch, các nucleotide nối với nhau bằng liên kết cộng hoá trị đường – phosphate. Liên kết hydrogen là liên kết giữa hai mạch."],
-["Giữa G và C trên hai mạch của DNA có bao nhiêu liên kết hydrogen?",["1","2","3","4"],2,"G–C có 3 liên kết hydrogen, A–T có 2."],
-["Một mạch DNA có trình tự 5'–ATGCTA–3'. Mạch bổ sung của nó là",["5'–TACGAT–3'","3'–TACGAT–5'","3'–UACGAU–5'","5'–ATGCTA–3'"],1,"Theo NTBS và nguyên tắc ngược chiều, mạch bổ sung là 3'–TACGAT–5'. Phương án 5'–TACGAT–3' sai chiều."],
-["Thành phần nào sau đây KHÔNG có trong cấu tạo của nucleotide DNA?",["Nhóm phosphate","Đường deoxyribose","Base nitrogen","Đường ribose"],3,"Ribose có trong RNA. DNA chứa deoxyribose."],
-["Theo mô hình Watson – Crick, mỗi chu kì xoắn của DNA",["dài 3,4 nm và gồm 10 cặp nucleotide","dài 0,34 nm và gồm 1 cặp nucleotide","dài 2 nm và gồm 20 cặp nucleotide","dài 34 nm và gồm 100 cặp nucleotide"],0,"Mỗi chu kì xoắn dài 3,4 nm, có 10 cặp nucleotide, mỗi cặp cách nhau 0,34 nm."],
-["Vai trò của đoạn mồi trong tái bản DNA là",["nối các đoạn Okazaki","cung cấp đầu 3'-OH để DNA polymerase bắt đầu gắn nucleotide","tháo xoắn phân tử DNA","xác định điểm kết thúc tái bản"],1,"DNA polymerase chỉ gắn nucleotide vào đầu 3'-OH có sẵn, nên cần đoạn mồi."],
-["Đoạn Okazaki là",["đoạn RNA mồi","đoạn DNA ngắn được tổng hợp trên mạch gián đoạn","đoạn intron bị cắt khỏi tiền mRNA","đoạn DNA ở đầu mút NST"],1,"Mạch gián đoạn được tổng hợp thành từng đoạn ngắn gọi là đoạn Okazaki."],
-["Sau khi các đoạn Okazaki được tổng hợp, enzyme loại bỏ đoạn mồi và tổng hợp đoạn DNA thay thế là",["DNA polymerase","ligase","RNA polymerase","enzyme tách mạch"],0,"Theo SGK, DNA polymerase loại bỏ mồi và thay bằng DNA, sau đó ligase nối các đoạn."],
-["Một đơn vị tái bản gồm",["một chạc sao chép","hai chạc sao chép cùng xuất phát từ một điểm khởi đầu (Ori)","toàn bộ phân tử DNA","một đoạn Okazaki"],1,"Tái bản đi theo hai hướng ngược nhau từ Ori, tạo nên một đơn vị tái bản gồm hai chạc chữ Y."],
-["Tại một chạc sao chép, mạch mới được tổng hợp liên tục khi mạch khuôn có chiều",["5'→3' tính theo hướng chạc tháo xoắn","3'→5' tính theo hướng chạc tháo xoắn","bất kì chiều nào","chiều do enzyme ligase quyết định"],1,"Mạch mới luôn kéo dài 5'→3'. Nếu khuôn chạy 3'→5' theo hướng chạc thì mạch mới đi cùng hướng chạc, nên được tổng hợp liên tục."],
-["Kết quả của một lần tái bản từ một phân tử DNA là",["hai DNA con, một DNA hoàn toàn cũ và một DNA hoàn toàn mới","hai DNA con giống nhau và giống DNA mẹ, mỗi DNA có một mạch cũ và một mạch mới","bốn DNA con giống nhau","một DNA con và một phân tử RNA"],1,"Đây là nguyên tắc bán bảo toàn."],
-["Số điểm khởi đầu sao chép trên một phân tử DNA của sinh vật nhân sơ là",["1","2","nhiều","không có"],0,"DNA nhân sơ chỉ có một Ori. DNA nhân thực có nhiều Ori."],
-["Loại base nitrogen nào có trong DNA nhưng KHÔNG có trong RNA?",["Adenine","Guanine","Thymine","Cytosine"],2,"T chỉ có ở DNA. U chỉ có ở RNA."],
-["Nhờ đặc điểm nào mà thông tin di truyền trong DNA được truyền đạt gần như nguyên vẹn qua các thế hệ tế bào?",["DNA có kích thước lớn","Sự kết cặp đặc hiệu A – T và G – C","DNA nằm trong nhân","DNA có nhiều gene"],1,"Kết cặp đặc hiệu giúp tái bản chính xác."],
-["Protein tạo nên tính trạng nhưng không đảm nhận được chức năng vật chất di truyền, chủ yếu vì protein",["có cấu trúc không gian","không có khả năng tự tái bản theo nguyên tắc bổ sung","có kích thước nhỏ hơn DNA","được cấu tạo từ 20 loại amino acid"],1,"Vật chất di truyền phải tự sao chép chính xác được. Protein không có cơ chế bắt cặp bổ sung để làm điều này."],
-["Ứng dụng nào sau đây dựa trực tiếp trên cơ chế tái bản DNA trong ống nghiệm?",["Nhân bản DNA từ mẫu vật hiện trường vụ án để truy tìm thủ phạm","Cắt intron nối exon","Dịch mã tạo insulin","Lai tế bào sinh dưỡng"],0,"Theo mục Khoa học và đời sống trong SGK: nhân bản DNA từ mẫu vật hiện trường, tìm tác nhân gây bệnh, giải trình tự gene."],
-["Sinh vật nhân thực tái bản DNA nhanh hơn trên toàn bộ hệ gene chủ yếu là nhờ",["DNA polymerase chạy theo cả hai chiều","có nhiều điểm khởi đầu sao chép trên mỗi phân tử DNA","không cần đoạn mồi","không có mạch gián đoạn"],1,"Nhiều Ori cho phép tái bản đồng thời ở nhiều vùng trên một phân tử DNA."],
-["Kết quả phân tích thành phần base của 4 mẫu DNA mạch kép như sau. Mẫu I: A = 30%. Mẫu II: G = 35%. Mẫu III: T = 25%. Mẫu IV: C = 15%. Mẫu có liên kết giữa hai mạch bền nhất (nhiệt độ tách mạch cao nhất) là",["Mẫu I","Mẫu II","Mẫu III","Mẫu IV"],1,"Tỉ lệ G + C lần lượt là: I = 40%, II = 70%, III = 50%, IV = 30%. G + C càng cao thì càng nhiều liên kết hydrogen và càng bền."]
-],
-p2:[
-["Vi khuẩn E. coli được nuôi lâu trong môi trường chỉ có <sup>15</sup>N, sau đó chuyển sang môi trường chỉ có <sup>14</sup>N. Sau mỗi thế hệ, người ta tách DNA và li tâm. DNA nặng (<sup>15</sup>N–<sup>15</sup>N), DNA lai và DNA nhẹ (<sup>14</sup>N–<sup>14</sup>N) tạo thành các băng ở vị trí khác nhau.",
-[["Sau thế hệ thứ nhất chỉ thu được băng DNA lai.",1],["Sau 3 thế hệ, DNA lai chiếm 25% tổng số phân tử DNA.",1],["Băng DNA nặng xuất hiện ở mọi thế hệ trong môi trường <sup>14</sup>N.",0],["Nếu DNA tái bản theo kiểu bảo toàn, sau thế hệ thứ nhất sẽ thấy băng nặng và băng nhẹ mà không có băng lai.",1]],
-"a) Đúng. b) Đúng: có 8 phân tử, trong đó 2 phân tử lai, bằng 25%. c) Sai: sau lần tái bản đầu tiên không còn DNA nặng. d) Đúng: bảo toàn nghĩa là DNA mẹ giữ nguyên (nặng) và DNA con hoàn toàn mới (nhẹ)."],
-["Tại một chạc sao chép, theo hướng chạc tháo xoắn, mạch khuôn I có chiều 3'→5' và mạch khuôn II có chiều 5'→3'.",
-[["Mạch mới trên khuôn I được tổng hợp liên tục.",1],["Trên khuôn II, mỗi đoạn Okazaki được kéo dài theo chiều 3'→5'.",0],["Số đoạn mồi cần cho mạch mới trên khuôn II nhiều hơn trên khuôn I.",1],["Nếu thiếu ligase, mạch mới trên khuôn II vẫn là một chuỗi polynucleotide liền mạch.",0]],
-"a) Đúng. b) Sai: mọi mạch mới đều kéo dài 5'→3'. c) Đúng: mỗi đoạn Okazaki cần một mồi. d) Sai: ligase là enzyme nối các đoạn Okazaki."],
-["Bảng thành phần base (%) trong vật chất di truyền của 4 loài:<table class='mini'><tr><th>Loài</th><th>A</th><th>T</th><th>U</th><th>G</th><th>C</th></tr><tr><td>1</td><td>30</td><td>30</td><td>0</td><td>20</td><td>20</td></tr><tr><td>2</td><td>20</td><td>20</td><td>0</td><td>30</td><td>30</td></tr><tr><td>3</td><td>25</td><td>35</td><td>0</td><td>15</td><td>25</td></tr><tr><td>4</td><td>25</td><td>0</td><td>25</td><td>25</td><td>25</td></tr></table>",
-[["Vật chất di truyền của loài 3 là DNA mạch đơn.",1],["DNA của loài 2 bền nhiệt hơn DNA của loài 1.",1],["Vật chất di truyền của loài 4 là DNA mạch kép.",0],["Nếu DNA loài 1 có 2000 cặp nucleotide thì có 4800 liên kết hydrogen.",1]],
-"a) Đúng: có T nhưng A ≠ T và G ≠ C, nên không tuân theo NTBS giữa hai mạch. b) Đúng: G + C bằng 60% so với 40%. c) Sai: có U và không có T, nên đây là RNA. d) Đúng: N = 4000, A = 1200, G = 800, H = 2400 + 2400 = 4800."],
-["Nhiều enzyme tái bản ở vi khuẩn khác với enzyme cùng loại ở người. Thuốc X ức chế đặc hiệu ligase của vi khuẩn. Thuốc Y ức chế mọi loại DNA polymerase.",
-[["Thuốc X làm các đoạn Okazaki của vi khuẩn không được nối lại.",1],["Thuốc Y ít gây tác dụng phụ cho người bệnh hơn thuốc X.",0],["Thuốc X ảnh hưởng đến việc hoàn thiện mạch gián đoạn nhiều hơn mạch liên tục.",1],["Thuốc X có thể dùng để điều trị nhiễm HIV.",0]],
-"a) Đúng. b) Sai: Y ức chế cả DNA polymerase của người nên gây hại nhiều hơn. c) Đúng: mạch gián đoạn gồm nhiều đoạn cần nối. d) Sai: HIV là virus, không phải vi khuẩn, và không dùng ligase của vi khuẩn."]
-],
-p3:[
-["Một gene có 2400 nucleotide, trong đó số nucleotide loại A là 480. Tính số liên kết hydrogen của gene.","3120","G = (2400 − 2 × 480) / 2 = 720. H = 2 × 480 + 3 × 720 = 3120."],
-["Một gene có 150 chu kì xoắn. Chiều dài của gene là bao nhiêu nm?","510","N = 150 × 20 = 3000, tức 1500 cặp. L = 1500 × 0,34 = 510 nm."],
-["Một phân tử DNA mạch kép có 3600 liên kết hydrogen và 600 nucleotide loại G. Số nucleotide loại A là bao nhiêu?","900","2A + 3 × 600 = 3600, suy ra A = 900."],
-["Có 5 phân tử DNA cùng nhân đôi 4 lần. Tổng số phân tử DNA con tạo ra là bao nhiêu?","80","5 × 2<sup>4</sup> = 80."],
-["Cũng 5 phân tử DNA trên nhân đôi 4 lần. Có bao nhiêu mạch polynucleotide mới được tổng hợp?","150","Mỗi DNA tạo 16 DNA con = 32 mạch, trong đó 2 mạch cũ, nên 30 mạch mới. 5 × 30 = 150."],
-["Một gene có 1200 nucleotide, A chiếm 20%. Gene nhân đôi 2 lần. Môi trường cung cấp bao nhiêu nucleotide loại G?","1080","G = 30% × 1200 = 360. G<sub>mt</sub> = 360 × (2<sup>2</sup> − 1) = 1080."]
-]},
-
-{name:"Đề 2 · Gene, phiên mã, RNA",
-p1:[
-["Gene là",["một đoạn DNA mang thông tin quy định sản phẩm là chuỗi polypeptide hoặc RNA","toàn bộ phân tử DNA trong tế bào","một đoạn mRNA mang thông tin mã hoá protein","một chuỗi polypeptide"],0,"Đây là định nghĩa trong SGK."],
-["Mạch polynucleotide của gene KHÔNG được dùng làm khuôn tổng hợp mRNA được gọi là",["mạch khuôn","mạch mã hoá","mạch gián đoạn","mạch liên tục"],1,"Mạch dùng làm khuôn là mạch khuôn. Mạch còn lại là mạch mã hoá."],
-["Promoter – nơi enzyme phiên mã liên kết – nằm ở vùng nào của gene?",["Vùng mã hoá","Vùng kết thúc","Vùng điều hoà","Intron"],2,"Vùng điều hoà ở đầu 3' mạch khuôn chứa promoter."],
-["Trong phiên mã, mRNA được tổng hợp theo chiều",["3'→5'","5'→3'","cả hai chiều","ngẫu nhiên"],1,"RNA polymerase tổng hợp RNA theo chiều 5'→3', đọc mạch khuôn theo chiều 3'→5'."],
-["Mạch mã hoá của một gene có trình tự 5'–ATG GCA–3'. Trình tự mRNA tương ứng là",["5'–UAC CGU–3'","3'–UAC CGU–5'","5'–AUG GCA–3'","5'–ATG GCA–3'"],2,"mRNA giống mạch mã hoá, chỉ thay T bằng U."],
-["Vùng kết thúc của gene nằm ở",["đầu 3' của mạch khuôn","đầu 5' của mạch khuôn","giữa các exon","trước promoter"],1,"Vùng kết thúc ở đầu 5' mạch khuôn và mang tín hiệu kết thúc phiên mã."],
-["Ở sinh vật nhân thực, quá trình cắt intron và nối exon diễn ra",["ở ribosome","ở tế bào chất","trong nhân, trước khi mRNA ra tế bào chất","sau khi dịch mã xong"],2,"Tiền mRNA được hoàn thiện trong nhân, sau đó mRNA trưởng thành mới ra khỏi nhân."],
-["Loại RNA có cấu trúc gồm ba thuỳ, trong đó một thuỳ mang bộ ba đối mã là",["mRNA","tRNA","rRNA","tiền mRNA"],1,"tRNA có 3 thuỳ, một thuỳ mang anticodon."],
-["Chức năng của rRNA là",["làm khuôn cho dịch mã","vận chuyển amino acid","cấu tạo nên ribosome","mang tín hiệu kết thúc phiên mã"],2,"Mọi loại rRNA đều là thành phần cấu tạo nên ribosome."],
-["Đầu 3' của phân tử tRNA là nơi",["mang anticodon","liên kết với amino acid","liên kết với mRNA","liên kết với promoter"],1,"Đầu 3' của mọi tRNA có cấu trúc giống nhau và là nơi gắn amino acid."],
-["Gene điều hoà là gene",["tạo sản phẩm cấu tạo nên màng tế bào","tạo sản phẩm điều hoà sự biểu hiện của các gene khác","không bao giờ được phiên mã","chỉ có ở sinh vật nhân sơ"],1,"Theo chức năng, gene được chia thành gene cấu trúc và gene điều hoà."],
-["Enzyme phiên mã ngược thường gặp ở",["mọi loại vi khuẩn","một số loại virus có vật chất di truyền là RNA","tất cả tế bào sinh dưỡng của thực vật","ribosome"],1,"Ví dụ HIV: virus có RNA và mang enzyme phiên mã ngược."],
-["Telomerase kéo dài đầu mút NST bằng cách",["dùng mạch DNA làm khuôn tổng hợp RNA","dùng mạch RNA có sẵn trong enzyme làm khuôn tổng hợp mạch DNA","nối các đoạn Okazaki","cắt bỏ intron"],1,"Telomerase là một enzyme phiên mã ngược. Nhờ đó đoạn đầu mút bị ngắn đi trong nhân đôi được phục hồi ở tế bào sinh giao tử."],
-["cDNA tổng hợp từ mRNA trưởng thành của sinh vật nhân thực khác gene gốc ở chỗ",["cDNA có thêm intron","cDNA không có intron","cDNA có U thay T","cDNA là mạch RNA"],1,"mRNA trưởng thành đã bị cắt intron, nên cDNA không có intron. Nhờ vậy có thể chuyển vào vi khuẩn để biểu hiện."],
-["Tổng số gene mã hoá protein trong hệ gene người được ước tính khoảng",["3,2 tỉ","21 300","2 130 000","213"],1,"3,2 tỉ là số cặp nucleotide, không phải số gene."],
-["Khi so sánh hệ gene người với các loài linh trưởng, loài có quan hệ họ hàng gần nhất với người là",["khỉ đột","đười ươi","tinh tinh","vượn"],2,"Theo SGK, tinh tinh có hệ gene giống người nhất."],
-["Ở sinh vật nhân sơ, các gene có liên quan về chức năng thường",["mỗi gene có vùng điều hoà riêng","nằm thành nhóm, có chung một vùng điều hoà và một vùng kết thúc","đều là gene phân mảnh","nằm trên các phân tử DNA khác nhau"],1,"Xem Hình 2.2a trong SGK."],
-["Một gene nhân thực gồm 4 exon (E1, E2, E3, E4) xen kẽ 3 intron. E1 và E4 luôn được giữ lại, E2 và E3 có thể bị cắt bỏ cùng intron, và thứ tự các exon không đổi. Theo lí thuyết, gene này tạo ra tối đa bao nhiêu loại mRNA trưởng thành?",["2","3","4","6"],2,"Mỗi exon E2, E3 có 2 khả năng (giữ hoặc bỏ): 2 × 2 = 4, gồm E1-E2-E3-E4, E1-E2-E4, E1-E3-E4 và E1-E4."]
-],
-p2:[
-["Một gene nhân thực có cấu trúc: vùng điều hoà – E1 (90 nu) – I1 (200 nu) – E2 (60 nu) – I2 (150 nu) – E3 (120 nu) – vùng kết thúc. Ở con cái, mRNA trưởng thành gồm E1–E2–E3. Ở con đực, mRNA trưởng thành gồm E1–E3. Giả sử khung đọc không đổi và không phát sinh codon kết thúc mới.",
-[["Đây là gene phân mảnh.",1],["Phần exon trong mRNA trưởng thành của con đực ngắn hơn con cái 210 nucleotide.",0],["Intron I1 có mặt trong mRNA trưởng thành của con cái.",0],["Chuỗi polypeptide ở con đực ít hơn con cái 20 amino acid.",1]],
-"a) Đúng: có intron. b) Sai: chỉ ngắn hơn 60 nucleotide (thiếu E2). c) Sai: mọi intron đều bị cắt bỏ. d) Đúng: 60 : 3 = 20 amino acid."],
-["Cho đoạn mạch khuôn của một gene ở vi khuẩn: 3'–TAC GGT CAA ATT–5'.",
-[["mRNA phiên mã từ đoạn này là 5'–AUG CCA GUU UAA–3'.",1],["RNA polymerase tổng hợp mRNA theo chiều 3'→5'.",0],["Mạch mã hoá tương ứng là 5'–ATG CCA GTT TAA–3'.",1],["Đoạn mRNA này chứa 4 codon mã hoá amino acid.",0]],
-"a) Đúng. b) Sai: mRNA được tổng hợp theo chiều 5'→3'. c) Đúng: mạch mã hoá giống mRNA, với T thay U. d) Sai: UAA là codon kết thúc, nên chỉ có 3 codon mã hoá (Met, Pro, Val)."],
-["Khi nói về các loại RNA:",
-[["Ở sinh vật nhân sơ, một phân tử mRNA có thể chứa trình tự mã hoá của nhiều gene.",1],["Đầu 3' của các loại tRNA có cấu trúc giống nhau và là nơi gắn amino acid.",1],["rRNA có cấu trúc mạch kép hoàn toàn giống DNA.",0],["Anticodon của tRNA bắt cặp bổ sung với codon trên rRNA.",0]],
-"a) Đúng. b) Đúng. c) Sai: rRNA là mạch đơn, chỉ có một số đoạn bắt cặp với nhau. d) Sai: anticodon bắt cặp với codon trên mRNA."],
-["HIV có vật chất di truyền là RNA. Thuốc AZT ức chế enzyme phiên mã ngược. Xét nghiệm RT-PCR dùng để phát hiện SARS-CoV-2.",
-[["Sau khi vào tế bào, HIV tổng hợp DNA từ khuôn RNA rồi tích hợp DNA đó vào NST của tế bào chủ.",1],["Thuốc AZT ngăn cản bước tạo DNA của virus từ RNA.",1],["RT-PCR cần bước phiên mã ngược vì hệ gene SARS-CoV-2 là RNA.",1],["Thuốc AZT ngăn cản trực tiếp quá trình dịch mã protein của virus từ DNA.",0]],
-"a), b), c) Đúng. d) Sai: dịch mã diễn ra trên mRNA chứ không trực tiếp từ DNA. AZT tác động vào bước phiên mã ngược."]
-],
-p3:[
-["Đoạn mRNA của vi khuẩn tính từ codon mở đầu đến hết codon kết thúc dài 900 nucleotide. Chuỗi polypeptide hoàn chỉnh (đã cắt amino acid mở đầu) có bao nhiêu amino acid?","298","900 : 3 = 300 codon. Trừ codon kết thúc còn 299 amino acid, trừ tiếp amino acid mở đầu còn 298."],
-["Một mRNA có A = 150, U = 200, G = 250, C = 300. Gene tạo ra mRNA này phiên mã 5 lần. Môi trường cung cấp bao nhiêu nucleotide loại U?","1000","Mỗi lần phiên mã cần 200 U. 200 × 5 = 1000."],
-["Một mRNA có tỉ lệ A = 10%, U = 20%, G = 30%, C = 40%. Tỉ lệ % nucleotide loại G của đoạn gene (mạch kép) tương ứng là bao nhiêu?","35","G<sub>gene</sub> = (G<sub>mRNA</sub> + C<sub>mRNA</sub>) / 2 = (30 + 40) / 2 = 35%."],
-["Tổng số nucleotide trong các exon của toàn bộ gene quy định protein ở người chiếm khoảng bao nhiêu % hệ gene? (Ghi dạng số thập phân, ví dụ 2,5)","1,5","Theo SGK (dẫn từ Campbell): exon khoảng 1,5%, vùng điều hoà khoảng 5%, intron khoảng 20%."],
-["Một gene nhân thực có 5 exon. Exon đầu và exon cuối luôn được giữ, 3 exon giữa có thể được giữ hoặc bị cắt, và thứ tự không đổi. Số loại mRNA trưởng thành tối đa là bao nhiêu?","8","2 × 2 × 2 = 8 (xem Mô phỏng 4)."],
-["Từ 4 loại nucleotide A, U, G, C, có bao nhiêu bộ ba chứa ít nhất một nucleotide loại A?","37","Tổng 4<sup>3</sup> = 64. Số bộ ba không chứa A là 3<sup>3</sup> = 27. 64 − 27 = 37."]
-]},
-
-{name:"Đề 3 · Mã di truyền & dịch mã",
-p1:[
-["Tính đặc hiệu của mã di truyền thể hiện ở chỗ",["mỗi bộ ba chỉ mã hoá cho một loại amino acid","nhiều bộ ba cùng mã hoá một amino acid","tất cả các loài dùng chung một bộ mã","mã được đọc liên tục từ một điểm"],0,"Đặc hiệu: 1 codon cho 1 amino acid. Thoái hoá là trường hợp ngược lại (nhiều codon cho 1 amino acid)."],
-["Codon mở đầu trên mRNA là",["UAA","AUG","UGA","UAG"],1,"AUG vừa là codon mở đầu vừa mã hoá Met (nhân thực) hoặc fMet (nhân sơ)."],
-["Số bộ ba mã hoá amino acid trong bảng mã di truyền chuẩn là",["64","20","61","60"],2,"Có 64 bộ ba, trừ 3 bộ ba kết thúc còn 61."],
-["Nhóm bộ ba nào sau đây gồm toàn bộ ba kết thúc?",["UAA, UAG, UGA","AUG, UAA, UGA","UAA, UGG, UAG","UGA, AGA, UAC"],0,"Trong mã chuẩn, ba bộ ba kết thúc là UAA, UAG, UGA."],
-["Anticodon của tRNA mang amino acid mở đầu là",["5'UAC3'","3'UAC5'","3'AUG5'","5'AUG3'"],1,"Anticodon bổ sung và ngược chiều với codon 5'AUG3', nên là 3'UAC5'."],
-["Trong dịch mã, ribosome di chuyển trên mRNA theo chiều",["3'→5'","5'→3'","từ codon kết thúc về codon mở đầu","ngẫu nhiên"],1,"Ribosome đọc mRNA theo chiều 5'→3'."],
-["tRNA không còn mang amino acid rời khỏi ribosome tại vị trí",["A","P","E","cả A và P"],2,"E là lối ra (exit)."],
-["Amino acid mở đầu trong dịch mã ở sinh vật nhân sơ là",["methionine","formylmethionine","tryptophan","serine"],1,"Nhân sơ dùng fMet, nhân thực dùng Met."],
-["Hiện tượng polyribosome có ý nghĩa",["tạo nhiều loại protein khác nhau từ một mRNA","tăng hiệu suất tổng hợp: tạo nhiều chuỗi polypeptide cùng loại trong thời gian ngắn","giúp cắt intron","giúp mRNA ra khỏi nhân"],1,"Nhiều ribosome cùng dịch một mRNA tạo ra nhiều chuỗi giống hệt nhau."],
-["Quá trình dịch mã kết thúc khi",["ribosome gặp codon AUG","ribosome gặp codon kết thúc và yếu tố giải phóng tách chuỗi polypeptide","hết tRNA trong tế bào","ribosome gặp intron"],1,"Không có tRNA nào khớp với codon kết thúc. Yếu tố giải phóng tách chuỗi và ribosome tách thành hai tiểu phần."],
-["Trước khi dịch mã, amino acid được gắn vào tRNA tương ứng nhờ",["ligase nối DNA","20 loại enzyme, mỗi loại gắn một loại amino acid vào tRNA tương ứng","RNA polymerase","ribosome"],1,"Theo SGK, mỗi tế bào có 20 loại enzyme gắn amino acid vào tRNA."],
-["Trường hợp nào sau đây thể hiện mã di truyền có ngoại lệ, tức là không hoàn toàn phổ biến?",["UAU mã hoá Tyr ở mọi loài","Trong ti thể người, UGA mã hoá Trp","AUG là codon mở đầu","GCU mã hoá Ala"],1,"Trong ti thể người: UGA mã hoá Trp, AUA mã hoá Met, AGA và AGG là codon kết thúc."],
-["Amino acid nào sau đây chỉ được mã hoá bởi một bộ ba duy nhất?",["Leucine","Serine","Tryptophan","Arginine"],2,"Trp chỉ có UGG, Met chỉ có AUG. Leu, Ser, Arg mỗi loại có 6 bộ ba."],
-["Đoạn mRNA 5'AUGGUUGCC3' được ribosome đọc thành AUG – GUU – GCC. Điều này thể hiện đặc điểm nào của mã di truyền?",["Tính thoái hoá","Mã được đọc theo từng bộ ba, liên tục và không gối lên nhau","Tính phổ biến","Tính đặc hiệu"],1,"Đây đúng là ví dụ trong SGK."],
-["Một đột biến thay nucleotide thứ ba của codon GCU thành GCA nhưng chuỗi polypeptide không thay đổi. Điều này là nhờ",["tính đặc hiệu","tính thoái hoá","tính phổ biến","codon mở đầu"],1,"GCU và GCA đều mã hoá Ala. Nhiều codon cùng mã hoá một amino acid, đó là tính thoái hoá."],
-["Sắp xếp các sự kiện của giai đoạn khởi đầu dịch mã: (1) tiểu phần lớn liên kết tạo ribosome hoàn chỉnh; (2) tiểu phần nhỏ liên kết với mRNA tại codon mở đầu; (3) tRNA mang fMet liên kết với codon AUG. Thứ tự đúng là",["(1) → (2) → (3)","(2) → (3) → (1)","(3) → (1) → (2)","(2) → (1) → (3)"],1,"Theo SGK, Hình 2.6."],
-["Mối quan hệ giữa gene và tính trạng được biểu hiện theo sơ đồ",["Protein → mRNA → gene → tính trạng","Gene (DNA) → mRNA → protein → tính trạng","mRNA → gene → protein → tính trạng","Gene → protein → mRNA → tính trạng"],1,"Đây là quá trình truyền đạt thông tin từ DNA qua mRNA tới protein."],
-["Một chuỗi peptide có trình tự His – Ala – Pro – Pro – Tyr (kí hiệu một chữ cái: HAPPY). Đoạn mRNA nào sau đây có thể mã hoá cho chuỗi này?",["5'–CAC GCA CCU CCU UAA–3'","5'–CAA GCA CCU CCU UAC–3'","5'–CAC GCA CCU CCU UAC–3'","3'–CAC GCA CCU CCU UAC–5'"],2,"CAC = His, GCA = Ala, CCU = Pro, UAC = Tyr. Các phương án còn lại sai vì: có UAA là codon kết thúc; có CAA mã hoá Gln; hoặc ghi ngược chiều 3'→5'. Đây là dạng câu đã ra trong đề thi 2026."]
-],
-p2:[
-["Mạch mã hoá của một gene ở vi khuẩn: 5'–ATG CAC GCA CCT CCT TAC TAA–3'.",
-[["mRNA tương ứng là 5'–AUG CAC GCA CCU CCU UAC UAA–3'.",1],["Chuỗi polypeptide hoàn chỉnh (đã cắt amino acid mở đầu) là His–Ala–Pro–Pro–Tyr.",1],["Anticodon của tRNA vận chuyển Tyr là 3'AUG5'.",1],["Nếu nucleotide thứ ba của codon CAC (His) bị thay C bằng A thì chuỗi polypeptide không đổi.",0]],
-"a) Đúng. b) Đúng: chuỗi là HAPPY. c) Đúng: codon 5'UAC3' bắt cặp với anticodon 3'AUG5'. d) Sai: CAA mã hoá Gln, nên His bị thay bằng Gln."],
-["Tại một thời điểm dịch mã: vị trí P chứa tRNA mang chuỗi fMet–Leu, vị trí A vừa nhận tRNA mang Ser.",
-[["Liên kết peptide tiếp theo được hình thành giữa Leu và Ser.",1],["Sau khi ribosome dịch chuyển, tRNA đang mang chuỗi peptide nằm ở vị trí P.",1],["tRNA ở vị trí E vẫn còn mang amino acid khi rời ribosome.",0],["Khi codon kết thúc vào vị trí A, một tRNA đặc biệt mang \"amino acid kết thúc\" sẽ gắn vào.",0]],
-"a) Đúng. b) Đúng: chuỗi fMet–Leu–Ser chuyển sang P. c) Sai: tRNA ở vị trí E đã trao amino acid đi. d) Sai: không có tRNA nào khớp với codon kết thúc; yếu tố giải phóng mới là thứ gắn vào."],
-["Một mRNA của vi khuẩn có 5 ribosome cùng trượt qua một lần. Mỗi chuỗi polypeptide khi vừa tổng hợp xong (chưa cắt amino acid mở đầu) có 300 amino acid.",
-[["Tạo ra 5 chuỗi polypeptide cùng loại.",1],["Các ribosome tổng hợp các chuỗi khác nhau về trình tự amino acid.",0],["Đoạn mRNA từ codon mở đầu đến hết codon kết thúc có 903 nucleotide.",1],["Tổng số liên kết peptide hình thành trong 5 chuỗi là 1495.",1]],
-"a) Đúng. b) Sai: cùng một khuôn mRNA nên các chuỗi giống nhau. c) Đúng: 300 codon mã hoá + 1 codon kết thúc = 301 codon, × 3 = 903. d) Đúng: mỗi chuỗi có 299 liên kết, × 5 = 1495."],
-["Khi nói về tính phổ biến của mã di truyền:",
-[["Mã di truyền về cơ bản được dùng chung cho mọi sinh vật trên Trái Đất.",1],["Trong DNA ti thể người, UGA mã hoá tryptophan.",1],["Trong DNA ti thể người, AGA mã hoá arginine giống như mã chuẩn.",0],["Trong DNA ti thể người, AUA mã hoá isoleucine giống như mã chuẩn.",0]],
-"a) Đúng. b) Đúng. c) Sai: AGA và AGG là codon kết thúc trong ti thể người. d) Sai: AUA mã hoá Met trong ti thể người."]
-],
-p3:[
-["Một gene của vi khuẩn tái bản liên tiếp 4 lần. Mỗi gene con phiên mã 3 lần, và mỗi mRNA có 6 ribosome trượt qua một lần. Tổng số chuỗi polypeptide được tạo ra là bao nhiêu?","288","2<sup>4</sup> × 3 × 6 = 16 × 3 × 6 = 288."],
-["Một protein hoàn chỉnh (đã cắt amino acid mở đầu) có 198 amino acid, được mã hoá bởi một gene không phân mảnh. Vùng mã hoá của gene (tính cả hai mạch) có bao nhiêu nucleotide?","1200","198 + 1 (mở đầu) + 1 (codon kết thúc) = 200 codon, tương ứng 600 nucleotide mỗi mạch. Hai mạch: 1200."],
-["Trong bảng mã di truyền chuẩn, có bao nhiêu loại amino acid được mã hoá bởi đúng 4 bộ ba?","5","Val, Pro, Thr, Ala, Gly (dùng Mô phỏng 5 để kiểm tra)."],
-["Đoạn mRNA 5'–AUG UUU UUC UUU UAA–3' được dịch mã. Giả sử mỗi codon chỉ được nhận bởi anticodon bổ sung hoàn toàn với nó. Có bao nhiêu loại anticodon khác nhau tham gia?","3","Các codon mã hoá là AUG, UUU, UUC, UUU. Có 3 loại khác nhau. UAA không có tRNA."],
-["Chuỗi polypeptide hoàn chỉnh có 198 amino acid thì có bao nhiêu liên kết peptide?","197","Số liên kết peptide = số amino acid − 1."],
-["Có bao nhiêu trình tự mRNA khác nhau (chỉ tính 3 codon mã hoá, không tính codon kết thúc) cùng mã hoá tripeptide Met – Leu – Ser?","36","Met có 1 codon, Leu 6, Ser 6. 1 × 6 × 6 = 36."]
-]}
-];
-
-/* ---------- exam engine (đồng bộ format với môn Hóa: nút chọn đáp án, nút Đúng/Sai, palette câu, băng kết quả) ---------- */
-const L4="ABCD",TFPTS=[0,0.1,0.25,0.5,1];
-let cur=0,S=null,tid=null,pickMode='thi';
-function fmtScore(x){return (Math.round(x*100)/100+'').replace('.',',')}
-function mmss(s){s=Math.max(0,s);const m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
-function balance(p1,seed){return p1.map((q,i)=>{const t=(i*3+seed+Math.floor(i/4))%4;const opts=q[1].slice();const right=opts.splice(q[2],1)[0];opts.splice(t,0,right);return [q[0],opts,t,q[3]]})}
-function buildQs(idx,seed){
- const e0=EXAMS[idx],p1=balance(e0.p1,seed),qs=[];
- p1.forEach(q=>qs.push({type:'mcq',text:q[0],options:q[1],correct:q[2],explain:q[3]}));
- e0.p2.forEach(q=>qs.push({type:'tf',text:q[0],items:q[1].map(s=>({t:s[0],a:!!s[1]})),explain:q[2]}));
- e0.p3.forEach(q=>qs.push({type:'short',text:q[0],answer:q[1],explain:q[2]}));
- return qs;
-}
-function isAnswered(q,ans){
- if(q.type==='tf')return !!ans&&ans.some(x=>x===true||x===false);
- if(q.type==='short')return ans!==undefined&&String(ans).trim()!=='';
- return ans!==undefined;
-}
-function scoreQ(q,ans){
- if(q.type==='mcq')return ans===q.correct?0.25:0;
- if(q.type==='short'){if(ans===undefined)return 0;const v=String(ans).trim().replace(',','.'),a=String(q.answer).trim().replace(',','.');return v!==''&&Math.abs(parseFloat(v)-parseFloat(a))<1e-9?0.25:0}
- if(q.type==='tf'){if(!ans)return 0;let k=0;q.items.forEach((it,i)=>{if(ans[i]===it.a)k++});return TFPTS[k]}
- return 0;
-}
-function fullOf(q){return q.type==='tf'?1:0.25}
-function questionHTML(q,i,ans,checked){
- let h=`<article class="q" id="q${i}" data-i="${i}"><div class="qhead"><span class="qnum">Câu ${i+1}</span>`;
- if(checked){const s=scoreQ(q,ans),full=fullOf(q);
-  const cls=s>=full?'ok':(s>0?'part':(isAnswered(q,ans)?'bad':'skip'));
-  const label=s>=full?'Đúng':(s>0?'Đúng một phần':(isAnswered(q,ans)?'Sai':'Chưa làm'));
-  h+=`<span class="badge ${cls}">${label} · ${fmtScore(s)} đ</span>`;
- }
- h+=`</div><div class="qtext">${q.text}</div>`;
- if(q.type==='mcq'){
-  h+='<div class="opts">';
-  q.options.forEach((o,k)=>{let c='opt';if(ans===k)c+=' sel';if(checked&&k===q.correct)c+=' right';if(checked&&ans===k&&k!==q.correct)c+=' wrong';
-   h+=`<button type="button" class="${c}" data-act="mcq" data-k="${k}"${checked?' disabled':''}><b>${L4[k]}.</b> <span>${o}</span></button>`});
-  h+='</div>';
- } else if(q.type==='tf'){
-  h+='<div class="tf">';
-  q.items.forEach((it,k)=>{const a=ans?ans[k]:undefined;let rc='';if(checked)rc=a===it.a?' right':' wrong';
-   h+=`<div class="tfrow${rc}"><div class="tftext"><b>${String.fromCharCode(97+k)})</b> ${it.t}</div><div class="tfbtns">`+
-      `<button type="button" class="tfb${a===true?' sel':''}" data-act="tf" data-k="${k}" data-v="1"${checked?' disabled':''}>Đúng</button>`+
-      `<button type="button" class="tfb${a===false?' sel':''}" data-act="tf" data-k="${k}" data-v="0"${checked?' disabled':''}>Sai</button></div></div>`});
-  h+='</div>';
- } else {
-  const val=ans===undefined?'':String(ans).replace(/"/g,'&quot;');
-  h+=`<div class="short"><input type="text" inputmode="decimal" autocomplete="off" maxlength="4" placeholder="Đáp án" data-act="short" value="${val}"${checked?' disabled':''}>`;
-  if(checked)h+=`<div class="keyline">Đáp án: <b>${q.answer}</b></div>`;
-  h+='</div>';
- }
- if(checked&&q.explain)h+=`<div class="explain"><b>Lời giải</b><div>${q.explain}</div></div>`;
- else if(!checked&&S&&S.mode==='luyen'&&!S.done&&q.type!=='mcq')h+='<button type="button" class="btn sm" data-act="check">Kiểm tra đáp án</button>';
- h+='</article>';
- return h;
-}
-function qChecked(i){return S.done||!!S.checked[i]}
-function paint(i){const p=document.getElementById('p'+i);if(!p)return;p.className=isAnswered(S.qs[i],S.answers[i])?'done':''}
-function counter(){let n=0;S.qs.forEach((q,i)=>{if(isAnswered(q,S.answers[i]))n++});const el=document.getElementById('pcount');if(el)el.textContent=`Đã làm ${n}/${S.qs.length} câu`}
-function redraw(i){const el=document.getElementById('q'+i);if(!el)return;const tmp=document.createElement('div');tmp.innerHTML=questionHTML(S.qs[i],i,S.answers[i],qChecked(i));el.replaceWith(tmp.firstChild)}
-function sectionsHTML(){
- let h='<h2>Phần I. Trắc nghiệm nhiều lựa chọn</h2>';
- S.qs.forEach((q,i)=>{if(q.type==='mcq')h+=questionHTML(q,i,S.answers[i],qChecked(i))});
- h+='<h2>Phần II. Trắc nghiệm đúng/sai</h2>';
- S.qs.forEach((q,i)=>{if(q.type==='tf')h+=questionHTML(q,i,S.answers[i],qChecked(i))});
- h+='<h2>Phần III. Trả lời ngắn</h2>'+(S.done?'':'<p class="note">Chỉ ghi số, tối đa 4 kí tự, dùng dấu phẩy cho số thập phân.</p>');
- S.qs.forEach((q,i)=>{if(q.type==='short')h+=questionHTML(q,i,S.answers[i],qChecked(i))});
- return h;
-}
-function renderExamView(){
- let h='<div class="exambar">'+(S.mode==='thi'?`<span class="timer" id="timer">${mmss(S.left)}</span>`:'<span class="note">Không giới hạn thời gian</span>');
- h+='<span class="note" id="pcount"></span><button type="button" class="btn" id="submitBtn">Nộp bài</button></div>';
- h+='<div class="layout"><main id="qs">'+sectionsHTML()+'</main><aside class="palette"><h4>Danh sách câu</h4><div class="pgrid" id="pal">';
- S.qs.forEach((q,i)=>{h+=`<a href="#q${i}" id="p${i}">${i+1}</a>`});
- h+='</div></aside></div>';
- document.getElementById('exArea').innerHTML=h;
- S.qs.forEach((q,i)=>paint(i));counter();
- document.getElementById('submitBtn').onclick=()=>trySubmit();
-}
-function renderResult(used,auto){
- const r=x=>Math.round(x*100)/100;let s1=0,s2=0,s3=0;
- S.qs.forEach((q,i)=>{const s=scoreQ(q,S.answers[i]);if(q.type==='mcq')s1+=s;else if(q.type==='tf')s2+=s;else s3+=s});
- s1=r(s1);s2=r(s2);s3=r(s3);const total=r(s1+s2+s3);
- let h=`<div class="resultband"><div class="big">${fmtScore(total)}<small>/10</small></div><div><p style="margin:0">${auto?'Hết giờ, hệ thống đã tự nộp bài. ':''}${S.mode==='luyen'?'Chế độ luyện tập không giới hạn giờ. ':''}Thời gian làm bài: <b>${mmss(used)}</b></p>`+
-  `<ul class="parts"><li>Phần I: <b>${fmtScore(s1)}</b>/4,5</li><li>Phần II: <b>${fmtScore(s2)}</b>/4</li><li>Phần III: <b>${fmtScore(s3)}</b>/1,5</li></ul>`+
-  `<div class="rbtns"><button type="button" class="btn" id="retryBtn">Làm lại đề này</button></div></div></div>`;
- h+='<div id="qs">'+sectionsHTML()+'</div>';
- document.getElementById('exArea').innerHTML=h;
- document.getElementById('retryBtn').onclick=()=>startExam(cur);
- window.scrollTo(0,document.getElementById('exSel').offsetTop-80);
-}
-function startTimer(){if(tid||!S||S.done||S.mode!=='thi')return;tid=setInterval(()=>{S.left--;const el=document.getElementById('timer');if(el)el.textContent=mmss(S.left);if(S.left<=0)submit(true)},1000)}
-function trySubmit(){const left=S.qs.filter((q,i)=>!isAnswered(q,S.answers[i])).length;
- if(!confirm(left?`Bạn còn ${left} câu chưa làm. Vẫn nộp bài?`:'Nộp bài ngay bây giờ?'))return;
- submit(false);
-}
-function submit(auto){if(!S||S.done)return;S.done=true;clearInterval(tid);tid=null;
- const used=S.mode==='thi'?(3000-Math.max(0,S.left)):Math.floor((Date.now()-S.t0)/1000);
- renderResult(used,auto);
-}
-function hasProgress(){return !!(S&&!S.done&&Object.keys(S.answers).length)}
-function startExam(idx){
- cur=idx;
- document.querySelectorAll('#exSel [data-ex]').forEach(x=>x.classList.toggle('ghost',+x.dataset.ex!==idx));
- S={qs:buildQs(cur,cur),answers:{},checked:{},done:false,mode:pickMode,left:3000,t0:Date.now()};
- renderExamView();
- startTimer();
-}
-function selectExam(i){
- if(hasProgress()&&!confirm('Chuyển đề sẽ xoá bài đang làm. Tiếp tục?'))return;
- startExam(i);
-}
-function selectMode(m){
- if(pickMode===m)return;
- if(hasProgress()&&!confirm('Đổi chế độ sẽ xoá bài đang làm. Tiếp tục?'))return;
- pickMode=m;
- document.querySelectorAll('#modeSel [data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
- startExam(cur);
-}
-document.getElementById('exSel').innerHTML=EXAMS.map((e,i)=>`<button type="button" class="btn ${i?'ghost':''}" data-ex="${i}">${e.name}</button>`).join('');
-document.querySelectorAll('#exSel [data-ex]').forEach(b=>b.onclick=()=>selectExam(+b.dataset.ex));
-document.querySelectorAll('#modeSel [data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
-document.getElementById('exArea').addEventListener('click',e=>{
- const t=e.target.closest('[data-act]');if(!t||!S||S.done)return;
- const art=t.closest('.q');if(!art)return;const i=+art.dataset.i;
- if(t.dataset.act==='mcq'){S.answers[i]=+t.dataset.k;if(S.mode==='luyen')S.checked[i]=true;redraw(i);paint(i);counter()}
- else if(t.dataset.act==='tf'){const a=S.answers[i]||[undefined,undefined,undefined,undefined];a[+t.dataset.k]=t.dataset.v==='1';S.answers[i]=a;redraw(i);paint(i);counter()}
- else if(t.dataset.act==='check'){S.checked[i]=true;redraw(i)}
-});
-document.getElementById('exArea').addEventListener('input',e=>{
- const t=e.target;if(t.dataset.act!=='short'||!S||S.done)return;
- const art=t.closest('.q');if(!art)return;const i=+art.dataset.i;
- S.answers[i]=t.value;paint(i);counter();
-});
-S={qs:buildQs(cur,cur),answers:{},checked:{},done:false,mode:pickMode,left:3000,t0:Date.now()};
-renderExamView();
 </script>
+<script src="js/chung/hinh.js?v=261223t1826" data-hoc="sinh"></script>
 </body>
 </html>

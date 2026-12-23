@@ -150,8 +150,8 @@
   function shell(inner, crumbs) {
     app.innerHTML =
       '<header class="topbar"><div class="wrap topbar-in">' +
-      '<a class="logo" href="#/" style="color:#fff;text-decoration:none"><span class="zlogo" aria-hidden="true">中</span><span>Tiếng Trung</span></a>' +
-      '<div class="tb-right"><div id="hud" class="hud"></div><a class="link" href="index.html" style="color:#fff">Môn học</a></div>' +
+      '<a class="logo" href="#/"><span class="zlogo" aria-hidden="true">中</span><span>Tiếng Trung</span></a>' +
+      '<div class="tb-right"><div id="hud" class="hud"></div><a class="link" href="index.html">Môn học</a>' + (window.Den ? window.Den.nut() : '') + '</div>' +
       '</div></header>' +
       (crumbs ? '<nav class="wrap zcrumb">' + crumbs + '</nav>' : '') +
       '<main class="wrap zmain">' + inner + '</main>' +
@@ -198,7 +198,7 @@
 
     h += '<section class="zsec zgrid2"><div class="card"><span class="chap">Trò chơi</span><h3>Luyện tai, luyện mắt</h3><p>Quán trà 60 giây: nghe khách gọi món, chọn đúng chữ. Săn thanh điệu: nghe và chọn thanh 1–4. Đều tính XP.</p><div class="cardfoot"><a class="btn small" href="#/choi">Vào chơi</a></div></div>' +
       '<div class="card"><span class="chap">Bộ sưu tập</span><h3>Tem và huy hiệu</h3>' + stampsHtml() + '<div class="badges">' + Z.BADGES.map(function (b) { return '<span class="badge-z' + (P.badges[b.id] ? ' on' : '') + '" title="' + esc(b.name + ': ' + b.desc) + '"><b>' + b.icon + '</b><small>' + esc(b.name) + '</small></span>'; }).join('') + '</div></div></section>';
-    h += '<section class="zsec"><div class="card mixz"><span class="chap">Kiểm tra giáo trình</span><h3>Đã sửa ' + BOOK.fixes.length + ' lỗi, còn ' + FINDINGS.length + ' điểm cần biết</h3><p>Mâu thuẫn chữ tập viết, chữ dùng trước khi dạy, độ vênh giữa chương 20 và 21, mục tiêu viết 600–900 chữ khi chỉ có 131 chữ được luyện…</p><div class="cardfoot"><a class="btn small" href="#/kiem-tra">Xem báo cáo</a> <button class="link" id="reset" style="color:var(--muted)">Xóa tiến độ</button></div></div></section>';
+    h += '<section class="zsec"><div class="card mixz"><span class="chap">Kiểm tra giáo trình</span><h3>Đã sửa ' + BOOK.fixes.length + ' lỗi, còn ' + FINDINGS.length + ' điểm cần biết</h3><p>Mâu thuẫn chữ tập viết, chữ dùng trước khi dạy, độ vênh giữa chương 20 và 21, mục tiêu viết 600–900 chữ khi chỉ có 131 chữ được luyện…</p><div class="cardfoot"><a class="btn small" href="#/kiem-tra">Xem báo cáo</a> <button class="link" id="reset" style="color:var(--muc2)">Xóa tiến độ</button></div></div></section>';
     shell(h);
     $('#goal').onchange = function () { P.goal = +this.value; save(); viewHub(); };
     function astat() {
