@@ -95,7 +95,8 @@ var NGAY = '22/12/2026 20:15';
   Object.keys(t[3]).forEach(function (k) { assert.strictEqual(h[0][k], t[3][k], t[0] + '.' + k); }); assert.strictEqual(new Date(h[0].luc).getDate(), 22);
   x.l.them({ ma: 'thu', diem: 10, luc: Date.now() }); assert.strictEqual(x.l.lichSu().length, 2); assert(x.c.kho[t[1]], 'khóa cũ phải để nguyên');
 });
-var qa = mon('qa', function (c) { c.nap('js/qa/data.js'); c.kho['qa.wrong.v1'] = JSON.stringify([c.QA.bank[3].text, 'câu không còn nữa']); }); assert.strictEqual(qa.l.dsSai().join(), 'qa.m4');
+var qa = mon('qa', function (c) { c.nap('js/qa/data.js'); c.nap('js/qa/dia.js'); c.kho['qa.wrong.v1'] = JSON.stringify([c.QA.bank[3].text, c.QADIA.mcq[1].text, c.QADIA.tf[0].text, 'dia.short.' + c.QADIA.short.findIndex(function (q) { return q.goc; }), 'câu không còn nữa']); });
+assert.strictEqual(qa.l.dsSai().map(function (id) { return id.replace(/\d+$/, ''); }).sort().join(), 'qa.dm,qa.ds,qa.dt,qa.m', 'câu sai của trang Quỳnh Anh cũ phải theo sang, cả Sử lẫn Địa');
 // localStorage hỏng thì trang vẫn chạy
 var hong = mon('su', function (c) { c.kho['mon.su.kq'] = '{hỏng'; c.kho['mon.su.sai'] = '5'; }); assert.strictEqual(hong.l.lichSu().length, 0); assert.strictEqual(hong.l.dsSai().length, 0);
 hong.c.localStorage.setItem = function () { throw new Error('đầy'); }; hong.l.cham([{ id: 'su.m1', dung: false }]); hong.l.them({ ma: 'thu', diem: 1 });

@@ -21,6 +21,11 @@
     // Mã qa.m1, qa.m2… của Lịch sử giữ nguyên để không mất danh sách câu sai đã lưu
     cau: S.bank.map(function (q, i) { return { id: 'qa.m' + (i + 1), loai: 'mcq', goc: q, ch: 'su', bai: q.s, nhan: 'Đề cương Sử ' + (q.src.charAt(0) === 'B' ? 'phần B, câu ' + q.src.slice(1) : 'câu ' + q.src) }; })
       .concat(dia(D.mcq, 'mcq', 'dm', 'Địa 12A12, câu '), dia(D.mcqThem, 'mcq', 'dn'), dia(D.tf, 'tf', 'dt'), dia(D.short, 'short', 'ds')),
-    saiCu: function (doc) { var l = doc('qa.wrong.v1', []); return Array.isArray(l) ? S.bank.map(function (q, i) { return l.indexOf(q.text) >= 0 ? 'qa.m' + (i + 1) : ''; }).filter(Boolean) : []; }
+    // Trang cũ nhớ câu sai theo nội dung câu; câu tự sinh số thì theo 'dia.<loại>.<thứ tự>'
+    saiCu: function (doc) {
+      var l = doc('qa.wrong.v1', []); if (!Array.isArray(l)) return [];
+      function tim(ds, dau, loai) { return ds.map(function (q, i) { return l.indexOf(q.text || 'dia.' + loai + '.' + i) >= 0 ? 'qa.' + dau + (i + 1) : ''; }); }
+      return tim(S.bank, 'm', 'mcq').concat(tim(D.mcq, 'dm', 'mcq'), tim(D.mcqThem, 'dn', 'mcq'), tim(D.tf, 'dt', 'tf'), tim(D.short, 'ds', 'short')).filter(Boolean);
+    }
   });
 })(window);

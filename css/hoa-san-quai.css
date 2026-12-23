@@ -192,7 +192,7 @@ mark { background: var(--hong); color: inherit; padding: 0 .14em; box-decoration
   .sq-canh { gap: 3px; } .sq-canh i { width: 11px; height: 11px; }
   .sq-doi .qv { width: 84px; }
   .sq-doi .tt { width: 128px; margin-bottom: 20px; font-size: .86rem; }
-  .sq-doi .tt b { font-size: .86rem; }
+  .sq-doi .tt b { font-size: 24px; }
   .sq-doi { gap: 8px; }
   .sq-dan { left: 70px; bottom: 36px; }
   .sq-noi { top: 4px; font-size: 28px; }

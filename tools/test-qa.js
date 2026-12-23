@@ -38,3 +38,7 @@ A.short.filter(function (q) { return q.goc; }).forEach(function (q, k) {
   }
 });
 console.log('OK: Sử ' + D.bank.length + ' câu (đáp án đúng dài nhất ở ' + longest + ' câu); Địa ' + A.mcq.length + ' câu theo file 12A12, thêm ' + (A.mcqThem.length + A.tf.length + A.short.length) + ' câu dạng bài.');
+// Trang nhớ câu sai theo nội dung câu nên không được có hai câu trùng nội dung; chữ của Địa không được bị hiểu thành công thức hóa
+var khoa = D.bank.concat(A.mcq, A.mcqThem, A.tf, A.short).map(function (q) { return q.text; }).filter(Boolean); assert.strictEqual(new Set(khoa).size, khoa.length, 'trùng nội dung câu');
+A.mcq.concat(A.mcqThem).forEach(function (q) { assert(!/<su[bp]>/.test(ctx.Render.questionHTML({ type: 'mcq', text: q.text, tables: q.tables, options: q.options, correct: q.answer, explain: q.explain }, 0, 0, 'checked')), q.text); });
+A.tf.forEach(function (q) { assert(!/<su[bp]>/.test(ctx.Render.questionHTML({ type: 'tf', text: q.text, tables: q.tables, items: q.items }, 0, [], 'checked')), q.text); });
