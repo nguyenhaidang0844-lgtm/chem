@@ -11,6 +11,7 @@ Website ôn tập gồm các môn:
 - **Lịch sử 12** (`lich-su.html`) — đề cương học kì I: 48 trắc nghiệm, 8 đúng/sai, đề thử.
 - **Địa lí 12** (`dia-li.html`) — đề cương cuối học kì I: 54 trắc nghiệm, 9 đúng/sai, 18 trả lời ngắn, đề thử.
 - **Ngữ văn 12** (`ngu-van.html`) — 7 thẻ ôn nhanh: cách trả lời đọc hiểu, lưu ý, khung bài viết so sánh, mẫu mở bài và kết bài. Trang tĩnh, bản in ở `files/ngu-van/`.
+- **Ôn nhanh Tiếng Anh 12, Vật lý 12** (`tieng-anh.html`, `vat-ly-on-nhanh.html`) — thẻ ôn nhanh học kì I, nội dung sửa thẳng trong HTML; câu tự kiểm tra (tự soạn) ở `js/on/anh-data.js`, `js/on/ly-data.js`, phần chạy chung ở `js/on/on-nhanh.js`, `css/on-nhanh.css`. Sửa xong chạy `node tools/make-on-nhanh-pdf.js` (xuất lại PDF ở `files/`) rồi `node tools/test-on-nhanh.js`.
 - **Quiz của Quỳnh Anh** (`quynh-anh.html`) — 62 câu trắc nghiệm Lịch sử 12 học kì I, dữ liệu ở `js/qa/data.js` (phương án đầu tiên luôn là đáp án đúng), kiểm thử bằng `node tools/test-qa.js`.
 - **GDQP–AN 12** (`gdqp.html`) — ôn học kì I Bài 4, 5: trắc nghiệm, liên hệ, điền cụm từ, đề thử.
 - **Vật lý 12** (`vat-ly.html`) — 20 đề ôn thi học kì I (Vật lí nhiệt, Khí lí tưởng), 18 + 4 + 6 câu, 45 phút, đề cố định (không đổi số), có lời giải và nút tải Word. Xem mục "Môn Vật lý 12" bên dưới.
