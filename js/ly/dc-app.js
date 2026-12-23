@@ -52,7 +52,7 @@
   function home() {
     stop(); S = null; window.scrollTo(0, 0);
     var hist = load();
-    var h = top('Đề cương HK1', navlink('#luyen', 'Luyện tập') + navlink('#cautruc', 'Cấu trúc đề') + navlink('vat-ly.html', '20 đề tự soạn'));
+    var h = top('Đề cương HK1', navlink('#luyen', 'Luyện tập') + navlink('#cautruc', 'Cấu trúc đề') + navlink('vat-ly.html', '← Vật lý'));
     h += '<section class="hero"><div class="wrap"><div><span class="chip">Chuyên Lê Quý Đôn · 2026 – 2027</span><h1>Đề cương<br>Vật lý 12</h1>' +
       '<p class="lead">Đề cương ôn tập cuối học kì I: Chương I Vật lí nhiệt và Chương II Khí lí tưởng. 30 câu trắc nghiệm, 7 câu đúng/sai, 10 câu trả lời ngắn, đáp án theo bảng đáp án của trường, kèm lời giải từng câu. Luyện từng phần rồi làm đề thử đúng cấu trúc đề kiểm tra.</p>' +
       '<div class="hero-cta"><button class="btn" data-act="exam">Làm đề thử</button><a class="btn ghost" href="#luyen">Luyện theo phần</a></div></div>' +

@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   var E = g.Chem.Exams, chap = 'Chương 1 – 2 · Vật lí nhiệt, Khí lí tưởng';
-  E.section({ id: 1, title: 'Ôn thi học kì I · Vật lí nhiệt – Khí lí tưởng', desc: 'Đề tự soạn theo cấu trúc đề kiểm tra học kì I Vật lí 12, 45 phút. Không phải đề chính thức của nhà trường.' });
+  E.section({ id: 1, title: '20 đề tự soạn', desc: 'Theo cấu trúc đề kiểm tra học kì I, 45 phút, có bản Word để in. Không phải đề chính thức của nhà trường.' });
   E.define({"id":"ly1","chapter":chap,"title":"Đề 1 · Đề cơ bản chuẩn, bối cảnh đời sống","desc":"Đề cơ bản chuẩn, bối cảnh đời sống: ấm điện, bơm xe đạp, tủ lạnh.","docx":"files/vat-ly/De_01_On_thi_HK1_Vat_ly_12.docx"});
   E.define({"id":"ly2","chapter":chap,"title":"Đề 2 · Thí nghiệm đo nhiệt dung riêng","desc":"Thí nghiệm đo nhiệt dung riêng, nhiệt hóa hơi riêng; khí trong xi-lanh pít-tông.","docx":"files/vat-ly/De_02_On_thi_HK1_Vat_ly_12.docx"});
   E.define({"id":"ly3","chapter":chap,"title":"Đề 3 · Luyện kim, đúc kim loại","desc":"Luyện kim, đúc kim loại; bình khí công nghiệp, bóng thám không.","docx":"files/vat-ly/De_03_On_thi_HK1_Vat_ly_12.docx"});

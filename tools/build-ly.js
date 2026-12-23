@@ -43,15 +43,15 @@ function shortFocus(f) {
 var REF = /(cả\s+(?:A|B|C|D)\b|cả hai|cả ba|tất cả các|không (?:có )?phương án|phương án\s+[A-D]\b|\b[A-D]\s+và\s+[A-D]\b)/i;
 
 function mcq(q) {
-  var o = { text: q.text, options: q.options.slice(), answer: q.answer, explain: q.explain };
+  var o = { text: q.text, options: q.options.slice(), answer: q.answer, explain: q.explain, ch: q.chapter };
   if (q.options.some(function (t) { return REF.test(t); })) o.fixed = true;
   return o;
 }
 function tf(q) {
-  return { text: q.text, items: q.items.map(function (x) { return { t: x.t, a: !!x.a, explain: x.explain }; }) };
+  return { text: q.text, ch: q.chapter, items: q.items.map(function (x) { return { t: x.t, a: !!x.a, explain: x.explain }; }) };
 }
 function short(q) {
-  return { text: q.text, answer: q.answer, explain: q.explain, tol: q.tol, unit: q.unit ? chem(q.unit) : '' };
+  return { text: q.text, ch: q.chapter, answer: q.answer, explain: q.explain, tol: q.tol, unit: q.unit ? chem(q.unit) : '' };
 }
 
 function list(arr, fn) {
@@ -75,6 +75,7 @@ files.forEach(function (f) {
   var docx = 'De_' + two(n) + '_On_thi_HK1_Vat_ly_12.docx', href = null;
   var src = path.join(WORD_DIR, docx);
   if (fs.existsSync(src)) { fs.copyFileSync(src, path.join(FILES_DIR, docx)); href = 'files/vat-ly/' + docx; nDocx++; }
+  else if (fs.existsSync(path.join(FILES_DIR, docx))) href = 'files/vat-ly/' + docx; // không có bản Word mới thì giữ bản đang có trên web
   metas.push({ id: id, title: 'Đề ' + n + ' · ' + shortFocus(d.focus), desc: String(d.focus || ''), docx: href });
   ids.push(id);
   var js = '/* ' + 'Đề ' + n + ' · Vật lý 12 — file sinh tự động bởi tools/build-ly.js, đừng sửa tay */\n' +
@@ -88,7 +89,7 @@ files.forEach(function (f) {
 
 var meta = '/* Danh sách đề Vật lý 12 — file sinh tự động bởi tools/build-ly.js, đừng sửa tay */\n' +
   '(function (g) {\n  \'use strict\';\n  var E = g.Chem.Exams, chap = \'Chương 1 – 2 · Vật lí nhiệt, Khí lí tưởng\';\n' +
-  '  E.section({ id: 1, title: \'Ôn thi học kì I · Vật lí nhiệt – Khí lí tưởng\', desc: \'Đề tự soạn theo cấu trúc đề kiểm tra học kì I Vật lí 12, 45 phút. Không phải đề chính thức của nhà trường.\' });\n' +
+  '  E.section({ id: 1, title: \'20 đề tự soạn\', desc: \'Theo cấu trúc đề kiểm tra học kì I, 45 phút, có bản Word để in. Không phải đề chính thức của nhà trường.\' });\n' +
   metas.map(function (m) {
     return '  E.define(' + JSON.stringify({ id: m.id, chapter: '__CHAP__', title: m.title, desc: m.desc, docx: m.docx }).replace('"__CHAP__"', 'chap') + ');';
   }).join('\n') + '\n})(window);\n';

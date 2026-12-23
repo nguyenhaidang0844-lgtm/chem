@@ -6,8 +6,9 @@
   var app = $('#app');
   var P = g.EXAM_PAGE || {
     key: 'ly12.history.v1', short: 'Lý 12', h1: 'Ôn thi<br>Vật lý 12', chip: 'Chương 1 · Vật lí nhiệt · Chương 2 · Khí lí tưởng',
-    lead: 'Các đề ôn luyện tự soạn theo cấu trúc đề kiểm tra học kì I: Vật lí nhiệt và Khí lí tưởng. Làm bài trực tuyến có lời giải chi tiết ngay sau khi nộp, hoặc tải bản Word để in. <a href="vat-ly-de-cuong.html" style="color:inherit;font-weight:700">Xem đề cương ôn tập cuối kì I của trường →</a> <a href="vat-ly-de-on.html" style="color:inherit;font-weight:700">Làm 2 đề ôn thầy cô phát&nbsp;→</a>',
-    minutes: 45, mins: '45 phút', foot: 'Vật lí nhiệt · Khí lí tưởng · Ôn thi HK1'
+    lead: 'Ôn thi học kì I: Vật lí nhiệt và Khí lí tưởng. Chọn một trong ba phần bên dưới, câu nào cũng có lời giải.',
+    hub: true, // trang mở đầu chỉ có 3 phần: ôn nhanh, làm theo phần, làm full đề
+    minutes: 45, mins: '45 – 50 phút', foot: 'Vật lí nhiệt · Khí lí tưởng · Ôn thi HK1'
   };
   var HKEY = P.key;
   function duration(meta) { return (meta.minutes || P.minutes) * 60; }
@@ -53,11 +54,81 @@
 
   // ---------- Trang chủ ----------
   var pickMode = 'thi';
+
+  // ---------- Vật lý: trang mở đầu 3 phần và mục Làm theo phần ----------
+  var VIEWS = { '#theo-phan': 'phan', '#full-de': 'de' }, pickCh = 0, SEEN = 'ly12.seen.v1';
+  function viewNow() { return P.hub ? (VIEWS[location.hash] || 'hub') : 'de'; }
+  function bar(extra, back) {
+    return '<header class="topbar"><div class="wrap topbar-in">' + logo(extra) + '<div class="tb-right">' + (back ? '<a class="link" href="#" style="color:#fff">← Vật lý</a>' : '') + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
+  }
+  function bigCard(no, chap, name, desc, foot, link) {
+    return '<div class="card"><div class="no">' + no + '</div><div class="chap">' + chap + '</div><h3>' + name + '</h3><p>' + desc + '</p><div class="cardfoot"><span>' + foot + '</span>' + link + '</div></div>';
+  }
+  function hub() {
+    app.innerHTML = bar('Ôn thi HK1') + '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">' + P.chip + '</span><h1>' + P.h1 + '</h1><p class="lead">' + P.lead + '</p></div></div></section>' +
+      '<section class="cream"><div class="wrap"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">' +
+      bigCard('01', 'Ít thời gian', 'Ôn nhanh', 'Tờ công thức, cách làm từng dạng, chỗ hay sai và 20 câu tự kiểm tra. Có bản PDF để in.', '7 thẻ', '<a class="btn" href="vat-ly-on-nhanh.html">Ôn nhanh</a>') +
+      bigCard('02', 'Luyện từng dạng', 'Làm theo phần', 'Chọn riêng trắc nghiệm, đúng/sai hoặc trả lời ngắn, theo từng chương. Xem đáp án ngay sau mỗi câu.', 'Phần I · II · III', '<a class="btn" href="#theo-phan">Chọn phần</a>') +
+      bigCard('03', 'Như thi thật', 'Làm full đề', '2 đề ôn thầy cô phát, đề cương của trường và 20 đề tự soạn. Có tính giờ, nộp bài xong có điểm và lời giải.', '28 câu mỗi đề', '<a class="btn" href="#full-de">Chọn đề</a>') +
+      '</div></div></section><footer class="foot"><div class="wrap"><span><b>' + P.short + '</b> · ' + P.foot + '</span></div></footer>';
+  }
+  var PARTS = [['mcq', 'Phần I', 'Trắc nghiệm', 18], ['tf', 'Phần II', 'Đúng / sai', 4], ['short', 'Phần III', 'Trả lời ngắn', 6]];
+  // Kho câu: mọi đề trong trang + đề cương của trường, bỏ câu trùng
+  function pool(kind, ch) {
+    var D = g.LY12DC, all = [], seen = {};
+    C.Exams.list().forEach(function (m) { all = all.concat(C.Exams.parts(m.id)[kind]); });
+    if (D) all = all.concat(kind === 'short' ? D.short.map(function (q) { var o = JSON.parse(JSON.stringify(q)); o.unit = q.unit ? C.esc(q.unit) : ''; return o; }) : D[kind]);
+    return all.filter(function (q) {
+      var k = q.text + (q.options ? q.options.slice().sort().join() : '') + (q.items ? q.items.map(function (x) { return x.t; }).join() : '');
+      if ((ch && q.ch !== ch) || seen[k]) return false;
+      return (seen[k] = true);
+    });
+  }
+  function qkey(q) { var s = q.text, h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h.toString(36); }
+  // Bốc câu chưa gặp trước; gặp hết rồi thì quay vòng lại từ đầu
+  function draw(kind, ch, n) {
+    var r = C.makeRng(newSeed()), list = r.shuffle(pool(kind, ch)), old = {};
+    try { old = JSON.parse(localStorage.getItem(SEEN)) || {}; } catch (e) { /* bỏ qua */ }
+    var fresh = list.filter(function (q) { return !old[qkey(q)]; }), got = fresh.slice(0, n);
+    if (got.length < n) {
+      list.forEach(function (q) { delete old[qkey(q)]; });
+      got = got.concat(list.filter(function (q) { return got.indexOf(q) < 0; }).slice(0, n - got.length));
+    }
+    got.forEach(function (q) { old[qkey(q)] = 1; });
+    try { localStorage.setItem(SEEN, JSON.stringify(old)); } catch (e) { /* bỏ qua */ }
+    return got.map(function (q) {
+      var o = JSON.parse(JSON.stringify(q)), idx = [0, 1, 2, 3]; o.type = kind;
+      if (kind === 'mcq') {
+        if (!o.fixed && !C.nhacChuCai(o.explain)) idx = r.shuffle(idx);
+        o.correct = idx.indexOf(q.answer); o.options = idx.map(function (i) { return q.options[i]; });
+      }
+      return o;
+    });
+  }
+  function phan() {
+    var h = bar('Làm theo phần', true) + '<section class="cream"><div class="wrap"><h2 class="sec-title">Làm theo phần</h2><p class="sec-sub">Mỗi lượt lấy số câu bằng đúng một phần trong đề thi, ưu tiên câu bạn chưa gặp. Không tính giờ.</p><div class="modes" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">';
+    [[0, 'Cả hai chương', 'Trộn chung'], [1, 'Chương 1', 'Vật lí nhiệt'], [2, 'Chương 2', 'Khí lí tưởng']].forEach(function (x) {
+      h += '<button class="mode' + (pickCh === x[0] ? ' on' : '') + '" data-act="ch" data-v="' + x[0] + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>';
+    });
+    h += '</div><div class="grid" style="margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">';
+    PARTS.forEach(function (p, i) {
+      h += bigCard('0' + (i + 1), p[1], p[2], p[3] + ' câu mỗi lượt, lấy từ kho ' + pool(p[0], pickCh).length + ' câu.', p[3] + ' câu', '<button class="btn" data-act="part" data-v="' + p[0] + '">Làm bài</button>');
+    });
+    app.innerHTML = h + '</div></div></section>';
+  }
+  function startPart(kind) {
+    var p = PARTS.filter(function (x) { return x[0] === kind; })[0];
+    S = { id: 'phan', part: kind, meta: { title: p[1] + ' · ' + p[2] }, mode: 'luyen', qs: draw(kind, pickCh, p[3]), answers: {}, checked: {}, t0: Date.now(), done: false };
+    exam();
+  }
   function home() {
     stopTimer(); S = null; window.scrollTo(0, 0);
+    var v = viewNow();
+    if (v === 'hub') return hub();
+    if (v === 'phan') return phan();
     var exams = C.Exams.list(), hist = loadHistory();
-        var h = '<header class="topbar"><div class="wrap topbar-in">' + logo('Ôn thi HK1') + '<div class="tb-right">' + '<a class="link" href="#modes" style="color:#fff">Bộ đề</a><a class="link" href="#scoring" style="color:#fff">Điểm</a>' + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
-    h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">' + P.chip + '</span>' +
+        var h = P.hub ? bar('Làm full đề', true) : '<header class="topbar"><div class="wrap topbar-in">' + logo('Ôn thi HK1') + '<div class="tb-right">' + '<a class="link" href="#modes" style="color:#fff">Bộ đề</a><a class="link" href="#scoring" style="color:#fff">Điểm</a>' + '<span id="authbox">' + authHTML() + '</span></div></div></header>';
+    if (!P.hub) h += '<section class="hero">' + petals() + '<div class="wrap"><div><span class="chip">' + P.chip + '</span>' +
       '<h1>' + P.h1 + '</h1>' +
       '<p class="lead">' + P.lead + '</p>' +
       '<div class="hero-cta">' + '<a class="btn" href="#modes">Chọn đề</a><a class="btn ghost" href="#scoring">Cách tính điểm</a>' + '</div></div>' +
@@ -82,6 +153,8 @@
         '<div class="cardfoot"><span>28 câu · 10 điểm' + (b !== null ? '<br>Cao nhất: <b>' + C.fmt(b) + '</b>' : '') + '</span><div style="display:flex;gap:8px;flex-wrap:wrap">' + (e.docx ? '<a class="btn dark" href="' + C.esc(e.docx) + '" download>Tải Word</a>' : '') + '<button class="btn" data-act="start" data-id="' + e.id + '">Làm bài</button></div></div></div>';
       });
       h += '</div>';
+      if (P.hub && s.id === 'on') h += '<div class="phan"><h3 class="phan-title">Đề cương của trường</h3><p class="sec-sub">Đáp án của trường, có lời giải. Làm đủ 47 câu hoặc làm đề thử 28 câu theo ma trận.</p></div><div class="grid">' +
+        bigCard('ĐC', 'Cuối học kì I', 'Đề cương ôn tập', '30 trắc nghiệm, 7 đúng/sai, 10 trả lời ngắn.', '47 câu', '<a class="btn" href="vat-ly-de-cuong.html">Vào làm</a>') + '</div>';
     });
     h += '</div></section>';
 
@@ -135,6 +208,7 @@
       '<button class="link" data-act="home" style="color:#fff">Thoát</button><button class="btn" data-act="submit">Nộp bài</button></div></div></header>';
     h += '<div class="wrap layout"><main id="qs">';
     SECT.forEach(function (s) {
+      if (S.part && S.part !== s[0]) return;
       h += '<h2 class="sect">' + s[1] + '<small>' + s[2] + '</small></h2>';
       S.qs.forEach(function (q, i) { if (q.type === s[0]) h += qHTML(i); });
     });
@@ -168,6 +242,7 @@
     }
     stopTimer(); S.done = true;
     var sc = C.scoreExam(S.qs, S.answers), used = Math.floor((Date.now() - S.t0) / 1000);
+    if (S.part) { result(sc, used, auto); return; } // làm theo phần không ghi vào lịch sử điểm /10
     var list = loadHistory();
     var d = new Date();
     list.unshift({ id: S.id, title: S.meta.title, seed: S.seed, mode: S.mode, total: sc.total, parts: sc.parts, used: used,
@@ -178,11 +253,15 @@
   function result(sc, used, auto) {
     window.scrollTo(0, 0);
     var h = '<header class="topbar"><div class="wrap topbar-in"><div>' + logo('Kết quả · ' + C.esc(S.meta.title)) + '</div><div class="tb-right"><button class="link" data-act="home" style="color:#fff">Trang chủ</button></div></div></header>';
-    h += '<section class="resultband"><div class="wrap"><div class="big">' + C.fmt(sc.total) + '<small>/10</small></div><div><p style="margin:0">' + (auto ? 'Hết giờ, hệ thống đã tự nộp bài. ' : '') + 'Thời gian làm bài: <b>' + mmss(used) + '</b></p>' +
+    var full = S.part === 'tf' ? 1 : 0.25, dung = S.qs.filter(function (q, i) { return C.scoreQuestion(q, S.answers[i]) >= full; }).length;
+    if (S.part) h += '<section class="resultband"><div class="wrap"><div class="big">' + dung + '<small>/' + S.qs.length + '</small></div><div><p style="margin:0">' + (S.part === 'tf' ? 'Số câu đúng cả 4 ý' : 'Số câu đúng') + ' · Thời gian: <b>' + mmss(used) + '</b></p><ul class="parts"><li>Điểm phần này: <b>' + C.fmt(sc.total) + '</b>/' + C.fmt(full * S.qs.length) + '</li></ul>' +
+      '<div class="rbtns"><button class="btn" data-act="part" data-v="' + S.part + '">Làm lượt khác</button><button class="btn ghost" data-act="home">Chọn phần khác</button></div></div></div></section>';
+    else h += '<section class="resultband"><div class="wrap"><div class="big">' + C.fmt(sc.total) + '<small>/10</small></div><div><p style="margin:0">' + (auto ? 'Hết giờ, hệ thống đã tự nộp bài. ' : '') + 'Thời gian làm bài: <b>' + mmss(used) + '</b></p>' +
       '<ul class="parts"><li>Phần I: <b>' + C.fmt(sc.parts.mcq) + '</b>/4,5</li><li>Phần II: <b>' + C.fmt(sc.parts.tf) + '</b>/4</li><li>Phần III: <b>' + C.fmt(sc.parts.short) + '</b>/1,5</li></ul>' +
       '<div class="rbtns"><button class="btn" data-act="again" data-same="0">Làm lại (xáo phương án)</button><button class="btn ghost" data-act="again" data-same="1">Làm lại đúng đề này</button></div></div></div></section>';
     h += '<div class="wrap" style="padding-bottom:40px"><main id="qs">';
     SECT.forEach(function (s) {
+      if (S.part && S.part !== s[0]) return;
       h += '<h2 class="sect">' + s[1] + '</h2>';
       S.qs.forEach(function (q, i) { if (q.type === s[0]) h += R.questionHTML(q, i, S.answers[i], 'checked'); });
     });
@@ -196,6 +275,8 @@
     var t = e.target.closest('[data-act]'); if (!t) return;
     var act = t.getAttribute('data-act'), i = qIndex(t);
     if (act === 'mode') { pickMode = t.getAttribute('data-v'); var y = window.scrollY; home(); window.scrollTo(0, y); }
+    else if (act === 'ch') { pickCh = +t.getAttribute('data-v'); phan(); }
+    else if (act === 'part') startPart(t.getAttribute('data-v'));
     else if (act === 'start') {
       start(t.getAttribute('data-id'), newSeed(), pickMode);
     }
@@ -221,6 +302,13 @@
     var t = e.target; if (t.getAttribute('data-act') !== 'short') return;
     var i = qIndex(t); if (i < 0 || !S) return;
     S.answers[i] = t.value; paint(i); counter();
+  });
+  // Nút Quay lại của trình duyệt: đổi giữa 3 phần; đang làm bài thì hỏi trước
+  if (P.hub) window.addEventListener('hashchange', function (e) {
+    if (S && !S.done && S.qs.some(function (q, i) { return C.isAnswered(q, S.answers[i]); }) && !confirm('Thoát và bỏ bài đang làm?')) {
+      history.replaceState(null, '', e.oldURL); return;
+    }
+    home();
   });
   window.addEventListener('beforeunload', function (e) { if (S && !S.done && S.mode === 'thi') { e.preventDefault(); e.returnValue = ''; } });
 

@@ -47,7 +47,15 @@ near((0.3 * 4200 * 35 - 0.06 * 3.34e5) / (0.36 * 4200), parseFloat(opt('do3', 13
 near(1.2 / (1 + 200 / 80e-4 / 1e5), parseFloat(opt('do3', 18).replace(',', '.')), 0.005, 'đề 3 trắc nghiệm 18');
 near(300 * 60 / 48 - 273, 102, 1e-9, 'đề 3 đúng/sai 3c'); near((60 - 45 - 12) * 9.8, 29.4, 1e-9, 'đề 3 đúng/sai 3d');
 // Không đưa thông tin riêng trong file gốc lên web
-['vat-ly-de-on.html', 'js/ly/de-on.js'].forEach(function (f) { assert(!/0\d{9}|SĐT/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' có số điện thoại'); });
-assert(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').indexOf('href="vat-ly-de-on.html"') > 0, 'trang chủ chưa dẫn vào');
+['vat-ly.html', 'js/ly/de-on.js'].forEach(function (f) { assert(!/0\d{9}|SĐT/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' có số điện thoại'); });
+assert(fs.readFileSync(path.join(ROOT, 'vat-ly.html'), 'utf8').indexOf('js/ly/de-on.js') > 0, 'vat-ly.html chưa nạp de-on.js');
+// Mục Làm theo phần: câu nào cũng phải biết thuộc chương nào
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/ly/exams/meta.js'), 'utf8'), ctx);
+for (var no = 1; no <= 20; no++) vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/ly/exams/ly' + no + '.js'), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/ly/dc-data.js'), 'utf8'), ctx);
+var co = function (q) { assert(q.ch === 1 || q.ch === 2, 'thiếu chương: ' + q.text.slice(0, 60)); };
+C.Exams.list().forEach(function (m) { ['mcq', 'tf', 'short'].forEach(function (k) { C.Exams.parts(m.id)[k].forEach(co); }); });
+['mcq', 'tf', 'short'].forEach(function (k) { ctx.LY12DC[k].forEach(co); });
+assert.strictEqual(C.Exams.list().filter(function (m) { return m.docx; }).length, 20, 'thiếu nút tải Word');
 var key = function (id) { return C.Exams.parts(id).mcq.map(function (q) { return 'ABCD'[q.answer]; }).join('') + ' | ' + C.Exams.parts(id).tf.map(function (q) { return q.items.map(function (x) { return x.a ? 'Đ' : 'S'; }).join(''); }).join(' '); };
 console.log('Đề 2: ' + key('do2') + '\nĐề 3: ' + key('do3') + '\nOK: 2 đề, mỗi đề 28 câu, đáp số tính lại khớp.');

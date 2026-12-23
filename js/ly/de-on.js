@@ -1,4 +1,4 @@
-/* Vật lý 12 · Đề ôn cuối học kì I (vat-ly-de-on.html). Nguồn: 2 file PDF “Đề ôn số 2 HK1” và “Đề ôn tập HK1, mã đề 03” (gửi 2026-12-23).
+/* Vật lý 12 · Đề ôn cuối học kì I (mục Làm full đề của vat-ly.html). Nguồn: 2 file PDF “Đề ôn số 2 HK1” và “Đề ôn tập HK1, mã đề 03” (gửi 2026-12-23).
    File gốc không có đáp án: đáp án và lời giải ở đây là tự giải, tools/test-ly-de-on.js tính lại các đáp số.
    Hình vẽ lại ở files/vat-ly/do2-*.svg, do3-*.svg. Thứ tự câu và phương án giữ như đề gốc (engine tự xáo phương án). */
 (function (g) {
@@ -10,9 +10,9 @@
   function sh(t, a, unit, tol, e, x) { return add({ text: t, answer: a, unit: unit, tol: tol, explain: e }, x); }
   function im(f, alt) { return { img: { src: 'files/vat-ly/' + f + '.svg', alt: alt } }; }
 
-  E.section({ id: 1, title: 'Đề ôn cuối học kì I', desc: 'Hai đề ôn thầy cô phát, giữ nguyên câu hỏi và số liệu. Đề gốc không kèm đáp án nên đáp án và lời giải ở đây là tự giải.' });
-  E.define({ id: 'do2', chapter: chap, title: 'Đề 2 · Đề ôn số 2', desc: 'Có chu trình p–V, đo nhiệt nóng chảy riêng, xi lanh gắn lò xo, hai bình thông nhau, bóng thám không.' });
-  E.define({ id: 'do3', chapter: chap, title: 'Đề 3 · Đề ôn số 3', desc: 'Nhiều câu đọc đồ thị; có khí cầu, nhịp thở trên núi cao, tàu ngầm, tìm nhiệt độ lớn nhất trên đoạn thẳng p–V.' });
+  E.section({ id: 'on', title: '2 đề ôn thầy cô phát', desc: 'Làm trong 50 phút. Hai đề ôn thầy cô phát, giữ nguyên câu hỏi và số liệu. Đề gốc không kèm đáp án nên đáp án và lời giải ở đây là tự giải.' });
+  E.define({ id: 'do2', minutes: 50, chapter: chap, title: 'Đề 2 · Đề ôn số 2', desc: 'Có chu trình p–V, đo nhiệt nóng chảy riêng, xi lanh gắn lò xo, hai bình thông nhau, bóng thám không.' });
+  E.define({ id: 'do3', minutes: 50, chapter: chap, title: 'Đề 3 · Đề ôn số 3', desc: 'Nhiều câu đọc đồ thị; có khí cầu, nhịp thở trên núi cao, tàu ngầm, tìm nhiệt độ lớn nhất trên đoạn thẳng p–V.' });
 
   // ==================== ĐỀ SỐ 2 ====================
   E.part('do2', 'mcq', [
@@ -219,4 +219,8 @@
       'Đoạn thẳng qua (30; 5) và (10; 15) có p = 20 − V/2 (atm, lít).\nT lớn nhất khi pV = 20V − V²/2 lớn nhất, tức V = 20 lít, p = 10 atm.\nCông khí nhận bằng diện tích hình thang từ V = 30 đến V = 20 lít: (5 + 10)/2 × 10 = 75 atm·lít = 75 × 101,3 = 7597,5 J ≈ 7,60 kJ.',
       im('do3-n6', 'Đồ thị p–V: đoạn thẳng từ (1) V = 30 lít, p = 5 atm đến (2) V = 10 lít, p = 15 atm'))
   ]);
+
+  // Chương của từng câu (1 = Vật lí nhiệt, 2 = Khí lí tưởng), dùng cho mục Làm theo phần
+  var CH = { do2: { mcq: '111111222122222222', tf: '1121', short: '122222' }, do3: { mcq: '121211212121111122', tf: '2122', short: '212222' } };
+  Object.keys(CH).forEach(function (id) { var p = E.parts(id); Object.keys(CH[id]).forEach(function (k) { p[k].forEach(function (q, i) { q.ch = +CH[id][k].charAt(i); }); }); });
 })(window);

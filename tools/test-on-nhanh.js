@@ -33,7 +33,7 @@ function check(page, data) {
   });
   // Liên kết trong trang và file đi kèm
   (html.match(/href="#[^"]+"/g) || []).forEach(function (h) { var k = h.slice(7, -1); assert(html.indexOf('id="' + k + '"') > 0, page + ' thiếu #' + k); });
-  (html.match(/(?:href|src)="(?!https?:|#)[^"]+"/g) || []).forEach(function (h) { var f = h.replace(/^\w+="|"$/g, ''); assert(fs.existsSync(path.join(ROOT, f)), page + ' thiếu file ' + f); });
+  (html.match(/(?:href|src)="(?!https?:|#)[^"]+"/g) || []).forEach(function (h) { var f = h.replace(/^\w+="|"$/g, ''); assert(fs.existsSync(path.join(ROOT, (f).split('#')[0])), page + ' thiếu file ' + f); });
   assert(!/⟦|⟧|~\{|\^\{|undefined/.test(html), page + ': còn sót kí hiệu soạn thảo');
   assert(Math.max.apply(null, pos) - Math.min.apply(null, pos) <= 2, page + ': vị trí đáp án lệch ' + pos);
   return { D: D, n: n, pos: pos, html: html };
@@ -85,5 +85,5 @@ while ((m = re.exec(bang))) { tong += +m[2]; assert(ly.html.indexOf('<h2><span>'
 assert.strictEqual(tong, 40);
 
 var home = read('index.html');
-assert(home.indexOf('href="tieng-anh.html"') > 0 && home.indexOf('href="vat-ly-on-nhanh.html"') > 0, 'trang chủ chưa dẫn vào trang ôn nhanh');
+assert(home.indexOf('href="tieng-anh.html"') > 0 && read('js/ly/ly-app.js').indexOf('href="vat-ly-on-nhanh.html"') > 0, 'trang chủ hoặc trang Vật lý chưa dẫn vào trang ôn nhanh');
 console.log('OK: Tiếng Anh ' + anh.n + ' câu (A–D: ' + anh.pos.join(', ') + '), Vật lý ' + ly.n + ' câu (A–D: ' + ly.pos.join(', ') + '), đáp số tính lại khớp.');
