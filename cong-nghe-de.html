@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Đề trắc nghiệm Công nghệ</title>
+    <meta name="robots" content="noindex">
+  <script>
+    // ?quick=<sách>:<chương> là bài kiểm tra nhanh của một chương, ?b=<sách> là các đề của một sách
+    (function () {
+      var q = /[?&]quick=([a-z0-9-]+:\d+)/.exec(location.search), b = /[?&]b=([a-z0-9-]+)/.exec(location.search);
+      location.replace('cong-nghe.html' + (q ? '#theo-phan/b:' + q[1] : b ? '#full-de/' + b[1] : location.hash === '#nhanh' ? '#theo-phan' : '#full-de'));
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=cong-nghe.html#full-de">
+</head>
+<body><a href="cong-nghe.html#full-de">Đề trắc nghiệm Công nghệ</a></body>
+</html>

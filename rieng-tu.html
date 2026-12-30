@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" data-mo>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web lưu gì về bạn · Ôn tập THPT</title>
+  <meta name="description" content="Ôn tập THPT lưu những gì, để làm gì, ai xem được và cách xóa hết.">
+  <meta name="theme-color" content="#ffc2d6">
+  <link rel="icon" href="img/hoa.svg" type="image/svg+xml">
+  <script src="js/den.js?v=261230t1602"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..700&amp;family=IBM+Plex+Sans:ital,wght@0,400..700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css?v=261230t1602">
+  <link rel="stylesheet" href="css/chung.css?v=261230t1602">
+  <script src="js/firebase-config.js?v=261230t1602"></script>
+  <script src="js/backend.js?v=261230t1602"></script>
+  <script src="js/gate.js?v=261230t1602"></script>
+  <script src="js/khoa.js?v=261230t1602"></script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in"><a class="ve" href="index.html"><span aria-hidden="true">‹</span> Trang chủ</a><div class="tb-right"></div></div></header>
+<main class="mon">
+  <section class="to gon"><div class="wrap"><h1>Web lưu gì về bạn</h1><div class="to-chu"><p>Chỉ những thứ cần để nhớ bài giúp bạn. Không bán, không đưa cho bên quảng cáo.</p></div></div></section>
+  <div class="wrap mon-than rt">
+    <p class="rt-xong" id="da-xoa" hidden>Tài khoản đã được xóa khỏi máy chủ. Khi nào muốn học lại, bạn đăng nhập như người mới.</p>
+
+    <h2>Được lưu</h2>
+    <dl>
+      <dt>Email và tên trên tài khoản Google</dt><dd>Để đăng nhập. Chỉ bạn và người quản lý web thấy.</dd>
+      <dt>Biệt danh, điểm các đề Hóa, tổng giờ học</dt><dd>Để lên bảng xếp hạng. Mọi người dùng web đều thấy, nên đừng đặt biệt danh là tên thật nếu bạn ngại.</dd>
+      <dt>Câu đúng, câu sai, ngày ôn lại, điểm từng lần làm</dt><dd>Để nhắc bạn đúng câu, đúng ngày, và để đổi máy không mất bài. Người khác không thấy.</dd>
+      <dt>Lớp, trường, nếu bạn điền</dt><dd>Để biết lớp nào đang dùng mà xin thêm đề của trường đó. Người khác không thấy.</dd>
+      <dt>Đề bạn tự thêm từ file Word</dt><dd>Nằm trên máy của bạn, không gửi lên máy chủ, nên đổi máy thì phải thêm lại.</dd>
+      <dt>Mã các câu, bài bạn đã mở trong 30 ngày</dt><dd>Để không ai tải hết kho đề. Nằm trên Cloudflare dưới một mã băm, không kèm tên hay email, tự xóa sau khoảng một tháng, kể cả khi bạn đã xóa tài khoản.</dd>
+      <dt>Lượt xem trang</dt><dd>Đếm bằng Google Analytics để biết phần nào có người dùng: trang đã mở, số bài và trò chơi đã làm xong, số câu đã nhớ lại. Không dùng cho quảng cáo. Không gửi kèm tên, email hay câu trả lời của bạn.</dd>
+    </dl>
+
+    <p>Lời giải gửi cho bạn có một dấu riêng không nhìn thấy, để biết ai đã đăng lại nguyên văn lên nơi khác.</p>
+
+    <h2>Không hỏi, không lưu</h2>
+    <p>Họ tên thật, số điện thoại, ngày sinh, địa chỉ, ảnh của bạn. Mật khẩu do Google giữ, web không nhìn thấy.</p>
+
+    <h2>Nằm ở đâu, bao lâu</h2>
+    <p>Dữ liệu tài khoản nằm trên Firebase, dịch vụ của Google. Bài làm còn có một bản trên chính trình duyệt của bạn. Web giữ đến khi bạn xóa tài khoản.</p>
+
+    <h2>Dưới 16 tuổi</h2>
+    <p>Bạn cần bố mẹ hoặc người giám hộ đồng ý trước khi đăng nhập. Hãy cho người lớn đọc trang này.</p>
+
+    <h2>Xóa hết</h2>
+    <p>Mở Tài khoản, bấm Xóa tài khoản. Mọi thứ ở mục Được lưu trên máy chủ mất ngay, không lấy lại được, trừ mã các câu đã mở (tự xóa sau một tháng) và số đếm lượt xem trang vì số đó không gắn với tên ai.</p>
+    <p><button type="button" class="btn" data-g="acct" id="rt-tk">Mở Tài khoản</button></p>
+    <p class="nhat">Cập nhật ngày 30/12/2026.</p>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span><b>Ôn tập THPT</b></span></div></footer>
+<script>(function () { function xem() { document.getElementById('da-xoa').hidden = location.hash !== '#da-xoa'; } xem(); addEventListener('hashchange', xem); })();</script>
+</body>
+</html>
