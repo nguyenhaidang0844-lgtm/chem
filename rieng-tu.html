@@ -7,16 +7,16 @@
   <meta name="description" content="Ôn tập THPT lưu những gì, để làm gì, ai xem được và cách xóa hết.">
   <meta name="theme-color" content="#ffc2d6">
   <link rel="icon" href="img/hoa.svg" type="image/svg+xml">
-  <script src="js/den.js?v=261230t1618"></script>
+  <script src="js/den.js?v=261231t1839"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500..700&amp;family=IBM+Plex+Sans:ital,wght@0,400..700;1,400&amp;display=swap">
-  <link rel="stylesheet" href="css/style.css?v=261230t1618">
-  <link rel="stylesheet" href="css/chung.css?v=261230t1618">
-  <script src="js/firebase-config.js?v=261230t1618"></script>
-  <script src="js/backend.js?v=261230t1618"></script>
-  <script src="js/gate.js?v=261230t1618"></script>
-  <script src="js/khoa.js?v=261230t1618"></script>
+  <link rel="stylesheet" href="css/style.css?v=261231t1839">
+  <link rel="stylesheet" href="css/chung.css?v=261231t1839">
+  <script src="js/firebase-config.js?v=261231t1839"></script>
+  <script src="js/backend.js?v=261231t1839"></script>
+  <script src="js/gate.js?v=261231t1839"></script>
+  <script src="js/khoa.js?v=261231t1839"></script>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in"><a class="ve" href="index.html"><span aria-hidden="true">‹</span> Trang chủ</a><div class="tb-right"></div></div></header>
@@ -32,6 +32,7 @@
       <dt>Câu đúng, câu sai, ngày ôn lại, điểm từng lần làm</dt><dd>Để nhắc bạn đúng câu, đúng ngày, và để đổi máy không mất bài. Người khác không thấy.</dd>
       <dt>Lớp, trường, nếu bạn điền</dt><dd>Để biết lớp nào đang dùng mà xin thêm đề của trường đó. Người khác không thấy.</dd>
       <dt>Đề bạn tự thêm từ file Word</dt><dd>Nằm trên máy của bạn, không gửi lên máy chủ, nên đổi máy thì phải thêm lại.</dd>
+      <dt>Ảnh vở, đề giấy bạn chụp</dt><dd>Web không giữ. Ảnh được gửi tới Cloudflare, nơi AI đọc thành chữ, rồi bỏ. Hôm nào Cloudflare hết lượt thì gửi tới Groq thay thế. Cả hai cho biết không dùng ảnh để dạy AI; Groq có thể giữ nhật ký tối đa 30 ngày khi có lỗi hoặc nghi bị lạm dụng. Web chỉ đếm số ảnh mỗi người đọc trong ngày, tự xóa sau hai ngày. Hãy che tên và đừng chụp mặt ai.</dd>
       <dt>Mã các câu, bài bạn đã mở trong 30 ngày</dt><dd>Để không ai tải hết kho đề. Nằm trên Cloudflare dưới một mã băm, không kèm tên hay email, tự xóa sau khoảng một tháng, kể cả khi bạn đã xóa tài khoản.</dd>
       <dt>Lượt xem trang</dt><dd>Đếm bằng Google Analytics để biết phần nào có người dùng: trang đã mở, số bài và trò chơi đã làm xong, số câu đã nhớ lại. Không dùng cho quảng cáo. Không gửi kèm tên, email hay câu trả lời của bạn.</dd>
     </dl>
@@ -50,7 +51,7 @@
     <h2>Xóa hết</h2>
     <p>Mở Tài khoản, bấm Xóa tài khoản. Mọi thứ ở mục Được lưu trên máy chủ mất ngay, không lấy lại được, trừ mã các câu đã mở (tự xóa sau một tháng) và số đếm lượt xem trang vì số đó không gắn với tên ai.</p>
     <p><button type="button" class="btn" data-g="acct" id="rt-tk">Mở Tài khoản</button></p>
-    <p class="nhat">Cập nhật ngày 30/12/2026.</p>
+    <p class="nhat">Cập nhật ngày 31/12/2026.</p>
   </div>
 </main>
 <footer class="foot"><div class="wrap"><span><b>Ôn tập THPT</b></span></div></footer>
